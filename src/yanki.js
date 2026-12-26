@@ -1,10 +1,12 @@
-// Sahibi: BARAN. Q ile taş atma ve yankı halkası.
+// Sahibi: BARAN. Q ile taş atma. Taş yalnız ses çıkarır: nöbetçiyi çeker, arkası boş süt taşını çınlatır. Etrafı göstermez.
+// Etrafı görmek için orcik yenir (orcik.js).
 HK.Yanki = class {
   constructor(oyun) {
     this.oyun = oyun;
     this.halkalar = [];
     this.dolular = [];              // vurulan dolu taşlar, kısa süre soluk çerçeveyle görünür
     this.bekleme = 0;
+    this.orcik = new HK.Orcik(oyun);
     this.g = oyun.add.graphics().setDepth(-400);
     oyun.input.keyboard.on('keydown-Q', () => this.at());
   }
@@ -29,7 +31,7 @@ HK.Yanki = class {
   }
   dus(x, y) {
     const o = this.oyun, A = HK.AYAR.yanki;
-    this.halkalar.push({ x, y, t: 0 });
+    this.halkalar.push({ x, y, t: 0, ses: true });
     o.events.emit('ses', { x, y, yaricap: A.yaricap, kaynak: 'tas' });
     if (o.nobetciler.some(n => n.durum !== 'baygin' && HK.uzaklik(n, { x, y }) <= A.yaricap)) HK.replik();
     // En yakın süt taşı ses verir: arkası boşsa çınlar, doluysa tok
@@ -45,11 +47,12 @@ HK.Yanki = class {
       o.yazi('Tok. Bu taş dolu.');
     }
   }
-  // (x,y) yankıyla ne kadar aydınlandı: 0-1
+  // (x,y) ne kadar aydınlandı: 0-1. Taşın ses halkası aydınlatmaz; orcik ve LD'nin gösterdiği yer aydınlatır
   acik(x, y) {
     const A = HK.AYAR.yanki;
-    let en = 0;
+    let en = this.orcik.acik(x, y);
     for (const h of this.halkalar) {
+      if (h.ses) continue;
       const cap = Math.min(1, h.t / 0.35) * A.yaricap;
       if (Math.hypot(x - h.x, y - h.y) <= cap) en = Math.max(en, Math.min(1, (A.sure + 0.35 - h.t) / 0.5));
     }
@@ -58,12 +61,13 @@ HK.Yanki = class {
   guncelle(dt) {
     const A = HK.AYAR.yanki;
     this.bekleme = Math.max(0, this.bekleme - dt);
+    this.orcik.guncelle(dt);
     this.g.clear();
-    this.halkalar = this.halkalar.filter(h => (h.t += dt) < A.sure + 0.35);
+    this.halkalar = this.halkalar.filter(h => (h.t += dt) < (h.ses ? 0.9 : A.sure + 0.35));
     for (const h of this.halkalar) {
-      const r = Math.min(1, h.t / 0.35) * A.yaricap, n = [];
+      const r = Math.min(1, h.t / (h.ses ? 0.8 : 0.35)) * A.yaricap, n = [];    // ses halkası: nöbetçinin duyduğu alan
       for (let i = 0; i < 40; i++) n.push({ x: h.x + Math.cos(i * Math.PI / 20) * r, y: h.y + Math.sin(i * Math.PI / 20) * r });
-      this.g.lineStyle(2, 0xf4e6c2, 0.7 * (1 - h.t / (A.sure + 0.35)));
+      this.g.lineStyle(2, 0xf4e6c2, 0.7 * (1 - h.t / (h.ses ? 0.9 : A.sure + 0.35)));
       HK.zemineCiz(this.g, n); this.g.strokePath();
     }
     this.dolular = this.dolular.filter(k => (k.t += dt) < A.sure);

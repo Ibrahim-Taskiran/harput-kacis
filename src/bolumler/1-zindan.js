@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => HK.ZINDAN.forEach(ad => { HK
 HK.BOLUMLER[1] = {
   ad: 'Zindan',
   ipucu: 'Nöbetçinin arkası dönük. Shift ile sessizce yaklaş, E ile bayılt.',
-  ipucu2: 'Q: farenin gösterdiği yere taş at. Ak taşların yankısını dinle.',
+  ipucu2: 'F: orcik ye, etrafını gör. Q: taş at, nöbetçiyi sese çek.',
   harita: [
     '             ######      ',
     '             #....#      ',

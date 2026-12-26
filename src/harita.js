@@ -9,7 +9,8 @@ HK.Harita = class {
     this.oyun = oyun;
     HK.muzik.cal(oyun.bolum === 3 ? 'yalniz' : 'hareketli');
     oyun.events.once('shutdown', () => HK.muzik.sus());
-    if (tanim.kur) oyun.events.once('create', () => tanim.kur(oyun));   // bölümün kendi kişileri (1. bölümde tutsaklar)
+    // Bölümün kendi kişileri ve görünümü. Ardından ışık hemen verilir: açılış konuşmasında oyun durur, yoksa taşlar aydınlık kalır
+    if (tanim.kur) oyun.events.once('create', () => { tanim.kur(oyun); oyun.harita.isikVer(); });
     this.kareler = tanim.harita.map(s => s.split(''));
     this.boy = this.kareler.length;
     this.en = Math.max(...this.kareler.map(s => s.length));

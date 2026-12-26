@@ -19,17 +19,19 @@ Tarayıcıda oynanan, üç bölümlük ve yaklaşık 5 dakikalık izometrik bir 
 | Shift | Sessiz yürüme |
 | Space | Atılma |
 | E | Etkileşim, arkadan yakalama |
-| Q | Fareyle gösterilen yere taş atma |
+| Q | Fareyle gösterilen yere taş atma (ses çıkarır) |
+| F | Orcik yeme (karanlıkta etrafını görme) |
 | Esc | Duraklatma |
 
 ## Özgün fikir
 
-- **Yankı:** Atılan taşın sesi karanlıkta duvarları ve nöbetçileri kısa süre gösterir. Aynı sesi nöbetçiler de duyar.
+- **Orcik:** Cevizli Harput tatlısı. Yenince Bond kısa süre karanlıkta duvarları ve nöbetçileri görür, sonra zamanla yeniden dolar.
+- **Taş:** Yalnız ses çıkarır. Nöbetçi sese gider, arkası boş süt taşı çınlar.
 - **Kısalan gölgeler:** Gün ağardıkça daha uzağı görürsün ama saklandığın gölgeler küçülür.
 
 ## Bölümler
 
-1. **Zindan:** Yankıyla yolunu bul, hücreden çık, 1. anahtarı al.
+1. **Zindan:** Orcikle yolunu bul, hücreden çık, 1. anahtarı al.
 2. **Kale içi:** Gölgeden gölgeye geç, 2. anahtarı al.
 3. **Surlar:** 3. anahtarı al, güneş doğmadan kapıya ulaş.
 

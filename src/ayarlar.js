@@ -14,7 +14,8 @@ HK.AYAR = {
     atilmaHizi: 14,                // kare/sn
     ivme: 0.05                     // hıza ulaşma süresi, sn (büyürse yürüyüş ağırlaşır)
   },
-  yanki: { menzil: 6, bekleme: 3, yaricap: 5, sure: 1.5 },
+  yanki: { menzil: 6, bekleme: 3, yaricap: 5, sure: 1.5 },   // yaricap: taşın sesi kaç kareden duyulur
+  orcik: { yaricap: 7, sure: 8, dolma: 18 },                 // yenince kaç kare öteyi, kaç sn görür; etkisi bitince kaç sn'de dolar
 
   // ---------- HUSEYIN ----------
   nobetci: {
