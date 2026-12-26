@@ -10,7 +10,9 @@ HK.AYAR = {
   bond: {
     yurume: 3, sessiz: 1.6,        // kare/sn
     adimSesi: 1.5,                 // kare
-    atilma: 2.5, atilmaBekleme: 1.2, atilmaSesi: 3
+    atilma: 2.5, atilmaBekleme: 1.2, atilmaSesi: 3,
+    atilmaHizi: 14,                // kare/sn
+    ivme: 0.05                     // hıza ulaşma süresi, sn (büyürse yürüyüş ağırlaşır)
   },
   yanki: { menzil: 6, bekleme: 3, yaricap: 5, sure: 1.5 },
 

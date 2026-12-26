@@ -78,3 +78,4 @@ Depoya eklenen her görsel ve ses buraya yazılır.
 | Dosya | Kaynak | Lisans |
 | --- | --- | --- |
 | _Henüz eklenmedi_ | | |
+| Müzik ve efektler (`src/ses.js`) | Kodla üretilir, ezgiler bu oyun için yazıldı; dosya yok | Ekibin kendi işi |

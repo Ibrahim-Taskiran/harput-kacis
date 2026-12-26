@@ -7,6 +7,8 @@
 HK.Harita = class {
   constructor(oyun, tanim) {
     this.oyun = oyun;
+    HK.muzik.cal(oyun.bolum === 3 ? 'yalniz' : 'hareketli');
+    oyun.events.once('shutdown', () => HK.muzik.sus());
     this.kareler = tanim.harita.map(s => s.split(''));
     this.boy = this.kareler.length;
     this.en = Math.max(...this.kareler.map(s => s.length));
