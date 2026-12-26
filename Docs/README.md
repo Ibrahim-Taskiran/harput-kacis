@@ -79,5 +79,6 @@ Depoya eklenen her görsel ve ses buraya yazılır.
 | --- | --- | --- |
 | `assets/gorsel/harput/` (minare, kapı, sur taşları, ova) | Ekip için Blender ile üretildi | Kendi üretimimiz |
 | `assets/gorsel/kisi/` (karakterler, portreler) | Ekibin referans görsellerinden kesildi, yürüme kareleri kodla üretildi | Referansların kaynağı ve lisansı ekipçe doğrulanacak |
+| `assets/yazi/` (Cinzel Decorative, Cinzel, Alegreya) | github.com/google/fonts, yalnız Latin ve Türkçe harfler bırakıldı | SIL OFL 1.1, `assets/yazi/lisans_ofl.txt` |
 | `lib/phaser.min.js` | https://phaser.io (3.90.0) | MIT |
 | Müzik ve efektler (`src/ses.js`) | Kodla üretilir, ezgiler bu oyun için yazıldı; dosya yok | Ekibin kendi işi |

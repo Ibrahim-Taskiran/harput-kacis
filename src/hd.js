@@ -4,15 +4,16 @@
   const HD = ['harput', 'kisi'];
   const KISILER = ['bond', 'yoresel', 'nobetci', 'banu', 'belek'], YUZLER = ['bond', 'yoresel', 'nobetci', 'banu'];
   const yol = (klasor, ad) => `./assets/gorsel/${klasor}/${ad}.webp`;
-  for (const ad of KISILER) HK.DOSYALAR['s-' + ad] = yol('kisi', ad);
+  for (const ad of KISILER) HK.DOSYALAR['s-' + ad] = yol('kisi', 'k_' + ad);
+  for (const ad of YUZLER) HK.DOSYALAR['b-' + ad] = yol('kisi', 'b_' + ad);
+  HK.DOSYALAR.siluet = yol('kisi', 'siluet');
   for (const ad of YUZLER) HK.DOSYALAR['p-' + ad] = yol('kisi', 'portre_' + ad);
-  for (const ad of ['buyuk_bond', 'buyuk_nobetci', 'buyuk_banu']) HK.DOSYALAR[ad] = yol('kisi', ad);
   HK.DOSYALAR.kapak = yol('harput', 'kapak');
   HK.DOSYALAR.anahtar = yol('harput', 'anahtar');
 
   // Dokuyu yarı boyda gösterir ama bütün piksellerini kullanır
-  const yarila = doku => {
-    const f = doku.get();
+  const yarila = (doku, kare) => {
+    const f = doku.get(kare);
     f.width /= 2; f.height /= 2; f.data.sourceSize.w /= 2; f.data.sourceSize.h /= 2;   // realWidth buradan okunur
     f.halfWidth /= 2; f.halfHeight /= 2; f.cutWidth /= 2; f.cutHeight /= 2;
     f.centerX /= 2; f.centerY /= 2;
@@ -27,8 +28,12 @@
     oyun.canvas.width = r.width * 2; oyun.canvas.height = r.height * 2;
     gl.viewport(0, 0, r.width, r.height); gl.scissor(0, 0, r.width, r.height);
   };
+  // Oyunun bütün yazıları aynı yazı tipini ve 2 kat çözünürlüğü kullanır
   const yaz = Phaser.GameObjects.GameObjectFactory.prototype.text;
-  Phaser.GameObjects.GameObjectFactory.prototype.text = function (...a) { return yaz.apply(this, a).setResolution(2); };
+  Phaser.GameObjects.GameObjectFactory.prototype.text = function (x, y, metin, stil = {}) {
+    const aile = /^(Baslik|Dugme|Metin)$/.test(stil.fontFamily) ? stil.fontFamily : stil.fontStyle === 'bold' ? 'MetinKalin' : 'Metin';
+    return yaz.call(this, x, y, metin, { ...stil, fontFamily: aile + ', Georgia, serif' }).setResolution(2);
+  };
 
   // ---------- Yükleme ----------
   const Y = HK.Yukle.prototype, onYukle = Y.preload, kur = Y.create;
@@ -37,6 +42,7 @@
     const { W, H } = HK.AYAR.ekran, cubuk = this.add.graphics();
     HK.metin(this, H / 2 - 30, 'Harput uyanıyor...', 24, '#ffd45e');
     this.load.on('progress', p => cubuk.clear().fillStyle(0x222a48).fillRect(W / 2 - 150, H / 2 + 10, 300, 6).fillStyle(0xffd45e).fillRect(W / 2 - 150, H / 2 + 10, 300 * p, 6));
+    for (const [ad, dosya] of [['Baslik', 'baslik'], ['Dugme', 'dugme'], ['Metin', 'metin'], ['MetinKalin', 'metin_kalin']]) this.load.font(ad, `./assets/yazi/${dosya}.woff2`, 'woff2');
     onYukle.call(this);
   };
   Y.create = function () {
@@ -48,20 +54,17 @@
       d.getContext().drawImage(t.get(kaynak).getSourceImage(), x, y, w, h, 0, 0, w, h); d.refresh(); yarila(d);
     };
     for (const ad of KISILER) {
-      for (let r = 0; r < 4; r++) for (let c = 0; c < 9; c++) kes('s-' + ad, `${ad}_${r}_${c}`, c * 192, r * 176, 192, 176);
-      kes('s-' + ad, ad, 0, 176, 192, 176);
+      const d = t.get('s-' + ad), N = HK.KARE[ad].N;
+      for (let i = 0; i < N * 4; i++) { const kare = `${Math.floor(i / N)}_${i % N}`; d.add(kare, 0, i % 16 * 192, Math.floor(i / 16) * 176, 192, 176); yarila(d, kare); }
+      kes('s-' + ad, ad, N % 16 * 192, Math.floor(N / 16) * 176, 192, 176);
     }
+    for (const ad of YUZLER) for (let i = 0; i < HK.KARE[ad].dur[1]; i++) { t.get('b-' + ad).add(String(i), 0, i % 4 * 768, Math.floor(i / 4) * 704, 768, 704); yarila(t.get('b-' + ad), String(i)); }
     for (const ad of YUZLER) for (let i = 0; i < 4; i++) kes('p-' + ad, `yuz-${ad}-${i}`, i * 280, 0, 280, 290);
     isikDokulari(t);
+    HK.menuDokulari((ad, w, h, ciz) => { if (t.exists(ad)) return; const d = t.createCanvas(ad, w * 2, h * 2), c = d.getContext(); c.scale(2, 2); ciz(c); d.refresh(); yarila(d); });
     kur.call(this);
   };
 
-  // Ekranda baktığı yöne göre kare: 0 önden, 1 çapraz, 2 yandan, 3 arkadan. Sol yön aynalanır.
-  HK.kisiDoku = (ad, aci, yol, yuruyor) => {
-    const x = Math.abs(Math.cos(aci) - Math.sin(aci)), y = Math.cos(aci) + Math.sin(aci), e = Math.atan2(y, x) * 180 / Math.PI;
-    const yon = e > 68 ? 0 : e > 20 ? 1 : e > -20 ? 2 : 3;
-    return `${ad === 'bond' ? HK.kilik || 'bond' : ad}_${yon}_${yuruyor ? 1 + Math.floor(yol * 5) % 8 : 0}`;
-  };
   // Konuşanın portresi. satir.yuz: 0 sakin, 1 şaşkın, 2 şüpheli (nöbetçide bağıran), 3 üzgün
   HK.yuz = satir => {
     const ad = { Bond: HK.kilik || 'bond', Banu: 'banu', 'Nöbetçi': 'nobetci' }[satir.kim];
@@ -191,40 +194,15 @@
     ucusan(s, [0xffd98a, 0xff9a4a], 6000, 120).setDepth(1);
     s.add.graphics().fillGradientStyle(0x05060c, 0x05060c, 0x05060c, 0x05060c, 0, 0, 0.92, 0.92).fillRect(0, H - 170, W, 170);
     s.add.graphics().fillGradientStyle(0x05060c, 0x05060c, 0x05060c, 0x05060c, 0.6, 0.6, 0, 0).fillRect(0, 0, W, 190);
-    const kisi = (doku, x, boy, cevir) => {
-      const k = s.add.image(cevir ? x + 60 : x - 60, H + 14, doku).setOrigin(0.5, 1).setFlipX(cevir).setAlpha(0);
-      k.setScale(boy / k.height);
-      s.tweens.add({ targets: k, x, alpha: 1, duration: 800, ease: 'Cubic.easeOut' });
-      s.tweens.add({ targets: k, scaleY: k.scaleY * 1.012, duration: 1700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-    };
-    if (ad === 'Baslangic') { kisi('buyuk_bond', 118, 372, false); kisi('buyuk_nobetci', 850, 372, true); }
-    else if (ad === 'Kaybetme') {
-      const b = HK.kilik || 'bond';
-      if (gok === '#b9654a') kisi(`yuz-${b}-3`, 480, 260, false);
-      else { kisi(`yuz-${b}-1`, 330, 260, false); kisi('yuz-nobetci-2', 640, 270, true); }
-    }
+    // Kale farenin tersine hafifçe kayar
+    kale.setScale(1.14); s.tweens.add({ targets: kale, scale: 1.03, duration: 2600, ease: 'Cubic.easeOut' });
+    const kay = () => { kale.x += (W / 2 + (W / 2 - s.input.activePointer.x) * 0.016 - kale.x) * 0.06; };
+    s.events.on('update', kay); s.events.once('shutdown', () => s.events.off('update', kay));
   };
   HK.metin = (eski => (s, y, yazi, boy, renk) => {
     const m = eski(s, y, yazi, boy, renk);
     return m.setDepth(5).setShadow(0, 3, '#05060c', 8, true, true);
   })(HK.metin);
-  HK.dugme = (eski => (s, y, yazi, tikla) => {
-    const d = eski(s, y, yazi, tikla).setShadow(0, 0, '#000', 0, false, false);
-    const hale = s.add.image(d.x, d.y, 'hale').setTint(0xffb84a).setBlendMode(Phaser.BlendModes.ADD).setScale(1.5, 0.6).setAlpha(0.5).setDepth(4);
-    s.tweens.add({ targets: hale, alpha: 0.2, duration: 900, yoyo: true, repeat: -1 });
-    return d;
-  })(HK.dugme);
-
-  // Bitişte arkada kale, iki yanda ayrılmayan ikili
-  const bitis = HK.Bitis.prototype.create;
-  HK.Bitis.prototype.create = function () {
-    const { W, H } = HK.AYAR.ekran;
-    this.add.image(W / 2, H + 40, 'kapak').setOrigin(0.5, 1).setTint(0x3a3550).setAlpha(0.55);
-    sis(this, 0x8f9ad0, 0.2, 0, 0.012); ucusan(this, [0xffd98a], 6000, 160).setDepth(1);
-    this.add.image(120, H, `yuz-yoresel-3`).setOrigin(0.5, 1).setScale(1.5); this.add.image(W - 120, H, 'yuz-banu-3').setOrigin(0.5, 1).setScale(1.5);
-    this.cameras.main.fadeIn(900);
-    bitis.call(this);
-  };
   // Açılışın ilk karesi de aynı kale
   HK.Acilis.prototype.kale = function () {
     const g = this.add.graphics(), { W } = HK.AYAR.ekran;

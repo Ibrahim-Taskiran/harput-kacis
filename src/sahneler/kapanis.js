@@ -3,6 +3,7 @@ HK.Kapanis = {
   async baslat(oyun) {
     oyun.durdu = true;
     oyun.yazi('Kapı açıldı!');
+    oyun.harput.banu.el = false;
     const h = oyun.harita, kapi = h.kapiYeri, b = oyun.bond, H = oyun.harput, kam = oyun.cameras.main;
     const y = kapi.y + 0.5;
     const bekle = ms => new Promise(r => oyun.time.delayedCall(ms, r));

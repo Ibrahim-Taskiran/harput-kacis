@@ -99,20 +99,10 @@ HK.Harput = class {
     k.isik.fillStyle(0xff8a2a, 0.13).fillEllipse(0, 0, 150 * t, 75 * t).fillEllipse(0, 0, 90 * t, 45 * t);
     k.isik.fillStyle(0xff8a2a, 0.9).fillCircle(16, -48, 7 * t).fillStyle(0xffe08a, 1).fillCircle(16, -47, 4 * t);
   }
-  // Kişiyi yürütür: yürüyüş karesini seçer, olmayanı (Belek Gazi) hafifçe sallar
-  yurut(k, x, y) {
-    const dx = x - k.x, dy = y - k.y, u = Math.hypot(dx, dy);
-    k.x = x; k.y = y; k.yol = (k.yol || 0) + u;
-    if (u) k.aci = Math.atan2(dy, dx);
-    k.resim.setTexture(HK.kisiDoku(k.ad, k.aci || 0, k.yol, u > 0)).setFlipX(Math.cos(k.aci || 0) - Math.sin(k.aci || 0) < -0.01);
-    this.yerlestir(k);
-  }
-
   // Oyun hissi: hedef oku, tehlike kızıllığı, bayıltma ipucu
   hisKur() {
     const o = this.oyun, { W, H } = HK.AYAR.ekran, sabit = n => n.setScrollFactor(0).setDepth(14500);
-    this.kizil = sabit(o.add.graphics()).setAlpha(0);
-    for (let i = 0; i < 12; i++) this.kizil.lineStyle(8, 0xff2a1a, 0.5 * (1 - i / 12)).strokeRect(i * 8, i * 8, W - i * 16, H - i * 16);
+    this.kizil = sabit(o.add.image(W / 2, H / 2, 'kenar')).setDisplaySize(W, H).setTint(0xff2a1a).setAlpha(0);
     this.bayilt = o.add.text(0, 0, 'E  Bayılt', { fontFamily: 'sans-serif', fontSize: 15, fontStyle: 'bold', color: '#1a1320', backgroundColor: '#ff9a5a', padding: { x: 7, y: 3 } }).setOrigin(0.5).setDepth(9600).setVisible(false);
     if (!this.tanim.sur) return;
     this.hedefYazi = sabit(o.add.text(20, 50, '', { fontFamily: 'sans-serif', fontSize: 15, color: '#f0e6d2', stroke: '#05060c', strokeThickness: 4 }));
@@ -127,9 +117,6 @@ HK.Harput = class {
   }
   hisGuncelle(dt) {
     const o = this.oyun, b = o.bond, kam = o.cameras.main;
-    this.bondYol = (this.bondYol || 0) + (b.hareketli ? dt * (b.tus.SHIFT.isDown ? 1.6 : 3) : 0);
-    b.resim.setTexture(HK.kisiDoku('bond', Math.atan2(b.yon.y, b.yon.x), this.bondYol, b.hareketli));
-
     const tehlike = Math.max(...o.nobetciler.map(n => n.fark));
     if (tehlike > 0 && !this.tehlike) kam.shake(160, 0.005);
     this.tehlike = tehlike;
@@ -210,7 +197,7 @@ HK.Harput = class {
     const u = HK.uzaklik(h, b), adim = HK.AYAR.banuHiz * dt;
     if (u <= adim) {
       this.yurut(b, h.x, h.y); this.banuYolu.shift();
-      if (!this.banuYolu.length) { this.yurut(b, b.x, b.y); this.oyun.balon(b, 'Bond, çabuk!'); }
+      if (!this.banuYolu.length) { b.el = true; this.oyun.balon(b, 'Bond, çabuk!'); }
     } else this.yurut(b, b.x + (h.x - b.x) / u * adim, b.y + (h.y - b.y) / u * adim);
   }
 };
