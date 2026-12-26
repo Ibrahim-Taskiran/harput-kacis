@@ -19,7 +19,10 @@ HK.AYAR = {
     hiz: 1.6, koni: 70,            // kare/sn, derece
     dolma: 0.8, bosalma: 1.5,      // fark edilme çubuğu, sn
     bakma: 4,                      // sese gidince bakma süresi, sn
-    yakalamaMesafe: 1, baygin: 20
+    yakalamaMesafe: 1, baygin: 20,
+    sesHizi: 2.1, irkilme: 0.35,   // sese giderken kare/sn; yürümeden önce duraksama, sn
+    noktaBekleme: 0.8,             // devriye ucunda durma, sn
+    bayilmaSesi: 2                 // kare
   },
 
   // ---------- IBRAHIM ----------

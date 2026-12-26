@@ -35,17 +35,17 @@ Her parçada 14:00'e kadar 5, 16:20'den sonra 5 iş var.
 
 **14:00'e kadar**
 
-- [ ] Kenney paketini indir; zemin, duvar ve karakteri oyuna koy
-- [ ] Nöbetçiyi ayarla: devriye, koni, fark edilme, sese gitme
-- [ ] Kale içi haritasını yap: avlu, komutanın odası, iki yol, 3 nöbetçi
-- [ ] 2. anahtar, gizli anlaşmalar ve tanıdık el yazılı mektup
-- [ ] Başlangıç, kaybetme ve bitiş ekranları
+- [x] Kenney paketini indir; zemin, duvar ve karakteri oyuna koy
+- [x] Nöbetçiyi ayarla: devriye, koni, fark edilme, sese gitme
+- [x] Kale içi haritasını yap: avlu, komutanın odası, iki yol, 3 nöbetçi
+- [x] 2. anahtar, gizli anlaşmalar ve tanıdık el yazılı mektup
+- [x] Başlangıç, kaybetme ve bitiş ekranları
 
 **16:20'den sonra**
 
-- [ ] Arkadan yakalama: nöbetçi bayılır, 20 saniye sonra uyanır
-- [ ] Işık ve renk: gece lacivert, meşale turuncu, süt taşı krem
-- [ ] Konuşma portreleri: Bond, Banu, nöbetçi
+- [x] Arkadan yakalama: nöbetçi bayılır, 20 saniye sonra uyanır
+- [x] Işık ve renk: gece lacivert, meşale turuncu, süt taşı krem
+- [x] Konuşma portreleri: Bond, Banu, nöbetçi
 - [ ] Oyunu üç yabancıya oynat, takıldıkları yeri not al
 - [ ] Sayıları dengele (süre, koni, fark edilme)
 
