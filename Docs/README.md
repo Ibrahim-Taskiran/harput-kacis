@@ -6,7 +6,7 @@ Yıl 1122. Urfa Kontu Bond, bilgi almak için girdiği Harput Kalesi'nde yakalan
 
 Tarayıcıda oynanan, üç bölümlük ve yaklaşık 5 dakikalık izometrik bir gizlilik oyunu.
 
-**Durum:** Geliştiriliyor. Aşağıdakiler hedeflenen tasarımdır; oyun kodu henüz eklenmedi.
+**Oyna:** https://latverian.vercel.app · **Takım:** Latverian
 
 ## Nasıl oynanır
 
@@ -48,7 +48,7 @@ Hikâye kurgudur; Belek Gazi'nin 1122'de Urfa kontunu bu kaleye hapsetmesinden e
 
 ## Bilgisayarda çalıştırma
 
-Oyun kodu eklendikten sonra:
+Terminalde:
 
 ```
 git clone https://github.com/Ibrahim-Taskiran/harput-kacis.git
