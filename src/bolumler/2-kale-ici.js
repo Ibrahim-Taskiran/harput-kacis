@@ -5,7 +5,6 @@
 HK.BOLUMLER[2] = {
   ad: 'Kale içi',
   ipucu: 'Önce komutanın odasına gir. Anahtarın yeri belgede yazıyor.',
-  gizli: true,
   harita: [
     '######################',
     '#......#........######',
