@@ -77,4 +77,5 @@ Depoya eklenen her görsel ve ses buraya yazılır.
 
 | Dosya | Kaynak | Lisans |
 | --- | --- | --- |
-| _Henüz eklenmedi_ | | |
+| `assets/gorsel/harput/*.png` (minare, kapı) | Ekip için Blender ile üretildi | Kendi üretimimiz |
+| `lib/phaser.min.js` | https://phaser.io (3.90.0) | MIT |
