@@ -9,6 +9,16 @@
 </head>
 <body>
 <div id="oyun"></div>
+<script>
+// Zayıf ağda bir kod dosyası inmezse sayfa kendini yeniler (en çok 10 kez); inenler önbellekten gelir
+let eksik = false;
+addEventListener('error', e => { if (e.target.tagName === 'SCRIPT') eksik = true; }, true);
+addEventListener('load', () => {
+  const n = +sessionStorage.getItem('yenileme') || 0;
+  if (eksik && n < 10) { sessionStorage.setItem('yenileme', n + 1); setTimeout(() => location.reload(), 400); }
+  else sessionStorage.removeItem('yenileme');
+});
+</script>
 <script src="./lib/phaser.min.js"></script>
 <!-- ORTAK -->
 <script src="./src/ayarlar.js"></script>
