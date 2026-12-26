@@ -9,6 +9,7 @@ HK.Harita = class {
     this.oyun = oyun;
     HK.muzik.cal(oyun.bolum === 3 ? 'yalniz' : 'hareketli');
     oyun.events.once('shutdown', () => HK.muzik.sus());
+    if (tanim.kur) oyun.events.once('create', () => tanim.kur(oyun));   // bölümün kendi kişileri (1. bölümde tutsaklar)
     this.kareler = tanim.harita.map(s => s.split(''));
     this.boy = this.kareler.length;
     this.en = Math.max(...this.kareler.map(s => s.length));
