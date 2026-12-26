@@ -10,7 +10,9 @@ HK.AYAR = {
   bond: {
     yurume: 3, sessiz: 1.6,        // kare/sn
     adimSesi: 1.5,                 // kare
-    atilma: 2.5, atilmaBekleme: 1.2, atilmaSesi: 3
+    atilma: 2.5, atilmaBekleme: 1.2, atilmaSesi: 3,
+    atilmaHizi: 14,                // kare/sn
+    ivme: 0.05                     // hıza ulaşma süresi, sn (büyürse yürüyüş ağırlaşır)
   },
   yanki: { menzil: 6, bekleme: 3, yaricap: 5, sure: 1.5 },
 
@@ -19,7 +21,10 @@ HK.AYAR = {
     hiz: 1.6, koni: 70,            // kare/sn, derece
     dolma: 0.8, bosalma: 1.5,      // fark edilme çubuğu, sn
     bakma: 4,                      // sese gidince bakma süresi, sn
-    yakalamaMesafe: 1, baygin: 20
+    yakalamaMesafe: 1, baygin: 20,
+    sesHizi: 2.1, irkilme: 0.35,   // sese giderken kare/sn; yürümeden önce duraksama, sn
+    noktaBekleme: 0.8,             // devriye ucunda durma, sn
+    bayilmaSesi: 2                 // kare
   },
 
   // ---------- IBRAHIM ----------
@@ -29,6 +34,7 @@ HK.AYAR = {
     final: 45,                         // 3. anahtardan sonra kalan süre
     uyari: 3                           // evre değişmeden kaç sn önce horoz öter
   },
+  banuHiz: 3.4,                    // kare/sn, final koşusunda önden gider
   golgedeGorulme: 1.5,             // gölgedeyken ancak bu kadar yakından görülürsün
   // bit: kalan süre bunun altına inince sonraki evre başlar
   evreler: [

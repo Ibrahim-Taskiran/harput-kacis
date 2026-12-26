@@ -35,17 +35,17 @@ Her parçada 14:00'e kadar 5, 16:20'den sonra 5 iş var.
 
 **14:00'e kadar**
 
-- [ ] Kenney paketini indir; zemin, duvar ve karakteri oyuna koy
-- [ ] Nöbetçiyi ayarla: devriye, koni, fark edilme, sese gitme
-- [ ] Kale içi haritasını yap: avlu, komutanın odası, iki yol, 3 nöbetçi
-- [ ] 2. anahtar, gizli anlaşmalar ve tanıdık el yazılı mektup
-- [ ] Başlangıç, kaybetme ve bitiş ekranları
+- [x] Kenney paketini indir; zemin, duvar ve karakteri oyuna koy
+- [x] Nöbetçiyi ayarla: devriye, koni, fark edilme, sese gitme
+- [x] Kale içi haritasını yap: avlu, komutanın odası, iki yol, 3 nöbetçi
+- [x] 2. anahtar, gizli anlaşmalar ve tanıdık el yazılı mektup
+- [x] Başlangıç, kaybetme ve bitiş ekranları
 
 **16:20'den sonra**
 
-- [ ] Arkadan yakalama: nöbetçi bayılır, 20 saniye sonra uyanır
-- [ ] Işık ve renk: gece lacivert, meşale turuncu, süt taşı krem
-- [ ] Konuşma portreleri: Bond, Banu, nöbetçi
+- [x] Arkadan yakalama: nöbetçi bayılır, 20 saniye sonra uyanır
+- [x] Işık ve renk: gece lacivert, meşale turuncu, süt taşı krem
+- [x] Konuşma portreleri: Bond, Banu, nöbetçi
 - [ ] Oyunu üç yabancıya oynat, takıldıkları yeri not al
 - [ ] Sayıları dengele (süre, koni, fark edilme)
 
@@ -53,18 +53,18 @@ Her parçada 14:00'e kadar 5, 16:20'den sonra 5 iş var.
 
 **14:00'e kadar**
 
-- [ ] Saati ve gökyüzü şeridini ayarla, süre bitince kaybetme
-- [ ] Gölge evrelerini bitir: 3 kare, 2 kare, 1 kare, şafakta yalnız minare
-- [ ] Surlar haritasını yap: 3 nöbetçi, kapı kameraya bakan kenarda
-- [ ] Kule konuşması, 3. anahtar, saatin 45 saniyeye sabitlenmesi
-- [ ] Kapıdan çıkınca kazanma, siyah ekranda The End
+- [x] Saati ve gökyüzü şeridini ayarla, süre bitince kaybetme
+- [x] Gölge evrelerini bitir: 3 kare, 2 kare, 1 kare, şafakta yalnız minare
+- [x] Surlar haritasını yap: 3 nöbetçi, kapı kameraya bakan kenarda
+- [x] Kule konuşması, 3. anahtar, saatin 45 saniyeye sabitlenmesi
+- [x] Kapıdan çıkınca kazanma, siyah ekranda The End
 
 **16:20'den sonra**
 
-- [ ] Eğri Minare (17:00'ye kadar Blender'dan çıkmazsa düz çizim)
+- [x] Eğri Minare (17:00'ye kadar Blender'dan çıkmazsa düz çizim)
 - [ ] Kale kapısı, içten ve dıştan
-- [ ] Belek Gazi ve arkadan yaklaşan meşale hattı
-- [ ] Kapanış sahnesinin tamamı, kamera kapının dışında
+- [x] Belek Gazi ve arkadan yaklaşan meşale hattı
+- [x] Kapanış sahnesinin tamamı, kamera kapının dışında
 - [ ] Sunum: tek cümle, canlı gösterim, Harput ögeleri, sürpriz kural
 
 ## Ortak işler

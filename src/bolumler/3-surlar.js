@@ -1,22 +1,25 @@
 // Sahibi: IBRAHIM. Kapı (K) kameraya bakan sağ kenarda, dışı (d) görünür kalmalı.
 HK.BOLUMLER[3] = {
   ad: 'Surlar',
-  ipucu: 'Kuleye ulaş. Şafak sökünce yalnız Eğri Minare\'nin gölgesi kalır.',
-  minare: [13, -1],
+  ipucu: 'Burçların gölgesinde saklan. Shift ile nöbetçinin arkasına sokul, E ile bayılt.',
+  sur: true,            // kendi taşları: HK.Harput.surKur
+  minare: [15, 0],
+  banuYolu: [[15, 5], [22, 5], [24, 5]],   // kuleden kapıya, minare gölgesi boyunca
   harita: [
     '##########################    ',
     '#.....#.......#Z.#.......#dddd',
-    '#.B...#.......#..#.......#dddd',
-    '#..D.....D....#.##..D....#dddd',
-    '#.....................mmmKdddd',
-    '#....D......mmmmmmmmmmmmm#dddd',
-    '#.........D..............#dddd',
+    '#.B...#D......#..#.......#dddd',
+    '#.....#....#..#.##..D....#dddd',
+    '#..D..#.D..#..........mmmKdddd',
+    '#..........#mmmmmmmmmmmmm#dddd',
+    '#....D.....#..D..........#dddd',
     '##########################    '
   ],
+  // 3. nöbetçi minare gölgesinin içinde yürür: karşıdan gelince yana çekilmek gerekir
   nobetciler: [
-    { yol: [[7, 4], [13, 4]] },
-    { yol: [[18, 2], [24, 2]] },
-    { yol: [[21, 1]], bak: 90 }
+    { yol: [[9, 5], [2, 5]] },
+    { yol: [[13, 1], [13, 6]] },
+    { yol: [[23, 5], [16, 5]] }
   ],
   kuleKonusmasi: [
     { kim: 'Banu', metin: 'Beni kaçırmaya seni mi yolladılar?' },

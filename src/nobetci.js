@@ -1,4 +1,12 @@
 // Sahibi: HUSEYIN. Devriye, görüş konisi, fark edilme, sese gitme.
+// Devriyedeki iki nöbetçi arada atışır. Ağzı Harputlu birine okutun.
+HK.ATISMALAR = [
+  ['Gakgoş, uyisen mi?', 'Yoh, gözümi dinlendirirem.'],
+  ['Bu taşların harcına süt katmışlar, doğri mi?', 'Doğri. Su yohmuş, süt varmış.'],
+  ['Casusi yakalamışlar, duydin mi?', 'Duydim. Adıni iki kere söylemiş.'],
+  ['Çorba kaldi mi?', 'Mahkûma verdiler, biz aç.'],
+  ['Sabaha çoh var mi?', 'Horoza sor, ben nöbetçiyem.']
+];
 HK.Nobetci = class {
   constructor(oyun, tanim) {
     this.oyun = oyun; this.tanim = tanim;
@@ -6,9 +14,12 @@ HK.Nobetci = class {
     this.x = this.yol[0].x; this.y = this.yol[0].y;
     this.sira = this.yol.length > 1 ? 1 : 0;
     this.aci = (tanim.bak || 0) * Math.PI / 180;
-    this.durum = 'devriye';         // devriye | ses | bak | don
-    this.rota = []; this.sayac = 0; this.fark = 0;
+    this.durum = 'devriye';         // devriye | ses | bak | don | baygin
+    this.rota = []; this.sayac = 0; this.fark = 0; this.dur = 0;
+    this.yurunen = 0; this.yuruyor = false; this.sohbet = 5 + Math.random() * 8;
     this.resim = oyun.add.image(0, 0, 'nobetci').setOrigin(0.5, 0.92);
+    this.isik = oyun.add.image(0, 0, 'isik').setBlendMode(Phaser.BlendModes.ADD).setDepth(-450);
+    this.isaret = oyun.add.text(0, 0, '', { fontFamily: 'Georgia, serif', fontSize: 28, fontStyle: 'bold', stroke: '#05060c', strokeThickness: 5 }).setOrigin(0.5, 1).setDepth(9002);
     this.g = oyun.add.graphics().setDepth(-500);
     this.cubuk = oyun.add.graphics().setDepth(9001);
     this.ciz(false);
@@ -19,12 +30,28 @@ HK.Nobetci = class {
     if (this.durum === 'baygin' || HK.uzaklik(ses, this) > ses.yaricap) return;
     const rota = this.oyun.harita.yol(this, ses);
     if (!rota.length) { this.aci = Math.atan2(ses.y - this.y, ses.x - this.x); this.durum = 'bak'; this.sayac = 1; return; }
+    if (this.durum !== 'ses') this.dur = HK.AYAR.nobetci.irkilme;
     this.rota = rota; this.durum = 'ses';
     if (ses.kaynak === 'tas') this.oyun.balon(this, Math.random() < 0.5 ? 'Gakgoş, o ses neydi?' : 'Kedidir, kedi.');
   }
+  sohbetEt(dt) {
+    const o = this.oyun, bos = n => n.durum === 'devriye' && n.fark === 0;
+    this.sohbet -= dt;
+    if (this.sohbet > 0 || !bos(this)) return;
+    this.sohbet = 14 + Math.random() * 10;
+    if (o.bolum === 3 && o.anahtarlar[2]) return;   // Banu'dan sonra espri yok
+    const es = o.nobetciler.find(n => n !== this && bos(n) && HK.uzaklik(n, this) < 9);
+    if (!es || HK.uzaklik(this, o.bond) > 9) return;
+    es.sohbet = Math.max(es.sohbet, 12);
+    const no = o.registry.get('atisma') || 0, [soru, cevap] = HK.ATISMALAR[no % HK.ATISMALAR.length];
+    o.registry.set('atisma', no + 1);
+    o.balon(this, soru);
+    o.time.delayedCall(1900, () => { if (!o.durdu && !o.bitti && bos(es)) o.balon(es, cevap); });
+  }
   // Hedefe yürür, varınca true döner
   git(hedef, dt) {
-    const u = HK.uzaklik(hedef, this), adim = HK.AYAR.nobetci.hiz * dt;
+    const u = HK.uzaklik(hedef, this), A = HK.AYAR.nobetci, adim = (this.durum === 'ses' ? A.sesHizi : A.hiz) * dt;
+    this.yuruyor = true; this.yurunen += Math.min(u, adim);
     if (u <= adim) { this.x = hedef.x; this.y = hedef.y; return true; }
     const a = Math.atan2(hedef.y - this.y, hedef.x - this.x);
     this.aci = Phaser.Math.Angle.RotateTo(this.aci, a, 6 * dt);
@@ -32,9 +59,10 @@ HK.Nobetci = class {
     return false;
   }
   yuru(dt) {
+    if (this.dur > 0) { this.dur -= dt; return; }
     if (this.durum === 'devriye') {
       if (this.yol.length === 1) this.aci = Phaser.Math.Angle.RotateTo(this.aci, (this.tanim.bak || 0) * Math.PI / 180, 3 * dt);
-      else if (this.git(this.yol[this.sira], dt)) this.sira = (this.sira + 1) % this.yol.length;
+      else if (this.git(this.yol[this.sira], dt)) { this.sira = (this.sira + 1) % this.yol.length; this.dur = HK.AYAR.nobetci.noktaBekleme; }
     } else if (this.durum === 'ses') {
       if (!this.rota.length || (this.git(this.rota[0], dt) && (this.rota.shift(), !this.rota.length))) {
         this.durum = 'bak'; this.sayac = HK.AYAR.nobetci.bakma;
@@ -54,14 +82,32 @@ HK.Nobetci = class {
     const a = Phaser.Math.Angle.Wrap(Math.atan2(b.y - this.y, b.x - this.x) - this.aci);
     return Math.abs(a) < HK.AYAR.nobetci.koni * Math.PI / 360 && this.oyun.harita.gorusAcik(this, b);
   }
-  // YAPILACAK (Hüseyin): arkadan yakalama. Olduysa true dön, durum = 'baygin' yap, 20 sn sonra uyandır.
-  // Minare gölgesinde çalışmasın: this.oyun.golge.minareMi(x, y)
-  arkadanYakala() { return false; }
+  // Bond arkadan E'ye basınca: nöbetçi bayılır, sonra uyanır. Olduysa true döner.
+  // Minare gölgesinde çalışmaz: ibadet yerinde dövüş yok.
+  arkadanYakala(b) {
+    const A = HK.AYAR.nobetci, g = this.oyun.golge;
+    if (this.durum === 'baygin' || HK.uzaklik(b, this) > A.yakalamaMesafe || !this.oyun.harita.gorusAcik(this, b)) return false;
+    if (g.minareMi(b.x, b.y) || g.minareMi(this.x, this.y)) return false;
+    const a = Phaser.Math.Angle.Wrap(Math.atan2(b.y - this.y, b.x - this.x) - this.aci);
+    if (Math.abs(a) < Math.PI * 0.55) return false;
+    this.durum = 'baygin'; this.sayac = A.baygin; this.fark = 0; this.dur = 0; this.rota = [];
+    HK.ses('tok');
+    this.oyun.events.emit('ses', { x: this.x, y: this.y, yaricap: A.bayilmaSesi, kaynak: 'bayilma' });
+    return true;
+  }
 
   guncelle(dt) {
     const A = HK.AYAR.nobetci, o = this.oyun;
-    if (this.durum !== 'baygin') this.yuru(dt);
+    if (this.durum === 'baygin') {
+      this.sayac -= dt;
+      if (this.sayac <= 0) { this.durum = 'bak'; this.sayac = A.bakma; o.balon(this, 'Başım... Noldi bana?'); }
+    }
+    this.yuruyor = false;
+    this.sohbetEt(dt);
     const goruyor = this.durum !== 'baygin' && this.gorur(o.bond);
+    // Bond'u görünce durup ona döner, görmüyorsa işine bakar
+    if (goruyor) this.aci = Phaser.Math.Angle.RotateTo(this.aci, Math.atan2(o.bond.y - this.y, o.bond.x - this.x), 4 * dt);
+    else if (this.durum !== 'baygin') this.yuru(dt);
     if (goruyor && this.fark === 0) HK.ses('fark');
     this.fark = Phaser.Math.Clamp(this.fark + (goruyor ? dt / A.dolma : -dt / A.bosalma), 0, 1);
     this.ciz(goruyor);
@@ -70,6 +116,12 @@ HK.Nobetci = class {
   ciz(goruyor) {
     const e = HK.ekrana(this.x, this.y), isik = this.oyun.harita.aydinlik(this.x, this.y);
     this.resim.setPosition(e.x, e.y).setDepth(this.x + this.y).setAlpha(isik > 0.4 ? 1 : 0.15);
+    const baygin = this.durum === 'baygin', supheli = this.durum === 'ses' || this.durum === 'bak';
+    this.resim.setTexture(HK.kisiDoku('nobetci', this.aci, this.yurunen, this.yuruyor))
+      .setAngle(baygin ? 90 : 0).setFlipX(Math.cos(this.aci) - Math.sin(this.aci) < 0);
+    this.isik.setPosition(e.x, e.y).setVisible(!baygin);
+    this.isaret.setPosition(e.x, e.y - 76).setText(baygin ? 'z' : this.fark > 0 ? '!' : supheli ? '?' : '')
+      .setColor(this.fark > 0 ? '#ff5a45' : '#ffd45e');
     this.g.clear(); this.cubuk.clear();
     if (this.durum !== 'baygin') {
       const yari = HK.AYAR.nobetci.koni * Math.PI / 360, n = [{ x: this.x, y: this.y }], m = this.menzil();
