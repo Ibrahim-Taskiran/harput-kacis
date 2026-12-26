@@ -1,10 +1,10 @@
 // Sahibi: HUSEYIN. Harita işaretleri src/harita.js, eşyalar src/dekor.js, gizli yerler src/gizli.js dosyasının başında.
-// Akış: Belek Gazi odasında, kapısı kapalı -> odanın güney duvarına yanaşıp dinle -> asker Bond'un kaçtığını haber verir,
-// ikisi çıkar, kapı açık kalır -> odayı araştır: belge ipucu verir -> kuzey duvarındaki ak taşlardan çınlayanın (5,2)
-// arkasında 2. anahtar -> sağdaki kapı. Odaya (4,13) taşının arkasındaki geçitten de girilir.
+// Akış: Belek Gazi odasında, kapısı kapalı -> avludaki ak taşlardan çınlayanı (4,13) bul, gizli geçide gir -> geçidin
+// sonunda, odaya açılan taşın (2,8) önünde dinle -> asker Bond'un kaçtığını haber verir, ikisi çıkar -> taşı aç, odayı
+// araştır: belge ipucu verir -> kuzey duvarında çınlayan taşın (5,2) arkasında 2. anahtar -> sağdaki kapı.
 HK.BOLUMLER[2] = {
   ad: 'Kale içi',
-  ipucu: 'Belek Gazi\'nin odasının duvarına yanaş, içeriyi dinle.',
+  ipucu: 'Belek Gazi\'nin odasına gizli bir yol bul. Ak taşları dinle (Q).',
   hali: [4, 4],
   harita: [
     '########################',
@@ -60,18 +60,19 @@ HK.BOLUMLER[2] = {
     oyun.events.on('update', titret);
     oyun.events.once('shutdown', () => oyun.events.off('update', titret));
 
-    const noktalar = [[5, 8], [6, 8], [7, 8], [8, 8], [1, 8], [2, 8], [3, 8]].map(([x, y]) => h.nokta(x, y, 'E  Dinle', () => {
+    const noktalar = [[2, 8], [1, 8], [3, 8]].map(([x, y]) => h.nokta(x, y, 'E  Dinle', () => {
       noktalar.forEach(n => h.noktaSil(n));
       kayit.set('belekGitti', true);
       oyun.events.off('update', titret);
       this.dinle(oyun, belek, kapiyiAc);
     }));
-    noktalar.push(h.nokta(10, 5, 'E', () => oyun.yazi('Kapı kapalı, içeride biri var. Köşeyi dön, yan duvardan dinle.')));
+    noktalar.push(h.nokta(10, 5, 'E', () => oyun.yazi('Kapı kapalı, içeride biri var. Başka bir yol bulmalı.')));
 
     if (kayit.get('kaleIciGirildi')) return sonra();
     kayit.set('kaleIciGirildi', true);
     HK.konusma(oyun, [
-      { kim: 'Bond', metin: 'Belek Gazi\'nin odasında ışık var. Duvarına yanaşıp bir dinleyeyim.' },
+      { kim: 'Bond', metin: 'Belek Gazi\'nin odasında ışık var, kapısı da kapalı.' },
+      { kim: 'Bond', metin: 'Ama bu kalede her duvar dolu değil. Ak taşlara bir sorayım.' },
       { kim: 'Bond', metin: 'Askerlerin yanında koşarsam duyarlar. Shift ile parmak ucunda.' }
     ], sonra);
   },
@@ -160,7 +161,7 @@ HK.BOLUMLER[2] = {
           kam.startFollow(oyun.bond.resim, true, 0.12, 0.12);
           HK.konusma(oyun, [
             { kim: 'Bond', metin: 'Beni aramaya çıktı, odasını da bana bıraktı. İnce düşünmüş.' },
-            { kim: 'Bond', metin: 'Avlu kapısının anahtarı onda olmalı. Odasını bir karıştırayım.' }
+            { kim: 'Bond', metin: 'Şu taşı çekip içeri gireyim. Avlu kapısının anahtarı buralarda olmalı.' }
           ], () => oyun.yazi('Belek Gazi\'nin odasını araştır, avlunun anahtarını bul.', 6000));
         } });
       });
