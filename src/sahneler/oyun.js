@@ -88,12 +88,16 @@ HK.Oyun = class extends Phaser.Scene {
         if (!(this.eksikSoz > this.time.now)) { this.eksikSoz = this.time.now + 3500; this.balon(this.bond, eksik); }
         return;
       }
+      // Son kapıda beklemek yok: üç anahtarla varınca kapı açılır, kapanış sahnesi başlar
+      if (yakin && this.bolum === 3) {
+        this.bitti = true;
+        this.harita.degistir(k.x, k.y, '.'); HK.ses('kapi');
+        this.harput.kapiGuncelle(); this.harita.isikVer();
+        return HK.Kapanis.baslat(this);
+      }
       this.kapiBasili = yakin && this.tusE.isDown ? this.kapiBasili + dt : 0;
       if (yakin) this.yazi(`E'ye basılı tut: ${Math.min(100, Math.round(this.kapiBasili / 1.5 * 100))}%`, 200);
       if (this.kapiBasili >= 1.5) { this.harita.degistir(k.x, k.y, '.'); HK.ses('kapi'); }
-    } else if (this.bolum === 3) {
-      // Kazanma: üç anahtarla eşikten dışarı çıkmak
-      if (this.harita.al(b.x, b.y) === 'd') { this.bitti = true; HK.Kapanis.baslat(this); }
     } else if (Math.floor(b.x) === k.x && Math.floor(b.y) === k.y) {
       this.bitti = true;
       const sonraki = this.bolum + 1, kalan = Math.max(this.saat.kalan, HK.AYAR.saat.taban[sonraki]);
