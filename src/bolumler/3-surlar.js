@@ -22,9 +22,9 @@ HK.BOLUMLER[3] = {
     { yol: [[23, 5], [16, 5]] }
   ],
   kuleKonusmasi: [
-    { kim: 'Banu', metin: 'Beni kaçırmaya seni mi yolladılar?' },
-    { kim: 'Bond', metin: '...Sen. Mektuptaki yazı seninmiş.' },
-    { kim: 'Banu', metin: 'Al, surun anahtarı. Geliyorum seninle.' },
-    { kim: 'Nöbetçi', metin: 'Belek Gazi geliyor! Kapıları tutun!' }
+    { kim: 'Banu', metin: 'Beni kaçırmaya seni mi yolladılar?', yuz: 1 },
+    { kim: 'Bond', metin: '...Sen. Mektuptaki yazı seninmiş.', yuz: 1 },
+    { kim: 'Banu', metin: 'Al, surun anahtarı. Geliyorum seninle.', yuz: 2 },
+    { kim: 'Nöbetçi', metin: 'Belek Gazi geliyor! Kapıları tutun!', yuz: 2 }
   ]
 };
