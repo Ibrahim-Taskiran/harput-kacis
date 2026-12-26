@@ -1,0 +1,80 @@
+# Harput Kalesi'nden Kaçış
+
+> **Karanlıkta göremezsin, aydınlıkta saklanamazsın.**
+
+Yıl 1122. Kendine fazla güvenen casus Urfa Bond, Harput Kalesi'nin zindanında uyanır. Gün doğmadan üç anahtarı bulup kapıdan çıkması gerekir.
+
+Tarayıcıda oynanan, üç bölümlük ve yaklaşık 5 dakikalık izometrik bir gizlilik oyunu.
+
+**Durum:** Geliştiriliyor. Aşağıdakiler hedeflenen tasarımdır; oyun kodu henüz eklenmedi.
+
+## Nasıl oynanır
+
+- **Kazanma:** Üç anahtarla kapıdan çıkmak.
+- **Kaybetme:** Nöbetçiye yakalanmak ya da güneşin doğması. İkisinde de bölümün başına dönülür.
+
+| Tuş | İş |
+| --- | --- |
+| WASD / yön tuşları | Hareket |
+| Shift | Sessiz yürüme |
+| Space | Atılma |
+| E | Etkileşim, arkadan yakalama |
+| Q | Fareyle gösterilen yere taş atma |
+| Esc | Duraklatma |
+
+## Özgün fikir
+
+- **Yankı:** Atılan taşın sesi karanlıkta duvarları ve nöbetçileri kısa süre gösterir. Aynı sesi nöbetçiler de duyar.
+- **Kısalan gölgeler:** Gün ağardıkça daha uzağı görürsün ama saklandığın gölgeler küçülür.
+
+## Bölümler
+
+1. **Zindan:** Yankıyla yolunu bul, hücreden çık, 1. anahtarı al.
+2. **Kale içi:** Gölgeden gölgeye geç, 2. anahtarı al.
+3. **Surlar:** 3. anahtarı al, güneş doğmadan kapıya ulaş.
+
+## Harput ögeleri
+
+| Öge | Oyundaki işi |
+| --- | --- |
+| Harput Kalesi | Oyunun geçtiği yer: zindan, avlu, surlar |
+| Süt Kalesi efsanesi | Açık renkli süt taşları gizli geçitleri ele verir |
+| Eğri Minare | Şafakta kalan son gölge, kaçış yolunun kendisi |
+| Harput müziği ve ağzı | Bölümle değişen ezgi ve nöbetçi atışmaları |
+
+Hikâye kurgudur; Belek Gazi'nin 1122'de Urfa kontunu bu kaleye hapsetmesinden esinlenir.
+
+## Bilgisayarda çalıştırma
+
+Oyun kodu eklendikten sonra:
+
+```
+git clone https://github.com/Ibrahim-Taskiran/harput-kacis.git
+cd harput-kacis
+python -m http.server 8000
+```
+
+Chrome'da `http://localhost:8000` adresini aç. `index.html` dosyasına çift tıklamak yetmez, görseller yüklenmez.
+Belirli bir bölümü denemek için adresin sonuna `?bolum=2` ekle.
+
+## Teknik
+
+Phaser 3.90.0 ve düz JavaScript. Derleme adımı yok. Oyun çalışırken hiçbir yapay zekâ servisine bağlanmaz.
+
+## Ekip
+
+| Kişi | Bölüm |
+| --- | --- |
+| Baran | Zindan |
+| Hüseyin | Kale içi |
+| İbrahim | Surlar |
+
+Çalışma düzeni: [WORKTREE.md](WORKTREE.md) · Görevler: [GOREV_DAGILIMI.md](GOREV_DAGILIMI.md)
+
+## Görsel ve ses lisansları
+
+Depoya eklenen her görsel ve ses buraya yazılır.
+
+| Dosya | Kaynak | Lisans |
+| --- | --- | --- |
+| _Henüz eklenmedi_ | | |
