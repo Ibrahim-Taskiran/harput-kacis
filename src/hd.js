@@ -225,12 +225,4 @@
     this.cameras.main.fadeIn(900);
     bitis.call(this);
   };
-  // Açılışın ilk karesi de aynı kale
-  HK.Acilis.prototype.kale = function () {
-    const g = this.add.graphics(), { W } = HK.AYAR.ekran;
-    this.gokyuzu(g, 0x070b22, 0x2a3a78);
-    const ay = this.add.image(770, 70, 'hale').setTint(0xdfe6f5).setScale(1.3), kale = this.add.image(W / 2, 470, 'kapak').setOrigin(0.5, 1);
-    this.tweens.add({ targets: kale, scale: 1.07, duration: 5200 });
-    return [g, ay, this.add.circle(770, 70, 30, 0xdfe6f5), kale, this.add.rectangle(0, 370, W, 170, 0x000000).setOrigin(0)];
-  };
 })();
