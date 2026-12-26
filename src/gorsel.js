@@ -76,16 +76,29 @@ HK.DOSYALAR = {
     }];
   }
 
-  function kisi(govde, koyu, bas, ek) {
+  // adim: 0 duruyor, 1 ve 2 yürüyüş kareleri. arka: sırtı dönükken başın rengi, önden çizimde boş.
+  function kisi(govde, koyu, bas, ek, adim = 0, arka) {
     return [48, 76, (c) => {
+      const sol = adim === 1 ? 6 : 0, sag = adim === 2 ? 6 : 0;
       daire(c, 'rgba(0,0,0,.35)', 24, 68, 17, 7);
-      cokgen(c, koyu, [[15, 50], [33, 50], [32, 69], [26, 69], [24, 56], [22, 69], [16, 69]]);
+      cokgen(c, koyu, [[14, 50], [24, 50], [23, 69 - sol], [16, 69 - sol]]);
+      cokgen(c, koyu, [[24, 50], [34, 50], [32, 69 - sag], [25, 69 - sag]]);
+      if (adim) c.translate(0, -1.5);
       cokgen(c, govde, [[16, 28], [32, 28], [37, 58], [11, 58]]);
       cokgen(c, koyu, [[24, 28], [32, 28], [37, 58], [24, 58]]);
-      daire(c, RENK.ten, 24, 19, 9);
+      daire(c, arka || RENK.ten, 24, 19, 9);
       bas(c);
       if (ek) ek(c);
     }];
+  }
+  // ad, ad1, ad2 önden; adArka, adArka1, adArka2 arkadan
+  function kisiKareleri(ad, { govde, koyu, arka, bas, on, hep }) {
+    const kareler = {};
+    for (const adim of [0, 1, 2]) {
+      kareler[ad + (adim || '')] = kisi(govde, koyu, bas, (c) => { if (on) on(c); if (hep) hep(c); }, adim);
+      kareler[ad + 'Arka' + (adim || '')] = kisi(govde, koyu, bas, hep, adim, arka);
+    }
+    return kareler;
   }
 
   const CIZIM = {
@@ -96,20 +109,25 @@ HK.DOSYALAR = {
     sut: blok(64, RENK.sutUst, RENK.sutSol, RENK.sutSag),
     sutun: blok(72, RENK.tasUst, RENK.tasSol, RENK.tasSag, 0.24),
     kapi: blok(60, RENK.ahsapUst, RENK.ahsapSol, RENK.ahsapSag, 0.1),
-    bond: kisi('#1d2233', '#10131f', (c) => {
-      cokgen(c, '#241a14', [[14, 18], [16, 9], [27, 7], [34, 13], [33, 18], [26, 13]]);
-    }, (c) => {
-      cokgen(c, '#dfe4ee', [[20, 28], [28, 28], [24, 38]]);
-      cokgen(c, '#c8322f', [[20, 29], [24, 31], [28, 29], [28, 34], [24, 32], [20, 34]]);
+    ...kisiKareleri('bond', {
+      govde: '#1d2233', koyu: '#10131f', arka: '#241a14',
+      bas: (c) => cokgen(c, '#241a14', [[14, 18], [16, 9], [27, 7], [34, 13], [33, 18], [26, 13]]),
+      on: (c) => {
+        cokgen(c, '#dfe4ee', [[20, 28], [28, 28], [24, 38]]);
+        cokgen(c, '#c8322f', [[20, 29], [24, 31], [28, 29], [28, 34], [24, 32], [20, 34]]);
+      }
     }),
-    nobetci: kisi('#3f6fae', '#274a78', (c) => {
-      cokgen(c, '#aab3c4', [[14, 18], [17, 9], [24, 2], [31, 9], [34, 18]]);
-    }, (c) => {
-      c.fillStyle = '#8a6238'; c.fillRect(39, 6, 3, 62);
-      cokgen(c, '#d5dbe6', [[40.5, -1], [45, 10], [36, 10]]);
+    ...kisiKareleri('nobetci', {
+      govde: '#3f6fae', koyu: '#274a78', arka: '#7f8aa0',
+      bas: (c) => cokgen(c, '#aab3c4', [[14, 18], [17, 9], [24, 2], [31, 9], [34, 18]]),
+      hep: (c) => {
+        c.fillStyle = '#8a6238'; c.fillRect(39, 6, 3, 62);
+        cokgen(c, '#d5dbe6', [[40.5, -1], [45, 10], [36, 10]]);
+      }
     }),
-    banu: kisi('#8f3f6b', '#662b4c', (c) => {
-      cokgen(c, '#e39ab8', [[13, 30], [14, 12], [24, 6], [34, 12], [35, 30], [31, 27], [31, 14], [17, 14], [17, 27]]);
+    ...kisiKareleri('banu', {
+      govde: '#8f3f6b', koyu: '#662b4c', arka: '#e39ab8',
+      bas: (c) => cokgen(c, '#e39ab8', [[13, 30], [14, 12], [24, 6], [34, 12], [35, 30], [31, 27], [31, 14], [17, 14], [17, 27]])
     }),
     anahtar: [40, 24, (c) => {
       c.strokeStyle = RENK.mesale; c.lineWidth = 4;
@@ -171,6 +189,11 @@ HK.DOSYALAR = {
     c.fillStyle = g;
     c.fillRect(0, 0, 256, 256);
   }];
+
+  // Yürüyen kişinin o anki dokusu. aci: ızgarada baktığı yön (radyan), yol: yürüdüğü toplam kare
+  // Kullanım: resim.setTexture(HK.kisiDoku('bond', aci, yol, yuruyor))
+  HK.kisiDoku = (ad, aci, yol, yuruyor) =>
+    ad + (Math.cos(aci) + Math.sin(aci) < -0.05 ? 'Arka' : '') + (yuruyor ? ['1', '', '2', ''][Math.floor(yol * 4) % 4] : '');
 
   HK.Yukle = class extends Phaser.Scene {
     constructor() { super('Yukle'); }
