@@ -174,15 +174,11 @@ HK.Harput = class {
     } else if (!acik && this.acikKapi) { this.acikKapi.destroy(); this.acikKapi = null; }
   }
 
-  // 3. anahtardan sonra: Umay önden koşar, Belek Gazi'nin meşale hattı saatle birlikte kapıya yaklaşır
+  // 3. anahtardan sonra: Umay Bond'u izler, Belek Gazi'nin meşale hattı saatle birlikte kapıya yaklaşır
   finaliBaslat() {
     const { harita } = this.oyun;
     this.banu = this.kisi('banu', this.banuYeri.x, this.banuYeri.y);
-    let son = this.banuYeri; this.banuYolu = [];
-    for (const [x, y] of this.tanim.banuYolu) {
-      const hedef = { x: x + 0.5, y: y + 0.5 };
-      this.banuYolu.push(...harita.yol(son, hedef)); son = hedef;
-    }
+    this.iz = [];                    // Bond'un geçtiği yerler
     this.hat = [];
     for (let y = 1; y < harita.boy - 1; y++) this.hat.push(this.kisi(y === 4 ? 'belek' : 'nobetci', 0, y + 0.5, true));
   }
@@ -204,13 +200,27 @@ HK.Harput = class {
     }
     if (o.bond.x <= x) o.kaybet('Yakalandın');
   }
+  // Umay Bond'un bastığı yerlerden, bir kare arkasından gelir; köşelerde duvara girmez
   banuKos(dt) {
-    const h = this.banuYolu[0], b = this.banu;
-    if (!h) return;
-    const u = HK.uzaklik(h, b), adim = HK.AYAR.banuHiz * dt;
-    if (u <= adim) {
-      this.yurut(b, h.x, h.y); this.banuYolu.shift();
-      if (!this.banuYolu.length) { this.yurut(b, b.x, b.y); this.oyun.balon(b, 'Bond, çabuk!'); }
-    } else this.yurut(b, b.x + (h.x - b.x) / u * adim, b.y + (h.y - b.y) / u * adim);
+    const o = this.oyun, b = this.banu, bond = o.bond, son = this.iz[this.iz.length - 1] || b;
+    if (HK.uzaklik(son, bond) > 0.15) this.iz.push({ x: bond.x, y: bond.y });
+    let onde = 0, onceki = b;
+    for (const n of this.iz) { onde += HK.uzaklik(n, onceki); onceki = n; }
+    // Bond atılırsa ya da uzaklaşırsa yetişmek için hızlanır
+    let adim = Math.min(Math.max(0, onde - HK.AYAR.banuAra), (onde > 2.5 ? 1.6 : 1) * HK.AYAR.banuHiz * dt);
+    if (adim < 0.001) {
+      if (this.banuYuruyor) { this.yurut(b, b.x, b.y); this.banuYuruyor = false; }
+      this.bekleyen = (this.bekleyen || 0) + dt;
+      if (this.bekleyen > 1.5 && !this.seslendi) { this.seslendi = true; o.balon(b, 'Bond, çabuk!'); }
+      return;
+    }
+    this.bekleyen = 0; this.banuYuruyor = true;
+    let x = b.x, y = b.y;
+    while (adim > 0 && this.iz.length) {
+      const h = this.iz[0], u = Math.hypot(h.x - x, h.y - y);
+      if (u <= adim) { x = h.x; y = h.y; adim -= u; this.iz.shift(); }
+      else { x += (h.x - x) / u * adim; y += (h.y - y) / u * adim; adim = 0; }
+    }
+    this.yurut(b, x, y);
   }
 };
