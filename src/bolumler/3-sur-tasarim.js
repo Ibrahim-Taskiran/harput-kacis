@@ -20,8 +20,7 @@
     banuYolu: [[15, 5], [22, 5], [24, 5]],
     nobetciler: [
       { yol: [[8, 1], [8, 7]] },                // 1: sur yolu
-      { yol: [[14, 8], [23, 8]] },              // 2: güney yolu
-      { yol: [[23, 5], [12, 5]] }               // 3: kulenin önü
+      { yol: [[14, 5], [23, 5], [23, 8], [14, 8]] }   // 2: kulenin önü, kapı ve güney yolu; tek asker geniş tur atar
     ],
     // İki kareye iki kare mancınık; sol üst karesi. Arkası görünmez, siper olur
     mancinik: [[10, 2]],

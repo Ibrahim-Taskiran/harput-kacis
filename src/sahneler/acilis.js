@@ -6,9 +6,9 @@ HK.Acilis = class extends Phaser.Scene {
     HK.muzik.cal('hareketli');
     this.bitti = false; this.sira = 0; this.resim = null;
     this.kareler = [
-      [() => this.kale(), 'Yıl 1122. Belek Gazi, Urfa Kontu\'nu Harput\'a hapsetti.'],
-      [() => this.yol(), 'Kontun adamları pazarlık için en iyi casuslarını yolladı.\nGörevi: Belek Gazi\'nin kızını kaçırmak.'],
-      [() => this.hucre(), 'Casus daha ilk gece yakalandı.']
+      [() => this.kale(), 'Yıl 1122. Urfa Kontu\'nun gözü Harput Kalesi\'ndeydi.'],
+      [() => this.yol(), 'Kimseye güvenmedi, casus kılığında kaleye kendisi girdi.\nGörevi: kalenin sırlarını çalmak, Belek Gazi\'nin kızını kaçırmak.'],
+      [() => this.hucre(), 'Daha ilk gece yakalandı.']
     ];
     this.metin = this.add.text(W / 2, 436, '', { fontFamily: 'Georgia, serif', fontSize: 25, color: '#f0e6d2', align: 'center', lineSpacing: 8 }).setOrigin(0.5);
     this.add.text(W / 2, H - 24, 'Geçmek için bir tuşa bas', { fontFamily: 'sans-serif', fontSize: 14, color: '#8a8fa8' }).setOrigin(0.5);

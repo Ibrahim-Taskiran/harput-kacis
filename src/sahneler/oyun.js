@@ -81,6 +81,13 @@ HK.Oyun = class extends Phaser.Scene {
     const k = this.harita.kapiYeri, b = this.bond;
     if (this.harita.al(k.x, k.y) === 'K') {
       const yakin = HK.uzaklik({ x: k.x + 0.5, y: k.y + 0.5 }, b) < 1.35 && this.anahtarlar.slice(0, this.bolum).every(Boolean);
+      // Bölümün çıkmadan önce istediği başka bir şey varsa Bond söyler, kapı açılmaz
+      const eksik = yakin && this.tanim.cikisEngeli && this.tanim.cikisEngeli(this);
+      if (eksik) {
+        this.kapiBasili = 0;
+        if (!(this.eksikSoz > this.time.now)) { this.eksikSoz = this.time.now + 3500; this.balon(this.bond, eksik); }
+        return;
+      }
       this.kapiBasili = yakin && this.tusE.isDown ? this.kapiBasili + dt : 0;
       if (yakin) this.yazi(`E'ye basılı tut: ${Math.min(100, Math.round(this.kapiBasili / 1.5 * 100))}%`, 200);
       if (this.kapiBasili >= 1.5) { this.harita.degistir(k.x, k.y, '.'); HK.ses('kapi'); }

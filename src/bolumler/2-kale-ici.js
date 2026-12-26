@@ -52,7 +52,7 @@ HK.BOLUMLER[2] = {
     this.portreKes(oyun);
     this.arastir(oyun);
     const kayit = oyun.registry;
-    if (kayit.get('belekGitti')) return oyun.yazi('Belek Gazi çıktı. Odasını araştır, avlunun anahtarını bul.', 6000);
+    if (kayit.get('belekGitti')) return oyun.yazi('Belek Gazi çıktı. Odasını araştır: gizli mektupları ve anahtarı bul.', 6000);
 
     const h = oyun.harita, H = oyun.harput, belek = H.kisi('belek', 5.5, 5, true);
     const kapiyiAc = h.engelKoy(10, 5, 'kapi');
@@ -78,10 +78,24 @@ HK.BOLUMLER[2] = {
     ], sonra);
   },
 
-  // Odadaki eşyalara bakılabilir; anahtar hiçbirinde değil
+  // Odadaki eşyalara bakılabilir. Sandıkta kalenin sırları ve Gazi'nin mektupları var, casusun asıl işi bunlar:
+  // almadan çıkış kapısı açılmaz (cikisEngeli). Anahtar hiçbirinde değil.
+  sandik: [
+    { kim: 'Bond', metin: 'Kilidi bile yok. Gazi kendine fazla güveniyor.' },
+    { kim: 'Belge', metin: 'Harput Kalesi: surların zayıf yerleri, nöbet saatleri, erzak ambarları.' },
+    { kim: 'Bond', metin: 'Bu kaleyi almak için bana lazım olan her şey.' },
+    { kim: 'Belge', metin: 'Urfa Kontu yakında bir oyun çevirecek. Gözünüz kapılarda olsun. Belek.' },
+    { kim: 'Bond', metin: 'Geç kaldın Gazi. Kont çoktan içeride.' }
+  ],
+  cikisEngeli: oyun => oyun.mektuplar ? null : 'Mektupları almadan gitmem. Boşuna mı yakalandım?',
   arastir(oyun) {
+    oyun.mektuplar = false;
+    const sandik = oyun.harita.nokta(1, 4, 'E  Sandığı aç', () => {
+      oyun.harita.noktaSil(sandik);
+      HK.ses('kapi');
+      HK.konusma(oyun, this.sandik, () => { oyun.mektuplar = true; HK.ses('anahtar'); oyun.yazi('Gizli mektuplar sende!'); });
+    });
     const bak = (x, y, metin) => oyun.harita.nokta(x, y, 'E  Bak', () => oyun.yazi(metin, 3500));
-    bak(1, 4, 'Sandıkta kaftanlar var. Anahtar yok, ama kumaş güzelmiş.');
     bak(8, 7, 'Fıçıda pekmez var. Anahtar yok.');
     bak(9, 7, 'Sandıklar boş. Anahtarı bu kadar kolay yere koymaz.');
   },
@@ -159,7 +173,7 @@ HK.BOLUMLER[2] = {
           HK.konusma(oyun, [
             { kim: 'Bond', metin: 'Beni aramaya çıktı, odasını da bana bıraktı. İnce düşünmüş.' },
             { kim: 'Bond', metin: 'Şu taşı çekip içeri gireyim. Avlu kapısının anahtarı buralarda olmalı.' }
-          ], () => oyun.yazi('Belek Gazi\'nin odasını araştır, avlunun anahtarını bul.', 6000));
+          ], () => oyun.yazi('Odayı araştır: gizli mektupları ve avlunun anahtarını bul.', 6000));
         } });
       });
     }));
