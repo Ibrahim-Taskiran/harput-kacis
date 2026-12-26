@@ -1,15 +1,15 @@
 // Sahibi: HUSEYIN. Harita işaretleri src/harita.js, eşyalar src/dekor.js, gizli yerler src/gizli.js dosyasının başında.
-// Akış: Belek Gazi odasında, kapısı kapalı -> avludaki ak taşlardan çınlayanı (4,13) bul, gizli geçide gir -> geçidin
+// Akış: Belek Gazi odasında, kapısı kapalı -> avluda duvarlara taş atıp çınlayanı (4,13) bul, gizli geçide gir -> geçidin
 // sonunda, odaya açılan taşın (2,8) önünde dinle -> asker Bond'un kaçtığını haber verir, ikisi çıkar -> taşı aç, odayı
-// araştır: belge ipucu verir -> kuzey duvarında çınlayan taşın (5,2) arkasında 2. anahtar -> sağdaki kapı.
+// araştır: belge ipucu verir -> kuzey duvarında çınlayan taşın (5,2) içinde 2. anahtar -> sağdaki kapı.
 HK.BOLUMLER[2] = {
   ad: 'Kale içi',
-  ipucu: 'Belek Gazi\'nin odasına gizli bir yol bul. Ak taşları dinle (Q).',
+  ipucu: 'Belek Gazi\'nin odasına gizli bir yol bul. Duvarlara taş at, çınlayanı ara (Q).',
   hali: [4, 4],
   harita: [
     '########################',
-    '#####A#####............#',
-    '###S#O#S###...D....D...#',
+    '###########............#',
+    '#####O#####...D....D...#',
     '#.........#............#',
     '#.........#............#',
     '#......................#',
@@ -18,7 +18,7 @@ HK.BOLUMLER[2] = {
     '##O########............#',
     '#...#....D..####..D....#',
     '###.#.......####.......#',
-    '#...S.......S###.....D.#',
+    '#...#.......####.....D.#',
     '#.###...D...####.......#',
     '#...O...........D......#',
     '#####..................#',
@@ -27,6 +27,7 @@ HK.BOLUMLER[2] = {
     '#.B.......D.....D......#',
     '########################'
   ],
+  tasIci: { '5,2': 'anahtar' },
   dekor: [
     { doku: 'masa', x: 2, y: 6 }, { doku: 'sandik', x: 1, y: 4 }, { doku: 'sandalye', x: 8, y: 3 },
     { doku: 'fici', x: 8, y: 7 }, { doku: 'sandiklar', x: 9, y: 7 },
@@ -41,7 +42,7 @@ HK.BOLUMLER[2] = {
   ],
   mektup: [
     { kim: 'Belge', metin: 'Avlunun anahtarı eskisi gibi dursun: sütün sakladığı yerde. Belek.' },
-    { kim: 'Bond', metin: 'Sütün sakladığı yer... Zindandaki ak taşlar gibi mi?' },
+    { kim: 'Bond', metin: 'Sütün sakladığı yer... Zindanda çınlayan taş da süt gibi aktı.' },
     { kim: 'Belge', metin: 'Komutanın kızı sur kulesinde tutulsun. Surun anahtarı ondadır.' },
     { kim: 'Bond', metin: 'Bir de mektup var. Bu yazıyı bir yerden... Neyse. İş iştir.' }
   ],
@@ -72,7 +73,7 @@ HK.BOLUMLER[2] = {
     kayit.set('kaleIciGirildi', true);
     HK.konusma(oyun, [
       { kim: 'Bond', metin: 'Belek Gazi\'nin odasında ışık var, kapısı da kapalı.' },
-      { kim: 'Bond', metin: 'Ama bu kalede her duvar dolu değil. Ak taşlara bir sorayım.' },
+      { kim: 'Bond', metin: 'Ama bu kalede her duvar dolu değil. Taş atıp bir dinleyeyim.' },
       { kim: 'Bond', metin: 'Askerlerin yanında koşarsam duyarlar. Shift ile parmak ucunda.' }
     ], sonra);
   },
@@ -87,7 +88,7 @@ HK.BOLUMLER[2] = {
 
   // Dinleme sahnesi. Oyun ve saat durur, yürüyüşler E / Space / Enter ile geçilir.
   dinle(oyun, belek, kapiyiAc) {
-    const h = oyun.harita, H = oyun.harput, kam = oyun.cameras.main, kapi = h.kapiYeri, kapidaki = oyun.nobetciler[1];
+    const h = oyun.harita, H = oyun.harput, kam = oyun.cameras.main, kapidaki = oyun.nobetciler[1];
     const asker = H.kisi('nobetci', 10.5, 5.5, false), tuslar = ['keydown-E', 'keydown-SPACE', 'keydown-ENTER'];
     const gec = HK.metin(oyun, HK.AYAR.ekran.H - 30, 'Geçmek için E', 14, '#8a8fa8').setScrollFactor(0).setDepth(20000).setVisible(false);
     let yuruyen = [], varinca = null, selam = false, sahneBitti = false;
@@ -146,16 +147,11 @@ HK.BOLUMLER[2] = {
       { kim: 'Nöbetçi', metin: 'Baş üstüne beyim!' }
     ], () => {
       oyun.durdu = true;     // konuşma kutusu oyunu yeniden başlatır
-      // 2. İkisi avludan geçip surlara çıkar
-      const son = { x: kapi.x - 0.5, y: kapi.y + 0.5 };
-      kam.startFollow(belek.resim, true, 0.09, 0.09);
-      yurut([[belek, h.yol(belek, son), 4.2], [asker, h.yol(asker, son).slice(0, -1), 4.2, 0.9]], () => {
-        // 3. Kapıdan geçerler
-        h.degistir(kapi.x, kapi.y, '.'); HK.ses('kapi');
+      // 2. İkisi odanın kapısından çıkar, karanlıkta kaybolur; kamera hemen Bond'a döner
+      yurut([[belek, h.yol(belek, { x: 13.5, y: 5.5 }), 4.2], [asker, h.yol(asker, { x: 12.5, y: 5.5 }), 4.2, 0.7]], () => {
         oyun.tweens.add({ targets: [belek.resim, belek.isik, asker.resim], alpha: 0, duration: 450, onComplete: () => {
           sahneBitti = true;
           oyun.events.off('update', kare);
-          h.degistir(kapi.x, kapi.y, 'K'); HK.ses('kapi');
           H.sil(belek); H.sil(asker); gec.destroy();
           h.gezenIsik = null; h.isikVer();
           kam.startFollow(oyun.bond.resim, true, 0.12, 0.12);
