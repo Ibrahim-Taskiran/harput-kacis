@@ -13,14 +13,18 @@
     return hepsi(DOKU[kim]).sort((a, b) => u(a) - u(b))[0] || o.bond.resim;
   };
 
-  // Baloncuk: ucu (0,0)'da duran kap. kagit: belge okunurken mühürlü kâğıt görünür, kuyruğu olmaz
-  const yap = (o, metin, { boy = 17, en = 290, kagit = false, tus = false } = {}) => {
+  const AD = { bond: 'Bond', banu: 'Umay', belek: 'Belek Gazi', nobetci: 'Nöbetçi', K1: 'K1' };
+  const adi = (o, k) => AD[k.ad] || (k === o.bond ? 'Bond' : HK.Nobetci && k instanceof HK.Nobetci ? 'Nöbetçi' : '');
+
+  // Baloncuk: ucu (0,0)'da duran kap. ad: konuşan, sol üstte yazar. kagit: belge okunurken mühürlü kâğıt görünür, kuyruğu olmaz
+  const yap = (o, metin, { boy = 17, en = 290, kagit = false, tus = false, ad = '' } = {}) => {
     const yazi = o.add.text(0, 0, metin, { fontFamily: 'Georgia, serif', fontSize: boy, color: '#1a1320', lineSpacing: 3, ...(kagit ? { fontStyle: 'italic' } : {}) }).setWordWrapWidth(en);
     const tam = yazi.getWrappedText().join('\n');
     yazi.setWordWrapWidth(null).setText(tam);
-    const w = Math.max(56, Math.ceil(yazi.width) + 28), h = Math.ceil(yazi.height) + (tus ? 30 : 16), ust = -KUYRUK - h, g = o.add.graphics();
-    yazi.setPosition(-w / 2 + 14, ust + 8);
-    const kap = o.add.container(0, 0, [g, yazi]).setScrollFactor(0);
+    const isim = o.add.text(0, 0, ad, { fontFamily: 'Georgia, serif', fontSize: 13, fontStyle: 'bold', color: '#a3341f' }), pay = ad ? 17 : 0;
+    const w = Math.max(56, Math.ceil(Math.max(yazi.width, isim.width)) + 28), h = Math.ceil(yazi.height) + (tus ? 30 : 16) + pay, ust = -KUYRUK - h, g = o.add.graphics();
+    isim.setPosition(-w / 2 + 14, ust + 7); yazi.setPosition(-w / 2 + 14, ust + 8 + pay);
+    const kap = o.add.container(0, 0, [g, isim, yazi]).setScrollFactor(0);
     if (tus) kap.add(o.add.text(w / 2 - 10, -KUYRUK - 12, 'E ▸', { fontFamily: 'sans-serif', fontSize: 12, color: '#8a7a5c' }).setOrigin(1, 0.5));
     const ciz = k => {
       const zemin = kagit ? 0xead9ae : 0xfbf5e6, kenar = kagit ? 0x8b6a35 : 0x1a1320, a = Phaser.Math.Clamp(k, -w / 2 + 20, w / 2 - 20);
@@ -57,7 +61,7 @@
       if (yazan) yazan.remove();
       if (b) b.kap.destroy();
       kisi = bul(oyun, s.kim);
-      b = yap(oyun, s.metin, { kagit: s.kim === 'Belge', tus: true }); b.kap.setDepth(20000);
+      b = yap(oyun, s.metin, { kagit: s.kim === 'Belge', tus: true, ad: s.kim }); b.kap.setDepth(20000);
       harf = 0; b.yazi.setText(''); izle();
       yazan = oyun.time.addEvent({ delay: 18, repeat: b.tam.length - 1, callback: () => b.yazi.setText(b.tam.slice(0, ++harf)) });
     };
@@ -76,7 +80,7 @@
   // Oyun sürerken söylenen kısa sözler de aynı baloncukla çıkar, 1,8 saniye kalır ve konuşanla yürür
   document.addEventListener('DOMContentLoaded', () => {
     HK.Oyun.prototype.balon = function (kisi, metin, sure = 1800) {
-      const b = yap(this, metin, { boy: 15, en: 230 }), izle = () => { const e = HK.ekrana(kisi.x, kisi.y); b.koy(e.x, e.y - BAS, false); };
+      const b = yap(this, metin, { boy: 15, en: 230, ad: adi(this, kisi) }), izle = () => { const e = HK.ekrana(kisi.x, kisi.y); b.koy(e.x, e.y - BAS, false); };
       b.kap.setDepth(9600); izle();
       this.events.on('postupdate', izle);
       const bitir = () => { this.events.off('postupdate', izle); this.events.off('shutdown', bitir); if (b.kap.active) b.kap.destroy(); };

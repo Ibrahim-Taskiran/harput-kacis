@@ -4,11 +4,11 @@ Süreyi görevlilere sorun; aşağıdaki akış yaklaşık 3 dakikadır. Trajik 
 
 1. **Tek cümle (10 sn).** "Karanlıkta göremezsin, aydınlıkta saklanamazsın."
 2. **Canlı gösterim (90 sn).**
-   - Zindan (`?bolum=1`): Q ile bir taş atın. "Yankı bana yolu gösteriyor ama nöbetçi de aynı sesi duyuyor."
+   - Zindan (`?bolum=1`): F ile orcik yiyin, sonra Q ile bir taş atın. "Orcik yolu ve gizli taşları gösteriyor, taş da nöbetçiyi oyalıyor."
    - Surlar (`?bolum=3`): kuleye çıkıp 3. anahtarı alın. "Şafak söktü, bütün gölgeler silindi. Yalnız Eğri Minare'nin gölgesi kaldı ve kapıya uzanıyor." Kapıya varınca durun, kapanışı göstermeyin.
 3. **Harput ögeleri (30 sn).** Dördü de oynanışta iş görüyor:
    - Harput Kalesi: zindan, avlu, surlar.
-   - Süt Kalesi efsanesi: süt taşı çınlarsa arkasında geçit vardır.
+   - Süt Kalesi efsanesi: orcikle görünen süt taşının arkasında geçit vardır.
    - Eğri Minare: son gölge, kaçış yolunun kendisi. Gölgesinde dövüş kapalıdır.
    - Harput ağzı: nöbetçi atışmaları.
 4. **Sürpriz kural (20 sn).** _Kural açıklanınca doldurulacak: kural neydi, oyunda tam nerede görülüyor?_

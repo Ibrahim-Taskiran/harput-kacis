@@ -1,6 +1,6 @@
 // Sahibi: BARAN. Metin ızgarasını okur, çizer, çarpışma ve yol bulma sağlar.
 // #  duvar          .  zemin           ' ' boşluk
-// S  süt taşı       O  oynak süt taşı (yankıyla bulunur, E ile açılır)
+// S  süt taşı       O  oynak süt taşı (orcikle bulunur, E ile açılır)
 // D  sütun/burç (gölge düşürür)        m  şafakta minare gölgesi düşen zemin
 // K  kapı           d  kapının dışı    B  Bond'un başlangıcı
 // A  anahtar        M  mektup/belge    Z  Umay
@@ -16,7 +16,7 @@ HK.Harita = class {
     this.en = Math.max(...this.kareler.map(s => s.length));
     this.resimler = [];
     this.esyalar = [];
-    this.bulundu = new Set();       // yankıyla bulunan oynak taşlar
+    this.bulundu = new Set();       // orcikle bulunan oynak taşlar
     for (let y = 0; y < this.boy; y++) for (let x = 0; x < this.en; x++) this.kareKur(x, y);
   }
   al(x, y) { return (this.kareler[Math.floor(y)] || [])[Math.floor(x)] || ' '; }

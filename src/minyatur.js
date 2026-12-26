@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---------- Nasıl oynanır ----------
   const TUSLAR = [['W A S D', 'Yürü, ok tuşları da olur', 0xc23a2a], ['Shift', 'Sessiz yürü', 0x17706d], ['Space', 'Atıl', 0x2f6b43], ['Q', 'Taş at, nöbetçiyi sese çek', 0xc23a2a],
-    ['F', 'Orcik ye, karanlıkta etrafını gör', 0x17706d], ['E', 'Etkileşim, arkadan yakala', 0x2f6b43], ['Esc', 'Duraklat', 0xc23a2a]];
+    ['F', 'Orcik ye, gizli taş ve kapıları gör', 0x17706d], ['E', 'Etkileşim, arkadan yakala', 0x2f6b43], ['Esc', 'Duraklat', 0xc23a2a]];
   const nasil = (s, ust) => {
     ust.aktif = false;
     const kap = s.add.container(0, 0).setDepth(100), g = s.add.graphics();

@@ -20,13 +20,13 @@ Tarayıcıda oynanan, üç bölümlük ve yaklaşık 5 dakikalık izometrik bir 
 | Space | Atılma |
 | E | Etkileşim, arkadan yakalama |
 | Q | Fareyle gösterilen yere taş atma (ses çıkarır) |
-| F | Orcik yeme (karanlıkta etrafını görme) |
+| F | Orcik yeme (karanlıkta etrafını görme, gizli taş ve kapıları bulma) |
 | Esc | Duraklatma |
 
 ## Özgün fikir
 
-- **Orcik:** Cevizli Harput tatlısı. Yenince Bond kısa süre karanlıkta duvarları ve nöbetçileri görür, sonra zamanla yeniden dolar.
-- **Taş:** Yalnız ses çıkarır. Nöbetçi sese gider, arkası boş süt taşı çınlar.
+- **Orcik:** Cevizli Harput tatlısı. Yenince Bond kısa süre karanlıkta duvarları, nöbetçileri ve gizli taşları görür, sonra zamanla yeniden dolar.
+- **Taş:** Yalnız ses çıkarır. Nöbetçi sese gider; dikkat dağıtmak için kullanılır.
 - **Kısalan gölgeler:** Gün ağardıkça daha uzağı görürsün ama saklandığın gölgeler küçülür.
 
 ## Bölümler

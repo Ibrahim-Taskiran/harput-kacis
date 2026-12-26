@@ -1,16 +1,15 @@
-// Sahibi: HUSEYIN. Oynak süt taşının (O) arkasındaki yerler taş atılıp yankısı duyulana kadar dolu duvar görünür.
+// Sahibi: HUSEYIN. Oynak süt taşının (O) arkasındaki yerler orcikle bulunana kadar dolu duvar görünür.
 // Bütün bölümlerde çalışır, haritada ayrıca işaret gerekmez: Bond'un başlangıçtan yürüyerek ulaşamadığı her yer gizlidir.
 // Bir bölümde kapatmak için tanımına gizli: false yazılır.
-// Oynak taşın kendisi de çınlayana kadar sıradan duvar gibi durur, çınlayınca süt rengine döner. Dolu süt taşları (S)
-// hep sıradan duvardır. Taşın düştüğü yerden görünen ve TAS_DUYMA kareden yakın oynak taşlar çınlar.
+// Oynak taşın kendisi de bulunana kadar sıradan duvar gibi durur, bulununca süt rengine döner. Dolu süt taşları (S)
+// hep sıradan duvardır. Orcik etkisindeyken Bond'un gördüğü, orcik yarıçapındaki oynak taşlar bulunur (orcik.js çağırır).
 // tasIci: { '5,2': 'anahtar' } -> anahtar o taşın içindedir, taş açılınca oyukta belirir.
-const TAS_DUYMA = 3;
 HK.Harita = class extends HK.Harita {
   constructor(oyun, tanim) {
     super(oyun, { ...tanim, harita: tanim.harita.map(s => s.replace(/S/g, '#')) });
     this.tasIci = { ...tanim.tasIci };
     const ekle = this.bulundu.add.bind(this.bulundu);
-    // Taş çınlayınca yanki.js buraya ekler; o anda taş süt rengine döner, arkası da görünür olur
+    // Taş bulununca buraya eklenir; o anda taş süt rengine döner, arkası da görünür olur
     this.bulundu.add = k => {
       if (this.bulundu.has(k)) return this.bulundu;
       ekle(k);
@@ -19,9 +18,6 @@ HK.Harita = class extends HK.Harita {
       this.goster(k);
       return this.bulundu;
     };
-    const dinle = s => { if (s.kaynak === 'tas') this.cinlat(s); };
-    oyun.events.on('ses', dinle);
-    oyun.events.once('shutdown', () => oyun.events.off('ses', dinle));
     this.gizliKareler = new Map();    // 'x,y' -> gerçek işaret
     this.gizliEsyalar = [];
     if (tanim.gizli !== false) this.gizle();
@@ -33,14 +29,15 @@ HK.Harita = class extends HK.Harita {
     super.ciz(x, y);
     this.kareler[y][x] = 'O';
   }
-  cinlat(s) {
+  // Orcikle arama. s: Bond
+  orcikleBul(s, yaricap) {
     for (const { x, y } of this.bul('O')) {
       const k = x + ',' + y;
-      if (this.bulundu.has(k) || Math.hypot(x + 0.5 - s.x, y + 0.5 - s.y) > TAS_DUYMA) continue;
+      if (this.bulundu.has(k) || Math.hypot(x + 0.5 - s.x, y + 0.5 - s.y) > yaricap) continue;
       if (!this.komsular(x, y).some(([p, q]) => !this.engel(p, q) && this.gorusAcik(s, { x: p + 0.5, y: q + 0.5 }))) continue;
       this.bulundu.add(k);
       HK.ses('cin');
-      this.oyun.yazi('Çınn! Bu taşın arkası boş.');
+      this.oyun.yazi('Bu taşın arkası boş! Yanına git, E ile aç.', 3500);
     }
   }
   degistir(x, y, yeni) {

@@ -98,9 +98,9 @@ Evre değişmeden 3 saniye önce horoz öter ve gölgeler titrer. Böylece kimse
 ### Yankı (Q)
 
 - Taş fareyle gösterilen yere atılır; menzil 6 kare, bekleme 3 saniye.
-- Düştüğü yerden 5 karelik bir halka yayılır. Duvarları, nöbetçileri ve oynak taşları 1,5 saniye gösterir.
+- Düştüğü yerden 5 karelik bir halka yayılır. Yalnız sestir: nöbetçiyi oraya çeker, etrafı göstermez.
 - Aynı halkadaki nöbetçiler sese gider, 4 saniye bakar, yerine döner. Görmek için ses çıkarmak gerekir, risk budur.
-- Oynak taş farklı ses verir: dolu duvar tok, boşluk çınlar.
+- Oynak taşlar ve gizli kapılar orcikle (F) bulunur.
 
 ### Gölge ve fark edilme
 

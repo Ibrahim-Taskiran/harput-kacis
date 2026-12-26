@@ -1,10 +1,10 @@
 // Sahibi: BARAN. 3. bölümün (Surlar) yeni haritası. Hikâye, kule konuşması ve final 3-surlar.js ile harput.js'te (İbrahim), oraya dokunmaz.
-// Batı burcundan iki yol çıkar: üstteki kapı sur yoluna, alttaki kapı mühimmat odasına. O odanın duvarındaki taş çınlar ve güney yoluna açılır.
+// Batı burcundan iki yol çıkar: üstteki kapı sur yoluna, alttaki kapı mühimmat odasına. O odanın duvarındaki gizli taş orcikle bulunur ve güney yoluna açılır.
 // Kapının önündeki x 19-24, y 3-5 kareleri boş kalmalı: kapanış sahnesinde Belek Gazi oradan gelir.
 (function () {
   const B = HK.BOLUMLER[3];
   Object.assign(B, {
-    ipucu: 'Kuleye iki yol var: üstte sur yolu, altta duvarı çınlayan mühimmat odası.',
+    ipucu: 'Kuleye iki yol var: üstte sur yolu, altta gizli taşlı mühimmat odası (F).',
     harita: [
       '##########################    ',
       '#.....#......#...#.......#dddd',

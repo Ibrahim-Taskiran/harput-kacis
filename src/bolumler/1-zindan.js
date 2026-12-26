@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => HK.ZINDAN.forEach(ad => { HK
 HK.BOLUMLER[1] = {
   ad: 'Zindan',
   ipucu: 'Nöbetçinin arkası dönük. Shift ile sessizce yaklaş, E ile bayılt.',
-  ipucu2: 'F: orcik ye, etrafını gör. Q: taş at, nöbetçiyi sese çek.',
+  ipucu2: 'F: orcik ye, etrafı ve gizli taşları gör. Q: taş at, nöbetçiyi sese çek.',
   harita: [
     '             ######      ',
     '             #....#      ',
@@ -46,6 +46,7 @@ HK.BOLUMLER[1] = {
   baslangicKonusmasi: [
     { kim: 'Bond', metin: 'Adım Bond. Urfa Bond.' },
     { kim: 'Nöbetçi', metin: 'İyi. Çorban soğuyor.' },
+    { kim: 'Bond', metin: 'Bu kalenin bazı duvarları neden beyaz?' },
     { kim: 'Nöbetçi', metin: 'Kuraklıkta su bulamamış, bu kalenin harcına süt katmışlar. Ak taşlar ondan ak.' },
     { kim: 'Bond', metin: 'Sütlü duvar. Demek bazılarının arkası boş... Hücrenin anahtarı da belinde.' }
   ],
@@ -71,7 +72,7 @@ HK.BOLUMLER[1] = {
         { kim: 'Bond', metin: 'Nereden biliyorsun?' },
         { kim: 'LD', metin: 'Yirmi yıldır aynı anahtar, aynı nöbetçi, aynı çorba.' }
       ],
-      sonra: [{ kim: 'LD', metin: 'Sağ üstteki oda. Duvarındaki ak taş çınlar.' }],
+      sonra: [{ kim: 'LD', metin: 'Sağ üstteki oda. Orcik ye, duvarındaki ak taşı görürsün.' }],
       is(oyun) { HK.BOLUMLER[1].anahtariGoster(oyun); }
     },
     {

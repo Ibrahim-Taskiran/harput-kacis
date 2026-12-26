@@ -1,10 +1,10 @@
 // Sahibi: HUSEYIN. Harita işaretleri src/harita.js, eşyalar src/dekor.js, gizli yerler src/gizli.js dosyasının başında.
-// Akış: Belek Gazi odasında, kapısı kapalı -> avluda duvarlara taş atıp çınlayanı (4,13) bul, gizli geçide gir -> geçidin
+// Akış: Belek Gazi odasında, kapısı kapalı -> avluda orcik yiyip gizli taşı (4,13) bul, gizli geçide gir -> geçidin
 // sonunda, odaya açılan taşın (2,8) önünde dinle -> asker Bond'un kaçtığını haber verir, ikisi çıkar -> taşı aç, odayı
-// araştır: belge ipucu verir -> kuzey duvarında çınlayan taşın (5,2) içinde 2. anahtar -> sağdaki kapı.
+// araştır: belge ipucu verir -> kuzey duvarında orcikle bulunan taşın (5,2) içinde 2. anahtar -> sağdaki kapı.
 HK.BOLUMLER[2] = {
   ad: 'Kale içi',
-  ipucu: 'Belek Gazi\'nin odasına gizli bir yol bul. Duvarlara taş at, çınlayanı ara (Q).',
+  ipucu: 'Belek Gazi\'nin odasına gizli bir yol bul. Orcik ye, duvarlardaki gizli taşı ara (F).',
   hali: [4, 4],
   harita: [
     '########################',
@@ -42,7 +42,7 @@ HK.BOLUMLER[2] = {
   ],
   mektup: [
     { kim: 'Belge', metin: 'Avlunun anahtarı eskisi gibi dursun: sütün sakladığı yerde. Belek.' },
-    { kim: 'Bond', metin: 'Sütün sakladığı yer... Zindanda çınlayan taş da süt gibi aktı.' },
+    { kim: 'Bond', metin: 'Sütün sakladığı yer... Zindanda bulduğum taş da süt gibi aktı.' },
     { kim: 'Belge', metin: 'Kızım bu gece sur kulesinde kalsın. Surun anahtarı ondadır. Belek.' },
     { kim: 'Bond', metin: 'Bir de mektup var. Bu yazıyı bir yerden... Neyse. İş iştir.' }
   ],
@@ -73,7 +73,7 @@ HK.BOLUMLER[2] = {
     kayit.set('kaleIciGirildi', true);
     HK.konusma(oyun, [
       { kim: 'Bond', metin: 'Belek Gazi\'nin odasında ışık var, kapısı da kapalı.' },
-      { kim: 'Bond', metin: 'Ama bu kalede her duvar dolu değil. Taş atıp bir dinleyeyim.' },
+      { kim: 'Bond', metin: 'Ama bu kalede her duvar dolu değil. Orcik yiyip bir bakayım.' },
       { kim: 'Bond', metin: 'Askerlerin yanında koşarsam duyarlar. Shift ile parmak ucunda.' }
     ], sonra);
   },

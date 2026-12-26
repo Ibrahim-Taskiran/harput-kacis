@@ -8,7 +8,7 @@ HK.AYAR = {
 
   // ---------- BARAN ----------
   bond: {
-    yurume: 3, sessiz: 1.6,        // kare/sn
+    yurume: 3, sessiz: 2.3,        // kare/sn
     adimSesi: 1.5,                 // kare
     atilma: 2.5, atilmaBekleme: 1.2, atilmaSesi: 3,
     atilmaHizi: 14,                // kare/sn

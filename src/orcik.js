@@ -1,4 +1,4 @@
-// Sahibi: BARAN. Orcik: cevizli Harput tatlısı. F ile yenir; Bond bir süre karanlıkta etrafını görür. Etkisi bitince zamanla yeniden dolar.
+// Sahibi: BARAN. Orcik: cevizli Harput tatlısı. F ile yenir; Bond bir süre karanlıkta etrafını görür, gizli taşları ve kapıları bulur. Etkisi bitince zamanla yeniden dolar.
 // Taş artık yalnız ses çıkarır (yanki.js); etrafı gösteren tek şey budur. Süreler ve yarıçap ayarlar.js'te.
 (function () {
   const doku = t => {
@@ -56,7 +56,10 @@
     guncelle(dt) {
       if (this.oyun.durdu) return;
       this.t += dt;
-      if (this.kalan > 0) this.kalan = Math.max(0, this.kalan - dt);
+      if (this.kalan > 0) {
+        this.kalan = Math.max(0, this.kalan - dt);
+        this.oyun.harita.orcikleBul(this.oyun.bond, Math.min(1, this.t / 0.7) * HK.AYAR.orcik.yaricap);   // halka büyüdükçe
+      }
       else if (this.bekleme > 0 && (this.bekleme = Math.max(0, this.bekleme - dt)) === 0) {
         HK.ses('orcikDoldu');
         this.oyun.tweens.add({ targets: this.simge, scale: { from: 1.1, to: 0.62 }, duration: 420, ease: 'Bounce.easeOut' });
@@ -95,13 +98,13 @@
       const kap = s.children.list.filter(n => n.type === 'Container' && n.depth === 100).pop();
       if (!kap) return;
       for (const n of kap.list) if (n.type === 'Text') {
-        if (n.text === 'Yankı yolu gösterir, nöbetçiyi çeker') n.setText('Nöbetçi sese gider, boş duvar çınlar');
+        if (n.text === 'Yankı yolu gösterir, nöbetçiyi çeker') n.setText('Ses çıkarır, nöbetçi oraya gider');
         if (n.text === 'Kapatmak için bir tuşa bas') n.setY(490).setFontSize(14);
       }
       doku(s.textures);
       const { W } = HK.AYAR.ekran;
       kap.add([HK.tus(s, W / 2 - 208, 466, 'F'), s.add.image(W / 2 - 176, 466, 'orcik').setScale(0.55),
-        s.add.text(W / 2 - 158, 465, 'ORCİK YE: karanlıkta etrafını görürsün, zamanla yeniden dolar', { fontFamily: 'Metin', fontSize: 15, color: '#ffd98a' }).setOrigin(0, 0.5)]);
+        s.add.text(W / 2 - 158, 465, 'ORCİK YE: karanlıkta görürsün, gizli taş ve kapıları bulursun', { fontFamily: 'Metin', fontSize: 15, color: '#ffd98a' }).setOrigin(0, 0.5)]);
     };
   });
 })();

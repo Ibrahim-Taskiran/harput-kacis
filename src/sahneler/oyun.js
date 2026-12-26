@@ -63,7 +63,7 @@ HK.Oyun = class extends Phaser.Scene {
     if (!y) return;
     const al = () => { y.esya.resim.destroy(); this.harita.esyalar = this.harita.esyalar.filter(e => e !== y.esya); };
     if (y.tur === 'O') {
-      if (!this.harita.bulundu.has(y.kare.x + ',' + y.kare.y)) return this.yazi('Taşlar birbirine benziyor. Yankısını dinle (Q).');
+      if (!this.harita.bulundu.has(y.kare.x + ',' + y.kare.y)) return this.yazi('Taşlar birbirine benziyor. Orcik ye, boş olanı gör (F).');
       this.harita.degistir(y.kare.x, y.kare.y, '.'); HK.ses('kapi');
     } else if (y.is) y.is();   // bölümün kendi etkileşimi (HK.Harita.nokta)
     else if (y.tur === 'A') { al(); this.anahtarVer(); }
