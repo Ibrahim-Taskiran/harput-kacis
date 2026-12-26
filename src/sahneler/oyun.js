@@ -30,7 +30,9 @@ HK.Oyun = class extends Phaser.Scene {
     this.isaret = this.add.text(0, 0, 'E', { fontFamily: 'sans-serif', fontSize: 16, color: '#1a1320', backgroundColor: '#ffd45e', padding: { x: 7, y: 3 } }).setOrigin(0.5).setDepth(9500).setVisible(false);
 
     this.anahtarGoster(); this.harita.isikVer(); this.saat.ciz();
-    HK.konusma(this, kalan === undefined || bolum > 1 ? this.tanim.baslangicKonusmasi : null, () => this.yazi(this.tanim.ipucu, 6000));
+    // Bölümün kendi açılış sahnesi varsa o oynar
+    if (this.tanim.giris) this.tanim.giris(this, () => this.yazi(this.tanim.ipucu, 6000));
+    else HK.konusma(this, kalan === undefined || bolum > 1 ? this.tanim.baslangicKonusmasi : null, () => this.yazi(this.tanim.ipucu, 6000));
   }
   update(_, ms) {
     if (this.durdu || this.bitti) return;
@@ -46,13 +48,13 @@ HK.Oyun = class extends Phaser.Scene {
   // Bond'un ulaşabildiği en yakın şey
   yakindaki() {
     const b = this.bond, adaylar = this.harita.esyalar.map(e => ({ ...e, esya: e }));
-    for (const tur of ['O', 'K']) for (const k of this.harita.bul(tur)) adaylar.push({ tur, x: k.x + 0.5, y: k.y + 0.5, kare: k });
+    for (const tur of ['O', 'K']) for (const k of this.harita.bul(tur)) if (tur === 'K' || this.harita.bulundu.has(k.x + ',' + k.y)) adaylar.push({ tur, x: k.x + 0.5, y: k.y + 0.5, kare: k });
     return adaylar.filter(a => HK.uzaklik(a, b) < 1.35).sort((p, q) => HK.uzaklik(p, b) - HK.uzaklik(q, b))[0];
   }
   isaretGoster() {
     const y = this.yakindaki();
     this.isaret.setVisible(!!y);
-    if (y) { const e = HK.ekrana(y.x, y.y); this.isaret.setPosition(e.x, e.y - 62); }
+    if (y) { const e = HK.ekrana(y.x, y.y); this.isaret.setText(y.yazi || 'E').setPosition(e.x, e.y - 62); }
   }
   etkilesim() {
     if (this.durdu || this.bitti) return;
@@ -63,7 +65,8 @@ HK.Oyun = class extends Phaser.Scene {
     if (y.tur === 'O') {
       if (!this.harita.bulundu.has(y.kare.x + ',' + y.kare.y)) return this.yazi('Taşlar birbirine benziyor. Yankısını dinle (Q).');
       this.harita.degistir(y.kare.x, y.kare.y, '.'); HK.ses('kapi');
-    } else if (y.tur === 'A') { al(); this.anahtarVer(); }
+    } else if (y.is) y.is();   // bölümün kendi etkileşimi (HK.Harita.nokta)
+    else if (y.tur === 'A') { al(); this.anahtarVer(); }
     else if (y.tur === 'M') { al(); HK.konusma(this, this.tanim.mektup); }
     else if (y.tur === 'Z') HK.konusma(this, this.tanim.kuleKonusmasi, () => { al(); this.anahtarVer(); this.saat.sabitle(HK.AYAR.saat.final); });
     else if (y.tur === 'K' && !this.anahtarlar[this.bolum - 1]) this.yazi('Kapı kilitli. Bu bölümün anahtarı lazım.');

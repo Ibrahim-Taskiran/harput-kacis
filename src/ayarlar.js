@@ -18,13 +18,14 @@ HK.AYAR = {
 
   // ---------- HUSEYIN ----------
   nobetci: {
-    hiz: 1.6, koni: 70,            // kare/sn, derece
+    hiz: 1.4, koni: 70,            // kare/sn, derece
     dolma: 0.8, bosalma: 1.5,      // fark edilme çubuğu, sn
     bakma: 4,                      // sese gidince bakma süresi, sn
     yakalamaMesafe: 1, baygin: 20,
     sesHizi: 2.1, irkilme: 0.35,   // sese giderken kare/sn; yürümeden önce duraksama, sn
     noktaBekleme: 0.8,             // devriye ucunda durma, sn
-    bayilmaSesi: 2                 // kare
+    bayilmaSesi: 2,                // kare
+    adimDuyma: 3, atilmaDuyma: 4.5 // Bond'un koşusu ve atılması kaç kareden duyulur; arada duvar varsa yarısı
   },
 
   // ---------- IBRAHIM ----------

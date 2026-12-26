@@ -1,24 +1,22 @@
 // Sahibi: IBRAHIM. Harput'a özgü yapılar ve kişiler: Eğri Minare, kale kapısı, Belek Gazi, meşale hattı.
 // Görseller Blender'dan; HK.Yukle bunları açılışta yükler.
-Object.assign(HK.DOSYALAR, {
-  minare: './assets/gorsel/harput/minare.png',
-  surKapi: './assets/gorsel/harput/kapi.png',   // 1 ve 2. bölüm kendi kapısını kullanır
-  surKapiAcik: './assets/gorsel/harput/kapi_acik.png'
-});
-// Surların kendi taşları: [ad, karenin ortasının altında kalan piksel]
-HK.SUR = {
-  surKapi: 24,
-  sur_zemin0: 25, sur_zemin1: 25, sur_zemin2: 25, sur_yol0: 25, sur_yol1: 25,
-  sur_duvar0: 24, sur_duvar1: 24, sur_kuzey: 24, sur_bati: 24, sur_dogu: 24, sur_burc: 24,
-  sur_guney0: 260, sur_guney1: 260, sur_ucurum_x: 260, sur_ucurum_y: 260, sur_ucurum_k: 260
-};
-for (const ad in HK.SUR) HK.DOSYALAR[ad] ||= `./assets/gorsel/harput/${ad}.png`;
-HK.DOSYALAR.sur_ova = './assets/gorsel/harput/sur_ova.jpg';
+// Her bölümün kendi taşları. Değer: karenin ortasının altında kalan piksel
+HK.TASLAR = { minare: 0, surKapi: 24, surKapiAcik: 24, sur_ova: 0 };
+const dizi = (on, n, alt) => { for (let i = 0; i < n; i++) HK.TASLAR[on + i] = alt; };
+for (const t of ['zin', 'avl']) { dizi(t + '_zemin', 4, 25); dizi(t + '_duvar', 3, 24); dizi(t + '_alcak', 2, 24); HK.TASLAR[t + '_sutun'] = HK.TASLAR[t + '_kapi'] = 24; }
+HK.TASLAR.zin_sut = 24;
+for (let x = 0; x < 3; x++) dizi('avl_hali' + x, 2, 25);
+dizi('sur_zemin', 3, 25); dizi('sur_yol', 2, 25); dizi('sur_duvar', 2, 24); dizi('sur_guney', 2, 260);
+for (const ad of ['kuzey', 'bati', 'dogu', 'burc']) HK.TASLAR['sur_' + ad] = 24;
+for (const ad of ['x', 'y', 'k']) HK.TASLAR['sur_ucurum_' + ad] = 260;
+for (const ad in HK.TASLAR) HK.DOSYALAR[ad] = `./assets/gorsel/harput/${{ surKapi: 'kapi', surKapiAcik: 'kapi_acik' }[ad] || ad}.webp`;
 
 HK.Harput = class {
   constructor(oyun, tanim) {
     this.oyun = oyun; this.tanim = tanim;
-    this.belekDokusu();
+    HK.kilik = oyun.bolum === 1 ? 'bond' : 'yoresel';   // Bond kale içine yöresel kılıkla girer
+    this.giyin();
+    HK.hava(oyun);
     this.boyanan = [];   // [resim, en az ışık]: evrenin rengini alan arka plan parçaları
     if (tanim.sur) this.surKur();
     if (tanim.minare) {
@@ -33,6 +31,12 @@ HK.Harput = class {
     const z = oyun.harita.esyalar.find(e => e.tur === 'Z');
     this.banuYeri = z && { x: z.x, y: z.y };
   }
+  // Harita sonradan bir kareyi yeniden çizerse o da giydirilir
+  giyin() {
+    const h = this.oyun.harita, ciz = h.ciz;
+    h.resimler.forEach(k => this.tasGiydir(k));
+    h.ciz = (x, y) => { const n = h.resimler.length; ciz.call(h, x, y); h.resimler.slice(n).forEach(k => this.tasGiydir(k)); };
+  }
   boya() {
     const { ton, ortam } = this.oyun.saat.evre();
     for (const [resim, enAz, enCok = 1] of this.boyanan) {
@@ -46,7 +50,6 @@ HK.Harput = class {
     const o = this.oyun, h = o.harita, { W, H } = HK.AYAR.ekran;
     // Yavaş kaydığı için çok aşağıda görünür
     this.boyanan.push([o.add.image(W / 2 + 110, H / 2 + 90, 'sur_ova').setScrollFactor(0.2).setDepth(-3000), 0.28, 0.72]);
-    for (const k of h.resimler) this.surTasi(k);
     for (const { x, y } of h.bul('d')) {
       const sag = h.al(x + 1, y) === ' ', on = h.al(x, y + 1) !== 'd';
       if (!sag && !on) continue;
@@ -55,8 +58,21 @@ HK.Harput = class {
       this.boyanan.push([r, 0.3]);
     }
   }
-  surTasi({ x, y, r }) {
-    const h = this.oyun.harita, n = (x * 7 + y * 13 + x * y) % 6, tur = r.texture.key;
+  // Haritanın genel taşını bölümün kendi taşına çevirir
+  tasGiydir({ x, y, r }) {
+    const h = this.oyun.harita, b = this.oyun.bolum, n = (x * 7 + y * 13 + x * y) % 12, tur = r.texture.key;
+    if (b === 3) return this.surTasi(x, y, r, n, tur);
+    const t = b === 1 ? 'zin' : 'avl';
+    if (tur === 'zemin') {
+      const [hx, hy] = this.tanim.hali ? [x - this.tanim.hali[0], y - this.tanim.hali[1]] : [-1, -1];   // odada kilim
+      this.dokuVer(r, hx >= 0 && hx < 3 && hy >= 0 && hy < 2 ? `avl_hali${hx}${hy}` : t + '_zemin' + n % 4);
+    } else if (tur === 'duvar') this.dokuVer(r, t + '_duvar' + n % 3);
+    else if (tur === 'duvarAlcak') this.dokuVer(r, t + '_alcak' + n % 2);
+    else if (tur === 'sut') this.dokuVer(r, 'zin_sut');
+    else if (tur === 'sutun' || tur === 'kapi') this.dokuVer(r, t + '_' + tur);
+  }
+  surTasi(x, y, r, n, tur) {
+    const h = this.oyun.harita;
     if (tur === 'zemin') this.dokuVer(r, 'sur_zemin' + n % 3);
     else if (tur === 'disari') this.dokuVer(r, 'sur_yol' + n % 2);
     else if (tur === 'sutun') this.dokuVer(r, 'sur_burc');
@@ -66,23 +82,10 @@ HK.Harput = class {
         : x === h.bul('d')[0].x - 1 ? 'sur_dogu' : 'sur_duvar' + n % 2);
     }
   }
-  dokuVer(r, ad) { r.setTexture(ad); r.setOrigin(0.5, 1 - HK.SUR[ad] / r.height); }
-  belekDokusu() {
-    if (this.oyun.textures.exists('belek')) return;
-    const g = this.oyun.make.graphics({ add: false });
-    g.fillStyle(0x000000, 0.35).fillEllipse(24, 67, 36, 10);
-    g.fillStyle(0x6e1f2a).fillTriangle(24, 24, 4, 67, 44, 67);          // kaftan
-    g.fillStyle(0x1f4a44).fillRoundedRect(14, 28, 20, 38, 6);
-    g.fillStyle(0xd9a441).fillRect(14, 44, 20, 5);
-    g.fillStyle(0xd9a07a).fillCircle(24, 20, 9);
-    g.fillStyle(0x3a2a20).fillTriangle(17, 23, 31, 23, 24, 35);         // sakal
-    g.fillStyle(0x8c96a3).fillTriangle(13, 13, 35, 13, 24, 0);          // miğfer
-    g.fillStyle(0xd9a441).fillRect(13, 12, 22, 3);
-    g.generateTexture('belek', 48, 72); g.destroy();
-  }
+  dokuVer(r, ad) { r.setTexture(ad); r.setOrigin(0.5, 1 - HK.TASLAR[ad] / r.height); }
   // Izgarada duran kişi: { x, y, resim, isik }. Meşaleliyse yanında ışık taşır.
   kisi(doku, x, y, mesale) {
-    const k = { x, y, resim: this.oyun.add.image(0, 0, doku).setOrigin(0.5, 0.92) };
+    const k = { ad: doku, x, y, resim: this.oyun.add.image(0, 0, doku).setOrigin(0.5, 0.92) };
     if (mesale) k.isik = this.oyun.add.graphics().setBlendMode(Phaser.BlendModes.ADD);
     this.yerlestir(k);
     return k;
@@ -100,9 +103,8 @@ HK.Harput = class {
   yurut(k, x, y) {
     const dx = x - k.x, dy = y - k.y, u = Math.hypot(dx, dy);
     k.x = x; k.y = y; k.yol = (k.yol || 0) + u;
-    const ad = k.resim.texture.key.replace(/(Arka)?[12]?$/, '');
-    if (ad === 'belek') k.resim.setAngle(Math.sin(k.yol * 6) * 3);
-    else k.resim.setTexture(HK.kisiDoku(ad, Math.atan2(dy, dx), k.yol, u > 0)).setFlipX(dx - dy < 0);
+    if (u) k.aci = Math.atan2(dy, dx);
+    k.resim.setTexture(HK.kisiDoku(k.ad, k.aci || 0, k.yol, u > 0)).setFlipX(Math.cos(k.aci || 0) - Math.sin(k.aci || 0) < -0.01);
     this.yerlestir(k);
   }
 
@@ -165,7 +167,6 @@ HK.Harput = class {
   kapiGuncelle() {
     if (!this.tanim.sur) return;
     const { harita } = this.oyun, k = harita.kapiYeri, acik = harita.al(k.x, k.y) !== 'K';
-    if (acik !== !!this.acikKapi) harita.resimler.filter(t => t.x === k.x && t.y === k.y).forEach(t => this.surTasi(t));
     if (acik && !this.acikKapi) {
       const e = HK.ekrana(k.x + 0.5, k.y + 0.5);
       // Eşikteki kişinin önünde, dışarı çıkanın arkasında kalır

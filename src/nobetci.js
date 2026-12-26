@@ -23,14 +23,22 @@ HK.Nobetci = class {
     this.g = oyun.add.graphics().setDepth(-500);
     this.cubuk = oyun.add.graphics().setDepth(9001);
     this.ciz(false);
+    this.gizlen();
     oyun.events.on('ses', this.duydu, this);
     oyun.events.once('shutdown', () => oyun.events.off('ses', this.duydu, this));
   }
+  // Bu ses kaç kareden duyulur? Shift ile yürüyen Bond hiç ses yaymaz.
+  duymaMesafesi(ses) {
+    const A = HK.AYAR.nobetci, m = { adim: A.adimDuyma, atilma: A.atilmaDuyma }[ses.kaynak];
+    if (!m) return ses.yaricap;
+    return this.oyun.harita.gorusAcik(this, ses) ? m : m / 2;
+  }
   duydu(ses) {
-    if (this.durum === 'baygin' || HK.uzaklik(ses, this) > ses.yaricap) return;
+    if (this.durum === 'baygin' || this.oyun.harita.gizliMi(this.x, this.y) || HK.uzaklik(ses, this) > this.duymaMesafesi(ses)) return;
     const rota = this.oyun.harita.yol(this, ses);
     if (!rota.length) { this.aci = Math.atan2(ses.y - this.y, ses.x - this.x); this.durum = 'bak'; this.sayac = 1; return; }
     if (this.durum !== 'ses') this.dur = HK.AYAR.nobetci.irkilme;
+    if (this.durum === 'devriye' && ses.kaynak !== 'tas') this.oyun.balon(this, Math.random() < 0.5 ? 'Ayak sesi mi o?' : 'Kim var orda?');
     this.rota = rota; this.durum = 'ses';
     if (ses.kaynak === 'tas') this.oyun.balon(this, Math.random() < 0.5 ? 'Gakgoş, o ses neydi?' : 'Kedidir, kedi.');
   }
@@ -96,8 +104,15 @@ HK.Nobetci = class {
     return true;
   }
 
+  gizlen() {
+    const gizli = this.oyun.harita.gizliMi(this.x, this.y);
+    for (const r of [this.resim, this.isik, this.isaret, this.g, this.cubuk]) r.setVisible(!gizli);
+    return gizli;
+  }
   guncelle(dt) {
     const A = HK.AYAR.nobetci, o = this.oyun;
+    // Bulunduğu yer henüz yankıyla ortaya çıkmadıysa bekler, görünmez
+    if (this.gizlen()) return;
     if (this.durum === 'baygin') {
       this.sayac -= dt;
       if (this.sayac <= 0) { this.durum = 'bak'; this.sayac = A.bakma; o.balon(this, 'Başım... Noldi bana?'); }
