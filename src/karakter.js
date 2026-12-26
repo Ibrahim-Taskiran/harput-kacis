@@ -1,4 +1,4 @@
-// Sahibi: BARAN. Bütün bölümlerdeki kişilerin sade çizimleri: papyonlu Bond, mavi nöbetçi, Banu, Belek Gazi (LD ve K1 1-zindan.js'te aynı stilde).
+// Sahibi: BARAN. Bütün bölümlerdeki kişilerin sade çizimleri: papyonlu Bond, mavi nöbetçi, Umay, Belek Gazi (LD ve K1 1-zindan.js'te aynı stilde).
 // hd.js ve animasyon.js'in beklediği doku ve kare adlarını aynen üretir; yürüme, sinsi yürüme, atma, irkilme gibi hareketler bu çizimlerle oynar.
 // hd.js'ten hemen sonra yüklenmeli. Menüdeki büyük kişileri, Belek'in siluetini ve yakalanma ekranındaki portreleri de çizer.
 (function () {

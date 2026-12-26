@@ -3,7 +3,7 @@
 // S  süt taşı       O  oynak süt taşı (yankıyla bulunur, E ile açılır)
 // D  sütun/burç (gölge düşürür)        m  şafakta minare gölgesi düşen zemin
 // K  kapı           d  kapının dışı    B  Bond'un başlangıcı
-// A  anahtar        M  mektup/belge    Z  Banu
+// A  anahtar        M  mektup/belge    Z  Umay
 HK.Harita = class {
   constructor(oyun, tanim) {
     this.oyun = oyun;

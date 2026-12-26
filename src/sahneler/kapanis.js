@@ -21,19 +21,19 @@ HK.Kapanis = {
     const dis = HK.ekrana(kapi.x + 1.5, y);
     kam.stopFollow(); kam.pan(dis.x, dis.y - 30, 1200, 'Sine.easeInOut');
     await Promise.all([yuru(b, kapi.x + 2.2, y, 900), yuru(H.banu, kapi.x + 0.98, y, 1100)]);
-    // Banu eşikte durur; arkasında Belek Gazi ve nöbetçiler belirir
+    // Umay eşikte durur; arkasında Belek Gazi ve nöbetçiler belirir
     const gelen = [H.kisi('belek', kapi.x - 5, y, true), H.kisi('nobetci', kapi.x - 5.6, y - 1.1, true), H.kisi('nobetci', kapi.x - 5.6, y + 1.1, true)];
     await Promise.all(gelen.map(k => yuru(k, k.x + 3, k.y, 1800)));
     await bekle(500);
     await new Promise(r => HK.konusma(oyun, [
-      { kim: 'Banu', metin: 'Dur, bekle.', yuz: 3 },
+      { kim: 'Umay', metin: 'Dur, bekle.', yuz: 3 },
       { kim: 'Bond', metin: 'Vakit yok! Ya şimdi ya hiç.', yuz: 1 },
-      { kim: 'Banu', metin: 'Ben yapamam. Burası benim evim, bırakamam.', yuz: 3 },
-      { kim: 'Banu', metin: 'Sen kendini kurtar.', yuz: 3 }
+      { kim: 'Umay', metin: 'Ben yapamam. Burası benim evim, bırakamam.', yuz: 3 },
+      { kim: 'Umay', metin: 'Sen kendini kurtar.', yuz: 3 }
     ], r));
     oyun.durdu = true;   // konuşma kutusu oyunu yeniden başlatır
 
-    // Bond önce açık yola, sonra Banu'ya bakar
+    // Bond önce açık yola, sonra Umay'a bakar
     b.resim.setFlipX(false); await bekle(1400);
     b.resim.setFlipX(true); await bekle(1400);
     await Promise.all([yuru(b, kapi.x + 0.75, y, 1700), yuru(H.banu, kapi.x - 0.6, y, 1500)]);

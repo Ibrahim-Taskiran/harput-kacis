@@ -44,7 +44,7 @@ Bond, kaçırmaya geldiği kızın sevdiği kadın olduğunu ancak üçüncü an
 | Karakter | Kim | Oyundaki yeri |
 | --- | --- | --- |
 | Urfa Bond | Kendine fazla güvenen, sakar casus | Oyuncu |
-| Banu (çalışma adı) | Kale komutanının yetişkin kızı. Bond onu Urfa çarşısından tanır, kimin kızı olduğunu bilmez | 3. bölümde, 3. anahtar onda |
+| Umay | Kale komutanının yetişkin kızı. Bond onu Urfa çarşısından tanır, kimin kızı olduğunu bilmez | 3. bölümde, 3. anahtar onda |
 | Nöbetçiler | Harput ağzıyla atışan, uykusuz adamlar | Üç bölümde de |
 | Belek Gazi | Harput’un hâkimi, saygıyla gösterilir | Finalde nöbetçilerle arkadan gelir; saldırmaz, onunla dövüşülmez |
 
@@ -53,15 +53,15 @@ Bond, kaçırmaya geldiği kızın sevdiği kadın olduğunu ancak üçüncü an
 1. **Zindan:** Espri serbest. Bond kendini tanıtır, kimse etkilenmez.
 2. **Kale içi:** Espri sürer. Gizli anlaşmaların arasında bir mektup vardır, Bond el yazısını tanır gibi olur ve geçiştirir.
 3. **Surlar:** Kuledeki kız arkasını döner. Bu andan sonra espri yok, müzik tek bağlamaya iner.
-4. **Kapı:** Banu kaçmaktan vazgeçer. Bond açık kapıdan geri döner ve kapıyı üstlerinden kapatır. Siyah ekran, The End.
+4. **Kapı:** Umay kaçmaktan vazgeçer. Bond açık kapıdan geri döner ve kapıyı üstlerinden kapatır. Siyah ekran, The End.
 
 ### Örnek replikler
 
 - **Bond:** “Adım Bond. Urfa Bond.” **Nöbetçi:** “İyi. Çorban soğuyor.”
 - **Nöbetçi (taş sesine):** “Gakgoş, o ses neydi?” **Diğeri:** “Kedidir, kedi.”
 - **Bond (mektubu görünce):** “Bu yazıyı bir yerden... Neyse. İş iştir.”
-- **Banu (kulede):** “Beni kaçırmaya seni mi yolladılar?”
-- **Banu (kapıda):** “Ailemi, yaşadığım yeri bırakamam.” Bond cevap vermez, içeri girer.
+- **Umay (kulede):** “Beni kaçırmaya seni mi yolladılar?”
+- **Umay (kapıda):** “Ailemi, yaşadığım yeri bırakamam.” Bond cevap vermez, içeri girer.
 
 Replikler en fazla iki satır olsun ve konuşurken saat dursun. Ağız cümlelerini Harputlu biri okuyup düzeltsin.
 
@@ -158,9 +158,9 @@ Harita yaklaşık 18 × 14 kare, 3 nöbetçi: açık avlu ve kale komutanının 
 Harita uzun ve dar, yaklaşık 26 × 8 kare, 3 nöbetçi. Arkada Eğri Minare görünür.
 
 1. Bond kısalan burç gölgelerinden kuleye ilerler.
-2. Kulede Banu’yu bulur. Saat durur, dört satırlık konuşma geçer. Banu onunla gelmeye karar verir ve surun anahtarını, yani **3. anahtarı** verir.
+2. Kulede Umay’ı bulur. Saat durur, dört satırlık konuşma geçer. Umay onunla gelmeye karar verir ve surun anahtarını, yani **3. anahtarı** verir.
 3. O sırada Belek Gazi ve nöbetçiler arkadan gelir. Saat 45 saniyeye sabitlenir, şafak başlar. Bütün gölgeler silinir, yalnız minarenin gölgesi kapıya uzanır.
-4. Banu önden koşar, Bond gölge boyunca onu izler. Arkadaki meşale hattı saatle birlikte yaklaşır; süre bitince yetişir ve Bond yakalanır.
+4. Umay önden koşar, Bond gölge boyunca onu izler. Arkadaki meşale hattı saatle birlikte yaklaşır; süre bitince yetişir ve Bond yakalanır.
 5. Kapı üç anahtarla açılır: E tuşu 1,5 saniye basılı tutulur. Bond eşikten dışarı adım atınca oyun kazanılır, saat durur, “Kapı açıldı” yazısı çıkar.
 
 45 saniyeye sabitleme finali herkes için aynı gerilimde tutar, test etmeyi de kolaylaştırır.
@@ -169,10 +169,10 @@ Harita uzun ve dar, yaklaşık 26 × 8 kare, 3 nöbetçi. Arkada Eğri Minare g�
 
 Kontrol oyuncudan çıkar, sahne oyunun kendi içinde oynar.
 
-1. Kamera kapının dışına geçer ve sonuna kadar orada kalır. Bond dışarıda, Banu eşiğin içindedir.
-2. Banu’nun arkasında Belek Gazi ve nöbetçiler belirir, dururlar. Kimse kılıç çekmez.
-3. Banu: “Ailemi, yaşadığım yeri bırakamam.”
-4. Bond önündeki açık yola, sonra Banu’ya bakar. Konuşmadan içeri girer ve kapıyı üstlerinden kapatır.
+1. Kamera kapının dışına geçer ve sonuna kadar orada kalır. Bond dışarıda, Umay eşiğin içindedir.
+2. Umay’ın arkasında Belek Gazi ve nöbetçiler belirir, dururlar. Kimse kılıç çekmez.
+3. Umay: “Ailemi, yaşadığım yeri bırakamam.”
+4. Bond önündeki açık yola, sonra Umay’a bakar. Konuşmadan içeri girer ve kapıyı üstlerinden kapatır.
 5. Kapı kapanma sesi. Kamera iki saniye boyunca dışarıdan kapalı kapıyı gösterir, müzik susar.
 6. Siyah ekran, **The End**. Üç saniye sonra süre, yakalanma sayısı, ekip adları ve Yeniden oyna düğmesi gelir.
 
@@ -363,5 +363,5 @@ Trajik sonu sunumda anlatmayın, jüri oynarken görsün. Sunum süresi kılavuz
 ### Açık kalanlar
 
 - [ ] Üç ekip üyesinin adları ve hangi işi aldığı
-- [ ] Kızın adı: Banu mu, Nare mi, Gülnar mı, başka bir ad mı?
+- [x] Kızın adı: Umay
 - [ ] Yayın yeri: GitHub Pages mi, itch.io mu?

@@ -22,13 +22,13 @@ HK.BOLUMLER[3] = {
     { yol: [[23, 5], [16, 5]] }
   ],
   // Bond onu görünce donup kalır: ilk sözden sonra kısa bir sessizlik olur
-  kuleIlk: [{ kim: 'Bond', metin: 'Banu...', yuz: 1 }],
+  kuleIlk: [{ kim: 'Bond', metin: 'Umay...', yuz: 1 }],
   kuleKonusmasi: [
-    { kim: 'Banu', metin: 'Beni beklemiyordun herhâlde.' },
+    { kim: 'Umay', metin: 'Beni beklemiyordun herhâlde.' },
     { kim: 'Bond', metin: 'Sen... Gazi\'nin kızı mısın?', yuz: 1 },
-    { kim: 'Banu', metin: 'Evet. Şimdi ne olacak?', yuz: 3 },
+    { kim: 'Umay', metin: 'Evet. Şimdi ne olacak?', yuz: 3 },
     { kim: 'Bond', metin: 'Gel benimle. Kaçalım buradan.' },
-    { kim: 'Banu', metin: 'Surun anahtarı bende. Al, çabuk!', yuz: 2 },
+    { kim: 'Umay', metin: 'Surun anahtarı bende. Al, çabuk!', yuz: 2 },
     { kim: 'Nöbetçi', metin: 'Belek Gazi geliyor! Kapıları tutun!', yuz: 2 }
   ]
 };

@@ -174,7 +174,7 @@ HK.Harput = class {
     } else if (!acik && this.acikKapi) { this.acikKapi.destroy(); this.acikKapi = null; }
   }
 
-  // 3. anahtardan sonra: Banu önden koşar, Belek Gazi'nin meşale hattı saatle birlikte kapıya yaklaşır
+  // 3. anahtardan sonra: Umay önden koşar, Belek Gazi'nin meşale hattı saatle birlikte kapıya yaklaşır
   finaliBaslat() {
     const { harita } = this.oyun;
     this.banu = this.kisi('banu', this.banuYeri.x, this.banuYeri.y);
