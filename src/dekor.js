@@ -1,6 +1,7 @@
 // Sahibi: HUSEYIN. Bölümlere eşya, şamdan ve oda ışığı ekler. Bölüm tanımında:
 //   dekor: [{ doku: 'masa', x: 2, y: 6 }]                 eşya karesine girilmez, arkası görünmez
 //   samdanlar: [[1, 3]]                                    yalnız görüntü, üstünden geçilir
+//   (E ile çalışan nokta eklemek için: harita.nokta(x, y, 'E  Dinle', () => { ... }))
 //   isiklar: [{ x, y, yaricap, guc, oda: [x1, y1, x2, y2] }]   odanın içinde kalan ışık
 HK.ESYALAR = ['masa', 'sandik', 'fici', 'ficilar', 'sandiklar', 'yigin', 'sandalye'];
 for (const ad of HK.ESYALAR) HK.DOSYALAR[ad] = `./assets/gorsel/paket/${ad}.png`;
@@ -39,6 +40,21 @@ HK.Harita = class extends HK.Harita {
       const l = this.aydinlik(d.x, d.y), [r, g, b] = ton.map(t => Math.min(255, Math.round(255 * l * (0.5 + t / 2))));
       d.r.setTint((r << 16) | (g << 8) | b);
     }
+  }
+  // Bond yaklaşınca yazısı çıkan, E ile çalışan görünmez nokta. Kaldırmak için dönen değer noktaSil'e verilir.
+  nokta(x, y, yazi, is) {
+    const n = { tur: 'nokta', x: x + 0.5, y: y + 0.5, yazi, is, resim: this.oyun.add.image(0, 0, 'mektup').setVisible(false) };
+    this.esyalar.unshift(n);
+    return n;
+  }
+  noktaSil(n) { n.resim.destroy(); this.esyalar = this.esyalar.filter(e => e !== n); }
+  // Kapalı kapı gibi sonradan kalkacak engel; dönen işlev kaldırır
+  engelKoy(x, y, doku) {
+    const e = HK.ekrana(x + 0.5, y + 0.5), r = this.oyun.add.image(e.x, e.y, doku).setDepth(x + y + 1);
+    r.setOrigin(0.5, (r.height - HK.AYAR.kare.H / 2) / r.height);
+    const d = { x: x + 0.5, y: y + 0.5, r };
+    this.dolu.add(x + ',' + y); this.dekorlar.push(d);
+    return () => { r.destroy(); this.dolu.delete(x + ',' + y); this.dekorlar = this.dekorlar.filter(k => k !== d); };
   }
   samdan(x, y) {
     const o = this.oyun, e = HK.ekrana(x + 0.5, y + 0.5), der = x + y + 0.9;

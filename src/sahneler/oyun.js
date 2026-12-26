@@ -54,7 +54,7 @@ HK.Oyun = class extends Phaser.Scene {
   isaretGoster() {
     const y = this.yakindaki();
     this.isaret.setVisible(!!y);
-    if (y) { const e = HK.ekrana(y.x, y.y); this.isaret.setPosition(e.x, e.y - 62); }
+    if (y) { const e = HK.ekrana(y.x, y.y); this.isaret.setText(y.yazi || 'E').setPosition(e.x, e.y - 62); }
   }
   etkilesim() {
     if (this.durdu || this.bitti) return;
@@ -65,7 +65,8 @@ HK.Oyun = class extends Phaser.Scene {
     if (y.tur === 'O' || y.tur === 'S') {
       if (!this.harita.bulundu.has(y.kare.x + ',' + y.kare.y)) return this.yazi('Taşlar birbirine benziyor. Yankısını dinle (Q).');
       this.harita.degistir(y.kare.x, y.kare.y, '.'); HK.ses('kapi');
-    } else if (y.tur === 'A') { al(); this.anahtarVer(); }
+    } else if (y.is) y.is();   // bölümün kendi etkileşimi (HK.Harita.nokta)
+    else if (y.tur === 'A') { al(); this.anahtarVer(); }
     else if (y.tur === 'M') { al(); HK.konusma(this, this.tanim.mektup); }
     else if (y.tur === 'Z') HK.konusma(this, this.tanim.kuleKonusmasi, () => { al(); this.anahtarVer(); this.saat.sabitle(HK.AYAR.saat.final); });
     else if (y.tur === 'K' && !this.anahtarlar[this.bolum - 1]) this.yazi('Kapı kilitli. Bu bölümün anahtarı lazım.');

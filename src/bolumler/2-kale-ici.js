@@ -1,9 +1,10 @@
 // Sahibi: HUSEYIN. Harita işaretleri src/harita.js, eşyalar src/dekor.js, gizli yerler src/gizli.js dosyasının başında.
-// Akış: Belek Gazi odasından çıkıp surlara gider -> odaya gir (avludaki kapı ya da (4,13) taşının arkasındaki geçit)
-// -> masadaki belge -> odanın kuzey duvarındaki ak taşlardan çınlayanın (5,2) arkasında 2. anahtar -> sağdaki kapı.
+// Akış: Belek Gazi odasında, kapısı kapalı -> odanın güney duvarına yanaşıp dinle -> asker Bond'un kaçtığını haber verir,
+// ikisi çıkar, kapı açık kalır -> odayı araştır: belge ipucu verir -> kuzey duvarındaki ak taşlardan çınlayanın (5,2)
+// arkasında 2. anahtar -> sağdaki kapı. Odaya (4,13) taşının arkasındaki geçitten de girilir.
 HK.BOLUMLER[2] = {
   ad: 'Kale içi',
-  ipucu: 'Belek Gazi\'nin odasına gir. Anahtar duvarda saklı.',
+  ipucu: 'Belek Gazi\'nin odasının duvarına yanaş, içeriyi dinle.',
   hali: [4, 4],
   harita: [
     '########################',
@@ -39,66 +40,130 @@ HK.BOLUMLER[2] = {
     { yol: [[20, 3], [20, 13]] }
   ],
   mektup: [
-    { kim: 'Belge', metin: 'Avlunun anahtarı, odamdaki ak taşlardan birinin ardına konsun. Belek.' },
+    { kim: 'Belge', metin: 'Avlunun anahtarı eskisi gibi dursun: sütün sakladığı yerde. Belek.' },
+    { kim: 'Bond', metin: 'Sütün sakladığı yer... Zindandaki ak taşlar gibi mi?' },
     { kim: 'Belge', metin: 'Komutanın kızı sur kulesinde tutulsun. Surun anahtarı ondadır.' },
-    { kim: 'Bond', metin: 'Yanında bir de mektup var. Bu yazıyı bir yerden... Neyse. İş iştir.' }
+    { kim: 'Bond', metin: 'Bir de mektup var. Bu yazıyı bir yerden... Neyse. İş iştir.' }
   ],
 
-  // Bölüm açılışı: Belek Gazi nöbetçiyle konuşur, meşalesiyle avludan geçip surlara çıkar.
-  // Oyun ve saat durur. Yürürken E / Space / Enter geçer. Yakalanıp baştan başlayınca yeniden oynamaz.
+  // Bölüm başlarken: Belek Gazi odasındadır. Bond onu bir kez dinlediyse (yakalanıp dönünce) oda boştur.
   giris(oyun, sonra) {
-    if (oyun.registry.get('belekGoruldu')) return sonra();
-    oyun.registry.set('belekGoruldu', true);
-    const h = oyun.harita, H = oyun.harput, kam = oyun.cameras.main, kapi = h.kapiYeri;
-    const belek = H.kisi('belek', 5.5, 5, true), kapidaki = oyun.nobetciler[1];
-    const yol = h.yol(belek, { x: kapi.x - 0.5, y: kapi.y + 0.5 });
-    let yuruyor = false, selam = false;
     this.portreKes(oyun);
-    oyun.durdu = true;
-    h.gezenIsik = { x: belek.x, y: belek.y, yaricap: 5, guc: 1 };
-    kam.stopFollow(); kam.centerOn(belek.resim.x, belek.resim.y + 20);
+    this.arastir(oyun);
+    const kayit = oyun.registry;
+    if (kayit.get('belekGitti')) return oyun.yazi('Belek Gazi çıktı. Odasını araştır, avlunun anahtarını bul.', 6000);
 
-    const bitir = () => {
-      oyun.events.off('update', kare);
-      tuslar.forEach(t => oyun.input.keyboard.off(t, bitir));
-      if (h.al(kapi.x, kapi.y) !== 'K') h.degistir(kapi.x, kapi.y, 'K');
-      HK.ses('kapi');
-      H.sil(belek); gec.destroy();
-      h.gezenIsik = null; h.isikVer();
-      kam.startFollow(oyun.bond.resim, true, 0.12, 0.12);
-      HK.konusma(oyun, [
-        { kim: 'Bond', metin: 'Odası boş kaldı. Demek anahtarı duvara soracağız.' },
-        { kim: 'Bond', metin: 'Yanlarında koşarsam duyarlar. Shift ile parmak ucunda.' }
-      ], sonra);
+    const h = oyun.harita, H = oyun.harput, belek = H.kisi('belek', 5.5, 5, true);
+    const kapiyiAc = h.engelKoy(10, 5, 'kapi');
+    H.dokuVer(h.dekorlar[h.dekorlar.length - 1].r, 'avl_kapi');
+    const titret = () => H.yerlestir(belek);
+    oyun.events.on('update', titret);
+    oyun.events.once('shutdown', () => oyun.events.off('update', titret));
+
+    const noktalar = [[5, 8], [6, 8], [7, 8], [8, 8], [1, 8], [2, 8], [3, 8]].map(([x, y]) => h.nokta(x, y, 'E  Dinle', () => {
+      noktalar.forEach(n => h.noktaSil(n));
+      kayit.set('belekGitti', true);
+      oyun.events.off('update', titret);
+      this.dinle(oyun, belek, kapiyiAc);
+    }));
+    noktalar.push(h.nokta(10, 5, 'E', () => oyun.yazi('Kapı kapalı, içeride biri var. Köşeyi dön, yan duvardan dinle.')));
+
+    if (kayit.get('kaleIciGirildi')) return sonra();
+    kayit.set('kaleIciGirildi', true);
+    HK.konusma(oyun, [
+      { kim: 'Bond', metin: 'Belek Gazi\'nin odasında ışık var. Duvarına yanaşıp bir dinleyeyim.' },
+      { kim: 'Bond', metin: 'Askerlerin yanında koşarsam duyarlar. Shift ile parmak ucunda.' }
+    ], sonra);
+  },
+
+  // Odadaki eşyalara bakılabilir; anahtar hiçbirinde değil
+  arastir(oyun) {
+    const bak = (x, y, metin) => oyun.harita.nokta(x, y, 'E  Bak', () => oyun.yazi(metin, 3500));
+    bak(1, 4, 'Sandıkta kaftanlar var. Anahtar yok, ama kumaş güzelmiş.');
+    bak(8, 7, 'Fıçıda pekmez var. Anahtar yok.');
+    bak(9, 7, 'Sandıklar boş. Anahtarı bu kadar kolay yere koymaz.');
+  },
+
+  // Dinleme sahnesi. Oyun ve saat durur, yürüyüşler E / Space / Enter ile geçilir.
+  dinle(oyun, belek, kapiyiAc) {
+    const h = oyun.harita, H = oyun.harput, kam = oyun.cameras.main, kapi = h.kapiYeri, kapidaki = oyun.nobetciler[1];
+    const asker = H.kisi('nobetci', 10.5, 5.5, false), tuslar = ['keydown-E', 'keydown-SPACE', 'keydown-ENTER'];
+    const gec = HK.metin(oyun, HK.AYAR.ekran.H - 30, 'Geçmek için E', 14, '#8a8fa8').setScrollFactor(0).setDepth(20000).setVisible(false);
+    let yuruyen = [], varinca = null, selam = false, sahneBitti = false;
+    oyun.durdu = true;
+    oyun.isaret.setVisible(false);
+    h.gezenIsik = { x: belek.x, y: belek.y, yaricap: 5, guc: 1 };
+
+    // Herkesi yolunda yürütür: isler = [[kisi, yol, hiz, gecikme sn]]
+    const yurut = (isler, sonra) => {
+      yuruyen = isler.map(([k, yol, hiz, bekle = 0]) => ({ k, yol: [...yol], hiz, bekle }));
+      varinca = sonra;
+      oyun.time.delayedCall(250, () => { if (varinca === sonra) { gec.setVisible(true); tuslar.forEach(t => oyun.input.keyboard.on(t, atla)); } });
+    };
+    const atla = () => {
+      if (!varinca) return;
+      for (const y of yuruyen) if (y.yol.length) { const s = y.yol[y.yol.length - 1]; H.yurut(y.k, s.x, s.y); }
+      bitti();
+    };
+    const bitti = () => {
+      const s = varinca;
+      varinca = null; yuruyen = [];
+      gec.setVisible(false);
+      tuslar.forEach(t => oyun.input.keyboard.off(t, atla));
+      s();
     };
     const kare = (_, ms) => {
-      if (yuruyor) {
-        const hedef = yol[0] || { x: kapi.x + 0.6, y: kapi.y + 0.5 }, u = HK.uzaklik(hedef, belek), adim = Math.min(u, 4.2 * Math.min(ms, 50) / 1000);
-        if (!yol.length && h.al(kapi.x, kapi.y) === 'K') { h.degistir(kapi.x, kapi.y, '.'); HK.ses('kapi'); }
-        if (u > 0.02) H.yurut(belek, belek.x + (hedef.x - belek.x) / u * adim, belek.y + (hedef.y - belek.y) / u * adim);
-        else if (yol.length) yol.shift();
-        else return bitir();
-        if (!selam && HK.uzaklik(belek, kapidaki) < 3.2) { selam = true; oyun.balon(kapidaki, 'Baş üstüne beyim!'); }
-      } else H.yerlestir(belek);
+      if (sahneBitti) return;
+      const dt = Math.min(ms, 50) / 1000;
+      for (const y of yuruyen) {
+        if ((y.bekle -= dt) > 0 || !y.yol.length) continue;
+        const [n] = y.yol, u = HK.uzaklik(n, y.k), adim = y.hiz * dt;
+        if (u <= adim) { H.yurut(y.k, n.x, n.y); y.yol.shift(); if (!y.yol.length) H.yurut(y.k, n.x, n.y); }
+        else H.yurut(y.k, y.k.x + (n.x - y.k.x) / u * adim, y.k.y + (n.y - y.k.y) / u * adim);
+      }
+      H.yerlestir(belek);
       h.gezenIsik.x = belek.x; h.gezenIsik.y = belek.y;
       h.isikVer();
-      kapidaki.ciz(false);
+      if (varinca && yuruyen.length && yuruyen.every(y => !y.yol.length)) bitti();
+      else if (!selam && belek.x > 10 && HK.uzaklik(belek, kapidaki) < 3.2) { selam = true; oyun.balon(kapidaki, 'Beyim!'); }
     };
-    const tuslar = ['keydown-E', 'keydown-SPACE', 'keydown-ENTER'];
-    const gec = HK.metin(oyun, HK.AYAR.ekran.H - 30, 'Geçmek için E', 14, '#8a8fa8').setScrollFactor(0).setDepth(20000).setVisible(false);
     oyun.events.on('update', kare);
     oyun.events.once('shutdown', () => oyun.events.off('update', kare));
 
-    oyun.time.delayedCall(900, () => HK.konusma(oyun, [
-      { kim: 'Belek Gazi', metin: 'Kontun casusu hücresinden kaçmış. Surlara çıkıyorum.' },
-      { kim: 'Nöbetçi', metin: 'Avlunun anahtarı ne olacak beyim?', yuz: 1 },
-      { kim: 'Belek Gazi', metin: 'Yerinde dursun. Yerini bir ben bilirim, bir de bu duvar.' }
+    kam.stopFollow();
+    const oda = HK.ekrana(6, 5.5);
+    kam.pan(oda.x, oda.y + 20, 700, 'Sine.easeInOut');
+    kapiyiAc(); HK.ses('kapi');
+
+    // 1. Asker koşarak girer
+    yurut([[asker, [{ x: 7, y: 5.2 }], 4.5, 0.6]], () => HK.konusma(oyun, [
+      { kim: 'Nöbetçi', metin: 'Beyim! Zindandaki casus kaçmış!', yuz: 2 },
+      { kim: 'Belek Gazi', metin: 'Harput\'un zindanından bugüne dek kimse kaçmadı.' },
+      { kim: 'Nöbetçi', metin: 'Duvarın taşını yerinden oynatmış beyim. Hücresi bomboş.', yuz: 1 },
+      { kim: 'Belek Gazi', metin: 'Demek kont boş adam yollamamış. Uzağa gidemez, hâlâ içeride.' },
+      { kim: 'Belek Gazi', metin: 'Kapılar tutulsun, surlarda meşaleler yansın. Gün doğmadan onu kendim bulacağım.' },
+      { kim: 'Nöbetçi', metin: 'Baş üstüne beyim!' }
     ], () => {
       oyun.durdu = true;     // konuşma kutusu oyunu yeniden başlatır
-      yuruyor = true;
+      // 2. İkisi avludan geçip surlara çıkar
+      const son = { x: kapi.x - 0.5, y: kapi.y + 0.5 };
       kam.startFollow(belek.resim, true, 0.09, 0.09);
-      gec.setVisible(true);
-      oyun.time.delayedCall(250, () => { if (gec.active) tuslar.forEach(t => oyun.input.keyboard.on(t, bitir)); });
+      yurut([[belek, h.yol(belek, son), 4.2], [asker, h.yol(asker, son).slice(0, -1), 4.2, 0.9]], () => {
+        // 3. Kapıdan geçerler
+        h.degistir(kapi.x, kapi.y, '.'); HK.ses('kapi');
+        oyun.tweens.add({ targets: [belek.resim, belek.isik, asker.resim], alpha: 0, duration: 450, onComplete: () => {
+          sahneBitti = true;
+          oyun.events.off('update', kare);
+          h.degistir(kapi.x, kapi.y, 'K'); HK.ses('kapi');
+          H.sil(belek); H.sil(asker); gec.destroy();
+          h.gezenIsik = null; h.isikVer();
+          kam.startFollow(oyun.bond.resim, true, 0.12, 0.12);
+          HK.konusma(oyun, [
+            { kim: 'Bond', metin: 'Beni aramaya çıktı, odasını da bana bıraktı. İnce düşünmüş.' },
+            { kim: 'Bond', metin: 'Avlu kapısının anahtarı onda olmalı. Odasını bir karıştırayım.' }
+          ], () => oyun.yazi('Belek Gazi\'nin odasını araştır, avlunun anahtarını bul.', 6000));
+        } });
+      });
     }));
   },
   // Belek Gazi'nin konuşma portresi, yürüyen görselinin üst yarısından
