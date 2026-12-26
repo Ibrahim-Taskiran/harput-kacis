@@ -36,7 +36,7 @@ HK.AYAR = {
     final: 45,                         // 3. anahtardan sonra kalan süre
     uyari: 3                           // evre değişmeden kaç sn önce horoz öter
   },
-  banuHiz: 3.4, banuAra: 1,        // final koşusunda Umay'ın hızı (kare/sn) ve Bond'a uzaklığı (kare)
+  banuHiz: 3.6, banuAra: 0.85,       // final koşusunda Umay'ın hızı (kare/sn) ve Bond'a uzaklığı (kare)
   golgedeGorulme: 1.5,             // gölgedeyken ancak bu kadar yakından görülürsün
   // bit: kalan süre bunun altına inince sonraki evre başlar
   evreler: [
