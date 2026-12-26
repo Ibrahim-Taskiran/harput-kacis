@@ -4,7 +4,7 @@ HK.Saat = class {
     this.oyun = oyun; this.kalan = kalan;
     const sabit = n => n.setScrollFactor(0);
     this.g = sabit(oyun.add.graphics()).setDepth(15000);
-    this.yazi = sabit(oyun.add.text(HK.AYAR.ekran.W / 2, 54, '', { fontFamily: 'sans-serif', fontSize: 15, color: '#f0e6d2' })).setOrigin(0.5).setDepth(15001);
+    this.yazi = sabit(oyun.add.text(HK.AYAR.ekran.W / 2, 54, '', { fontFamily: 'sans-serif', fontSize: 15, color: '#f0e6d2', stroke: '#05060c', strokeThickness: 4 })).setOrigin(0.5).setDepth(15001);
     this.parlama = sabit(oyun.add.rectangle(0, 0, HK.AYAR.ekran.W, HK.AYAR.ekran.H, 0xffd9b0)).setOrigin(0).setDepth(14000).setAlpha(0);
     this.sonEvre = this.evre(); this.uyarildi = false;
   }

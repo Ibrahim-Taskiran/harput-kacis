@@ -2,7 +2,8 @@
 HK.BOLUMLER[3] = {
   ad: 'Surlar',
   ipucu: 'Kuleye ulaş. Şafak sökünce yalnız Eğri Minare\'nin gölgesi kalır.',
-  minare: [14, -1],
+  sur: true,            // kendi taşları: HK.Harput.surKur
+  minare: [15, 0],
   banuYolu: [[15, 5], [22, 5], [24, 5]],   // kuleden kapıya, minare gölgesi boyunca
   harita: [
     '##########################    ',
