@@ -1,58 +1,26 @@
-// Kısalan gölgeler. Sahibi: İbrahim
-window.HK = window.HK || {};
-
+// Sahibi: IBRAHIM. Sütunların (D) gölgesi evreye göre kısalır. Şafakta yalnız minare gölgesi (m) kalır.
 HK.Golge = class {
-  // kaynaklar: gölge düşüren duvar kareleri [[x, y], ...]; gölge +y yönüne uzar.
-  // minare: şafakta kalan tek gölgenin kareleri.
-  constructor(oyun, kaynaklar = [], minare = []) {
+  constructor(oyun) {
     this.oyun = oyun;
-    this.kaynaklar = kaynaklar;
-    this.minare = new Set(minare.map(([x, y]) => x + ',' + y));
-    // Zeminin üstünde, x + y derinliğindeki kişilerin altında kalmalı.
-    this.cizim = oyun.add.graphics().setDepth(0.1);
-    const kur = () => this.kur();
-    const titre = () => { this.titreme = 3; };
-    oyun.events.on('evre', kur);
-    oyun.events.on('evreYaklasiyor', titre);
-    // Sahne yeniden başlayınca Phaser bu dinleyicileri kendisi silmez.
-    oyun.events.once('shutdown', () => {
-      oyun.events.off('evre', kur);
-      oyun.events.off('evreYaklasiyor', titre);
-    });
-    this.kur();
+    this.g = oyun.add.graphics().setDepth(-600);
+    this.hesapla();
+    oyun.events.on('evre', this.hesapla, this);
+    oyun.events.once('shutdown', () => oyun.events.off('evre', this.hesapla, this));
   }
-
-  kur() {
-    const boy = this.oyun.saat.evre().golge;
-    this.titreme = 0;
-    this.cizim.setAlpha(1);
-    this.safak = boy === 0;
-    this.kareler = this.safak ? this.minare : new Set();
-    if (!this.safak) {
-      for (const [x, y] of this.kaynaklar) {
-        for (let i = 1; i <= boy && !this.oyun.harita.engel(x + 0.5, y + i + 0.5); i++) {
-          this.kareler.add(x + ',' + (y + i));
-        }
-      }
+  hesapla() {
+    const h = this.oyun.harita, evre = this.oyun.saat.evre();
+    this.kareler = new Set();
+    for (const s of h.bul('D')) {
+      for (let i = 1; i <= evre.golge && !h.engel(s.x + i, s.y); i++) this.kareler.add((s.x + i) + ',' + s.y);
     }
-    this.ciz();
+    if (evre.golge === 0) for (const k of h.bul('m')) this.kareler.add(k.x + ',' + k.y);
+    this.g.clear();
+    for (const k of this.kareler) {
+      const [x, y] = k.split(',').map(Number);
+      this.g.fillStyle(0x0a1030, 0.72); HK.kareCiz(this.g, x, y); this.g.fillPath();
+      this.g.lineStyle(1.5, 0x7d98ff, 0.55); HK.kareCiz(this.g, x, y, 0.06); this.g.strokePath();
+    }
   }
-
-  guncelle(dt) {
-    if (this.titreme <= 0) return;
-    this.titreme = Math.max(0, this.titreme - dt);
-    this.cizim.setAlpha(this.titreme ? 0.65 + 0.35 * Math.sin(this.titreme * 25) : 1);
-  }
-
   icinde(x, y) { return this.kareler.has(Math.floor(x) + ',' + Math.floor(y)); }
-
-  minareMi(x, y) { return this.safak && this.icinde(x, y); }
-
-  ciz() {
-    const g = this.cizim.clear().fillStyle(0x05070f, 0.6);
-    for (const kare of this.kareler) {
-      const [x, y] = kare.split(',').map(Number);
-      g.fillPoints([[x, y], [x + 1, y], [x + 1, y + 1], [x, y + 1]].map(([a, b]) => HK.ekrana(a, b)), true);
-    }
-  }
+  minareMi(x, y) { return this.oyun.harita.al(x, y) === 'm' && this.icinde(x, y); }
 };

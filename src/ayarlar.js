@@ -1,0 +1,40 @@
+// ORTAK DOSYA. Herkes yalnız kendi bloğunu değiştirir.
+window.HK = { BOLUMLER: {} };
+
+HK.AYAR = {
+  // Bir karenin ekrandaki eni ve boyu (izometrik, 2:1)
+  kare: { W: 96, H: 48 },
+  ekran: { W: 960, H: 540 },
+
+  // ---------- BARAN ----------
+  bond: {
+    yurume: 3, sessiz: 1.6,        // kare/sn
+    adimSesi: 1.5,                 // kare
+    atilma: 2.5, atilmaBekleme: 1.2, atilmaSesi: 3
+  },
+  yanki: { menzil: 6, bekleme: 3, yaricap: 5, sure: 1.5 },
+
+  // ---------- HUSEYIN ----------
+  nobetci: {
+    hiz: 1.6, koni: 70,            // kare/sn, derece
+    dolma: 0.8, bosalma: 1.5,      // fark edilme çubuğu, sn
+    bakma: 4,                      // sese gidince bakma süresi, sn
+    yakalamaMesafe: 1, baygin: 20
+  },
+
+  // ---------- IBRAHIM ----------
+  saat: {
+    toplam: 300,
+    taban: { 1: 300, 2: 150, 3: 90 },  // bölüme en az bu kadar saniyeyle girilir
+    final: 45,                         // 3. anahtardan sonra kalan süre
+    uyari: 3                           // evre değişmeden kaç sn önce horoz öter
+  },
+  golgedeGorulme: 1.5,             // gölgedeyken ancak bu kadar yakından görülürsün
+  // bit: kalan süre bunun altına inince sonraki evre başlar
+  evreler: [
+    { ad: 'Gece',         bit: 200, gorus: 2.5, golge: 3, nobetci: 4, ortam: 0.10, ton: [0.72, 0.84, 1.10] },
+    { ad: 'Ay alçalıyor', bit: 100, gorus: 4,   golge: 2, nobetci: 5, ortam: 0.24, ton: [0.80, 0.88, 1.08] },
+    { ad: 'Alacakaranlık', bit: 45, gorus: 6,   golge: 1, nobetci: 6, ortam: 0.48, ton: [0.95, 0.86, 1.00] },
+    { ad: 'Şafak',        bit: 0,   gorus: 99,  golge: 0, nobetci: 7, ortam: 1.00, ton: [1.10, 0.92, 0.84] }
+  ]
+};

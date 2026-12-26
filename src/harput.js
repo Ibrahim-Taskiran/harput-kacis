@@ -1,17 +1,17 @@
-// Harput'a özgü yapılar. Sahibi: İbrahim
-window.HK = window.HK || {};
-
-// Eğri Minare, düz çizim. Blender parçası çıkarsa yalnız bu fonksiyon değişir.
-HK.minare = function (oyun, x, y) {
-  const g = oyun.add.graphics();
-  g.fillStyle(0x4a3f4d).fillRect(-30, -40, 60, 40);
-  g.fillStyle(0x5c4d58).fillRect(-20, -210, 40, 170);
-  g.fillStyle(0x3b3240, 0.6).fillRect(4, -210, 16, 170);
-  g.lineStyle(3, 0x7a6670);
-  for (const k of [-70, -110, -150, -190]) g.lineBetween(-20, k, 20, k);
-  g.fillStyle(0x6d5a64).fillRect(-28, -218, 56, 10);
-  g.fillStyle(0x5c4d58).fillRect(-13, -250, 26, 32);
-  g.fillStyle(0x3b3240).fillTriangle(-16, -250, 16, -250, 0, -285);
-  const p = HK.ekrana(x, y);
-  return g.setPosition(p.x, p.y).setAngle(7).setDepth(-1);
+// Sahibi: IBRAHIM. Harput'a özgü yapılar ve kişiler: Eğri Minare, kale kapısı, Belek Gazi, meşale hattı.
+HK.Harput = class {
+  constructor(oyun, tanim) {
+    this.oyun = oyun;
+    if (tanim.minare) this.minareCiz(...tanim.minare);
+  }
+  // Geçici çizim. Blender'dan gelince: this.oyun.add.image(e.x, e.y, 'minare')
+  minareCiz(x, y) {
+    const e = HK.ekrana(x, y), g = this.oyun.add.graphics({ x: e.x, y: e.y }).setDepth(-1500);
+    g.fillStyle(0x6d5a4e).fillPoints([{ x: -26, y: 0 }, { x: -2, y: -230 }, { x: 26, y: -227 }, { x: 28, y: 0 }], true);
+    g.fillStyle(0x8a7362).fillPoints([{ x: -10, y: -170 }, { x: -8, y: -186 }, { x: 34, y: -182 }, { x: 32, y: -166 }], true);
+    g.fillStyle(0x4c3f3a).fillPoints([{ x: -2, y: -230 }, { x: 16, y: -276 }, { x: 26, y: -227 }], true);
+  }
+  // YAPILACAK (İbrahim): 3. anahtardan sonra arkadan yaklaşan meşale hattı.
+  // Konumu saatten hesapla: HK.AYAR.saat.final saniyeden 0'a inerken soldan kapıya ilerlesin.
+  guncelle(dt) {}
 };
