@@ -142,7 +142,7 @@ HK.BOLUMLER[2] = {
       { kim: 'Nöbetçi', metin: 'Beyim! Zindandaki casus kaçmış!', yuz: 2 },
       { kim: 'Belek Gazi', metin: 'Harput\'un zindanından bugüne dek kimse kaçmadı.' },
       { kim: 'Nöbetçi', metin: 'Duvarın taşını yerinden oynatmış beyim. Hücresi bomboş.', yuz: 1 },
-      { kim: 'Belek Gazi', metin: 'Demek kont boş adam yollamamış. Uzağa gidemez, hâlâ içeride.' },
+      { kim: 'Belek Gazi', metin: 'Demek kont boş adam değilmiş. Uzağa gidemez, hâlâ içeride.' },
       { kim: 'Belek Gazi', metin: 'Kapılar tutulsun, surlarda meşaleler yansın. Gün doğmadan onu kendim bulacağım.' },
       { kim: 'Nöbetçi', metin: 'Baş üstüne beyim!' }
     ], () => {

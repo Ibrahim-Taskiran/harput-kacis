@@ -2,7 +2,7 @@
 
 > **Karanlıkta göremezsin, aydınlıkta saklanamazsın.**
 
-Yıl 1122. Kendine fazla güvenen casus Urfa Bond, Harput Kalesi'nin zindanında uyanır. Gün doğmadan üç anahtarı bulup kapıdan çıkması gerekir.
+Yıl 1122. Urfa Kontu Bond, bilgi almak için girdiği Harput Kalesi'nde yakalanır ve zindanda uyanır. Gün doğmadan üç anahtarı bulup kapıdan çıkması gerekir.
 
 Tarayıcıda oynanan, üç bölümlük ve yaklaşık 5 dakikalık izometrik bir gizlilik oyunu.
 
@@ -80,6 +80,7 @@ Depoya eklenen her görsel ve ses buraya yazılır.
 | Dosya | Kaynak | Lisans |
 | --- | --- | --- |
 | `assets/gorsel/harput/` (minare, kapı, sur taşları, ova) | Ekip için Blender ile üretildi | Kendi üretimimiz |
+| `assets/gorsel/final/` (karşıdan kale kapısı, avlu, kapı kanadı) | Ekip için Blender ile üretildi | Kendi üretimimiz |
 | `assets/gorsel/kisi/` (karakterler, portreler) | Ekibin referans görsellerinden kesildi, yürüme kareleri kodla üretildi | Referansların kaynağı ve lisansı ekipçe doğrulanacak |
 | `assets/gorsel/paket/` (eşyalar, yedek taşlar) | [Kenney, Isometric Miniature Dungeon](https://kenney.nl/assets/isometric-miniature-dungeon) | CC0 |
 | `lib/phaser.min.js` | https://phaser.io (3.90.0) | MIT |

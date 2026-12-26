@@ -15,9 +15,9 @@
 | Konu | Karar |
 | --- | --- |
 | Özgün fikir | Kısalan gölgeler + yankıyla görme |
-| Karakter | Urfa Bond, yakalanıp zindana atılmış casus |
+| Karakter | Urfa Kontu Bond, kaleye bilgi almaya girip yakalanan casus |
 | Ton | Komik başlar, trajik biter |
-| Final | Bond kapıyı açıp çıkar, kız gelmeyince geri döner ve kapıyı içeriden kapatır. The End |
+| Final | Bond kapıyı açıp çıkar, kız gelmeyince geri döner ve kapıyı içeriden kapatır. Kapıda “Ve Son” yazar |
 | Anahtarlar | Gizli geçitte, gizli anlaşmaların yanında, kızda |
 | Yakalanma | Bölüm başından tekrar |
 | Aksiyon | Hafif: nöbetçiyi arkadan yakalama |
@@ -37,13 +37,13 @@ Bunlar ekibe sorulmadı; beğenmediğinizi değiştirin.
 
 ## Hikâye ve karakterler
 
-Bond, kaçırmaya geldiği kızın sevdiği kadın olduğunu ancak üçüncü anahtara ulaşınca öğrenir. Kapıyı açar, özgürlüğe bir adım atar ve onu bırakmamak için geri döner.
+Bond, üçüncü anahtarı taşıyan komutan kızının sevdiği kadın olduğunu ancak kuleye ulaşınca öğrenir. Kapıyı açar, özgürlüğe bir adım atar ve onu bırakmamak için geri döner.
 
-**Arka plan.** Belek Gazi, 1122’de Urfa Kontu’nu esir alıp Harput’a hapsetti ([TDV İslâm Ansiklopedisi](https://islamansiklopedisi.org.tr/belek-b-behram)). Kontun adamları pazarlık kozu arar ve en özgüvenli casuslarını yollar: Urfa Bond. Görevi, kale komutanının kızını kaçırmaktır. Daha ilk gece yakalanır ve zindana atılır.
+**Arka plan.** Belek Gazi 1122’de Urfa Kontu’nu esir alıp Harput’a hapsetti ([TDV İslâm Ansiklopedisi](https://islamansiklopedisi.org.tr/belek-b-behram)). Oyunda bu kont Bond’un kendisidir. Harput Kalesi’nden bilgi almak için surlara tek başına, casus gibi tırmanır. Daha ilk gece yakalanır ve zindana atılır.
 
 | Karakter | Kim | Oyundaki yeri |
 | --- | --- | --- |
-| Urfa Bond | Kendine fazla güvenen, sakar casus | Oyuncu |
+| Urfa Bond | Urfa Kontu; kendine fazla güvenen, sakar casus | Oyuncu |
 | Banu (çalışma adı) | Kale komutanının yetişkin kızı. Bond onu Urfa çarşısından tanır, kimin kızı olduğunu bilmez | 3. bölümde, 3. anahtar onda |
 | Nöbetçiler | Harput ağzıyla atışan, uykusuz adamlar | Üç bölümde de |
 | Belek Gazi | Harput’un hâkimi, saygıyla gösterilir | Finalde nöbetçilerle arkadan gelir; saldırmaz, onunla dövüşülmez |
@@ -53,15 +53,15 @@ Bond, kaçırmaya geldiği kızın sevdiği kadın olduğunu ancak üçüncü an
 1. **Zindan:** Espri serbest. Bond kendini tanıtır, kimse etkilenmez.
 2. **Kale içi:** Espri sürer. Gizli anlaşmaların arasında bir mektup vardır, Bond el yazısını tanır gibi olur ve geçiştirir.
 3. **Surlar:** Kuledeki kız arkasını döner. Bu andan sonra espri yok, müzik tek bağlamaya iner.
-4. **Kapı:** Banu kaçmaktan vazgeçer. Bond açık kapıdan geri döner ve kapıyı üstlerinden kapatır. Siyah ekran, The End.
+4. **Kapı:** Banu kaçmaktan vazgeçer. Bond açık kapıdan geri döner ve kapıyı kameranın yüzüne kapatır. Kapıda “Ve Son” yazar.
 
 ### Örnek replikler
 
 - **Bond:** “Adım Bond. Urfa Bond.” **Nöbetçi:** “İyi. Çorban soğuyor.”
 - **Nöbetçi (taş sesine):** “Gakgoş, o ses neydi?” **Diğeri:** “Kedidir, kedi.”
 - **Bond (mektubu görünce):** “Bu yazıyı bir yerden... Neyse. İş iştir.”
-- **Banu (kulede):** “Beni kaçırmaya seni mi yolladılar?”
-- **Banu (kapıda):** “Ailemi, yaşadığım yeri bırakamam.” Bond cevap vermez, içeri girer.
+- **Banu (kulede):** “Kalemizi gözetleyen casus sen miydin?”
+- **Banu (kapıda):** “Ben ailemi, evimi bırakamam. Sen zamanın varken kaç, kurtar kendini.” **Bond:** “Sensiz kont olacağıma, sana mahkûm olurum.”
 
 Replikler en fazla iki satır olsun ve konuşurken saat dursun. Ağız cümlelerini Harputlu biri okuyup düzeltsin.
 
@@ -161,7 +161,7 @@ Harita uzun ve dar, yaklaşık 26 × 8 kare, 3 nöbetçi. Arkada Eğri Minare g�
 2. Kulede Banu’yu bulur. Saat durur, dört satırlık konuşma geçer. Banu onunla gelmeye karar verir ve surun anahtarını, yani **3. anahtarı** verir.
 3. O sırada Belek Gazi ve nöbetçiler arkadan gelir. Saat 45 saniyeye sabitlenir, şafak başlar. Bütün gölgeler silinir, yalnız minarenin gölgesi kapıya uzanır.
 4. Banu önden koşar, Bond gölge boyunca onu izler. Arkadaki meşale hattı saatle birlikte yaklaşır; süre bitince yetişir ve Bond yakalanır.
-5. Kapı üç anahtarla açılır: E tuşu 1,5 saniye basılı tutulur. Bond eşikten dışarı adım atınca oyun kazanılır, saat durur, “Kapı açıldı” yazısı çıkar.
+5. Bond üç anahtarla kapıya varınca oyun kazanılır ve saat durur. Kapıyı açıp dışarı çıkması kapanış sahnesinde oynar.
 
 45 saniyeye sabitleme finali herkes için aynı gerilimde tutar, test etmeyi de kolaylaştırır.
 
@@ -169,12 +169,12 @@ Harita uzun ve dar, yaklaşık 26 × 8 kare, 3 nöbetçi. Arkada Eğri Minare g�
 
 Kontrol oyuncudan çıkar, sahne oyunun kendi içinde oynar.
 
-1. Kamera kapının dışına geçer ve sonuna kadar orada kalır. Bond dışarıda, Banu eşiğin içindedir.
+1. Kapı açılır, kamera kapının dışına geçer. Bond dışarıda, Banu eşiktedir.
 2. Banu’nun arkasında Belek Gazi ve nöbetçiler belirir, dururlar. Kimse kılıç çekmez.
-3. Banu: “Ailemi, yaşadığım yeri bırakamam.”
-4. Bond önündeki açık yola, sonra Banu’ya bakar. Konuşmadan içeri girer ve kapıyı üstlerinden kapatır.
-5. Kapı kapanma sesi. Kamera iki saniye boyunca dışarıdan kapalı kapıyı gösterir, müzik susar.
-6. Siyah ekran, **The End**. Üç saniye sonra süre, yakalanma sayısı, ekip adları ve Yeniden oyna düğmesi gelir.
+3. Banu: “Ben ailemi, evimi bırakamam.” “Sen zamanın varken kaç, kurtar kendini.”
+4. Bond önündeki açık yola, sonra Banu’ya bakar: “Sensiz kont olacağıma, sana mahkûm olurum.”
+5. Kamera kapının tam karşısına geçer. Bond içeri girer, döner ve kapıyı kameranın yüzüne kapatır. Bond ve Banu üzgün, Belek Gazi ve nöbetçiler sinirlidir.
+6. Kapının üstünde **Ve Son** belirir. Ardından süre, yakalanma sayısı, ekip adları ve Yeniden oyna düğmesi gelir.
 
 **Haritayı çizerken:** Kapıyı surun kameraya bakan kenarına koyun (x veya y değeri en büyük kenar). Böylece dışarısı kamerayı döndürmeden görünür; kapının önüne 6 × 4 karelik zemin yeter.
 
@@ -209,10 +209,10 @@ Kılavuz en az 3 yerel öge istiyor, oyunda 4 tane var. Her biri oynanışta iş
 ### Ekranlar
 
 1. **Başlangıç:** Oyun adı, Başla düğmesi, tuşlar. Chrome sesi ancak tıklamadan sonra açar, Başla düğmesi bunu da çözer.
-2. **Açılış sahnesi:** En fazla 15 saniye, üç görsel ve üç cümle, herhangi bir tuşla geçilir.
+2. **Açılış sahnesi:** Yaklaşık 24 saniye, oyun motorunda canlı oynayan dört sahne, herhangi bir tuşla geçilir.
 3. **Oyun ekranı:** Üstte ayın alçalıp güneşin doğduğu gökyüzü şeridi (saat budur) ve kalan saniye. Sağda üç anahtar yuvası, altta taş bekleme göstergesi.
 4. **Kaybetme:** “Yakalandın” veya “Güneş doğdu”. Tek tuşla bölüm başına dönülür.
-5. **Bitiş:** Kapanış sahnesi, siyah ekranda The End, ardından toplam süre, yakalanma sayısı, ekip adları ve Yeniden oyna düğmesi.
+5. **Bitiş:** Kapanış sahnesi, kapıda Ve Son, ardından toplam süre, yakalanma sayısı, ekip adları ve Yeniden oyna düğmesi.
 
 ## Görsel ve ses
 

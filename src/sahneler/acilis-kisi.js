@@ -1,9 +1,9 @@
-// Sahibi: BARAN. Giriş sinematiğindeki kişiler. Beden, baş, yüz ve renkler oyunun kendi çizimidir (karakter.js, HK.kisiParca);
+// Sahibi: BARAN. Giriş ve final sinematiğindeki kişiler. Beden, baş, yüz ve renkler oyunun kendi çizimidir (karakter.js, HK.kisiParca);
 // burada yalnız oyunda olmayan duruşlar eklenir: tırmanma, el kaldırma, çömelme, mızrak indirme.
 // Ölçü karakter.js ile aynı: ortası x = 24, ayaklar y = 69. Kişi hep sağa bakar çizilir, sol yön aynalanır.
 (function () {
   const U = 6, EN = 124, BOY = 100, X0 = 38, Y0 = 23;      // tuval birimi; ayakların tuvaldeki yeri (62, 92)
-  const KOL = { bond: ['#262d45', '#181c2c', 4.2], nobetci: ['#4a7dbf', '#2f588c', 4.4], belek: ['#7d2632', '#50141d', 4.4] };
+  const KOL = { bond: ['#262d45', '#181c2c', 4.2], nobetci: ['#4a7dbf', '#2f588c', 4.4], belek: ['#7d2632', '#50141d', 4.4], banu: ['#a24a7b', '#75335a', 4.2] };
   // Omuzdan ele iki parça; dirsek dışa kırılır
   const uzuv = (cizgi, c, renk, kalin, a, b, boy, kiv) => {
     const dx = b[0] - a[0], dy = b[1] - a[1], u = Math.max(0.01, Math.hypot(dx, dy)), k = Math.sqrt(Math.max(0, boy * boy - u * u / 4)) * kiv;
@@ -24,7 +24,7 @@
     }
     c.translate(0, -yukari);
     const mesaleli = P.mesale !== undefined;
-    const el = [P.sol || (mesaleli ? [10.5, 39] : [12.3, 50 + d]), P.sag || (ad === 'nobetci' ? [40.5, 40.5] : [35.7, 50 - d])];
+    const el = [P.sol || (ad === 'banu' ? [22.8, 46.5] : mesaleli ? [10.5, 39] : [12.3, 50 + d]), P.sag || (ad === 'banu' ? [25.6, 46.5] : ad === 'nobetci' ? [40.5, 40.5] : [35.7, 50 - d])];
     const kollar = () => el.forEach(([x, y], i) => {
       const yan = i ? 1 : -1;
       uzuv(cizgi, c, i ? kolSag : kolSol, kalin, [24 + yan * 7.5, 31], [x, y], 9.8, yan * (y < 28 ? 1 : -1) * (P.arka && y < 28 ? -1 : 1));
@@ -36,7 +36,14 @@
     daire(c, P.arka ? k.arka : TEN, 24, 19, 9);
     if (!P.arka) {
       if (k.on) k.on(c);
-      c.save(); c.translate(24, 19.5); c.scale(0.27, 0.25); yuzCiz(c, ad, P.ifade || 0, P.goz); c.restore();
+      c.save(); c.translate(24, 19.5); c.scale(0.27, 0.25); 
+      if (P.ifade === 2) {
+        // Sinirli: çatık kalın kaşlar, kapalı ağız (oyunun 2. ifadesinde nöbetçi bağırır)
+        yuzCiz(c, 'belek', 2, P.goz);
+        for (const y of [-1, 1]) cizgi(c, '#2d2018', 6, [y * 4, -5], [y * 21, -15]);
+        if (ad === 'nobetci') cok(c, '#2d2018', [[-24, 22], [-17, 13], [0, 9], [17, 13], [24, 22], [14, 21], [0, 17], [-14, 21]]);
+      } else yuzCiz(c, ad, P.ifade || 0, P.goz);
+      c.restore();
     }
     k.bas(c);
     if (ad === 'belek') k.hep(c);

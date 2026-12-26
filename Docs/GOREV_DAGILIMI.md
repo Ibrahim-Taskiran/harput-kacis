@@ -7,7 +7,7 @@ Herkes bir bölümü baştan sona üstlenir. Kodu yapay zekâ yazar; parçanın 
 | **Sahibi** | **Baran** | **Hüseyin** | **İbrahim** |
 | **Bölüm** | Harita, 1. anahtar, replikler | Harita, 2. anahtar, mektup ve belgeler | Harita, 3. anahtar, kule konuşması |
 | **Sistem** | Zemin, yürüme, yankı | Nöbetçi, görüş konisi, arkadan yakalama | Saat, gölge evreleri, meşale hattı |
-| **Sahne** | Açılış sahnesi | Başlangıç, kaybetme ve bitiş ekranları | Kapanış sahnesi, The End |
+| **Sahne** | Açılış sahnesi | Başlangıç, kaybetme ve bitiş ekranları | Kapanış sahnesi, Ve Son |
 | **Üretim** | Müzik, efektler, nöbetçi sesleri | Hazır paket, renk ve ışık, portreler | Eğri Minare, kale kapısı, Belek Gazi |
 | **Teslim** | Yayın bağlantısı ve ZIP | Yabancılara oynatma, sayıları dengeleme | Sunum |
 
@@ -57,7 +57,7 @@ Her parçada 14:00'e kadar 5, 16:20'den sonra 5 iş var.
 - [x] Gölge evrelerini bitir: 3 kare, 2 kare, 1 kare, şafakta yalnız minare
 - [x] Surlar haritasını yap: 3 nöbetçi, kapı kameraya bakan kenarda
 - [x] Kule konuşması, 3. anahtar, saatin 45 saniyeye sabitlenmesi
-- [x] Kapıdan çıkınca kazanma, siyah ekranda The End
+- [x] Kapıya varınca kazanma, kapıda Ve Son
 
 **16:20'den sonra**
 

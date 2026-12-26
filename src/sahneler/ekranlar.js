@@ -55,7 +55,7 @@ HK.Bitis = class extends Phaser.Scene {
   constructor() { super('Bitis'); }
   create() {
     const sn = Math.round(this.registry.get('toplam') || 0);
-    HK.metin(this, 120, 'The End', 56);
+    HK.metin(this, 120, 'Ve Son', 56);
     HK.metin(this, 225, `Süre: ${Math.floor(sn / 60)}:${String(sn % 60).padStart(2, '0')}     Yakalanma: ${this.registry.get('yakalanma') || 0}`, 24, '#ffd45e');
     HK.metin(this, 300, 'Baran · Hüseyin · İbrahim', 22);
     HK.metin(this, 345, "Eğri Minare 1122'de henüz yoktu. Harput'suz olmazdı.", 16, '#8a8fa8');
