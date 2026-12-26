@@ -214,7 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const r = this.registry, sn = Math.round(r.get('toplam') || 0);
     zemin(this, 'bitis'); this.cameras.main.fadeIn(900);
     kisi(this, 'bond_uzgun', 659, 480, 226); kisi(this, 'banu_uzgun', 749, 480, 226, true);
-    yazi(this, 62, 44, 'The End', 84, BASLIK);
+    yazi(this, 62, 44, 'Ve Son', 84, BASLIK);
     [['Süre', dakika(sn)], ['Yakalanma', String(r.get('yakalanma') || 0)]].forEach(([ad, deger], i) => {
       metin(this, 66 + i * 165, 162, ad, 19, '#eaf0ff', { fontStyle: '500' }); yazi(this, 66 + i * 165, 180, deger, 42, BASLIK);
     });

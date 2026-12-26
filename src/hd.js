@@ -64,7 +64,7 @@
   };
   // Konuşanın portresi. satir.yuz: 0 sakin, 1 şaşkın, 2 şüpheli (nöbetçide bağıran), 3 üzgün
   HK.yuz = satir => {
-    const ad = { Bond: HK.kilik || 'bond', Banu: 'banu', 'Nöbetçi': 'nobetci' }[satir.kim];
+    const ad = { Bond: HK.kilik || 'bond', Umay: 'banu', 'Nöbetçi': 'nobetci' }[satir.kim];
     return ad && `yuz-${ad}-${satir.yuz || 0}`;
   };
 

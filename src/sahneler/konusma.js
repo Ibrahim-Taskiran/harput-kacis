@@ -1,6 +1,6 @@
 // Sahibi: HUSEYIN. Konuşma kutusu. Oyunu ve saati durdurur, E / Space / Enter / tıklama ile ilerler.
 // Kullanım: HK.konusma(oyun, [{ kim: 'Bond', metin: '...' }], () => { bitince })
-HK.PORTRE = { Bond: 'portre-bond', Banu: 'portre-banu', 'Nöbetçi': 'portre-nobetci', Belge: 'mektup' };
+HK.PORTRE = { Bond: 'portre-bond', Umay: 'portre-banu', 'Nöbetçi': 'portre-nobetci', Belge: 'mektup' };
 HK.konusma = (oyun, satirlar, sonra) => {
   if (!satirlar || !satirlar.length) return sonra && sonra();
   const { W, H } = HK.AYAR.ekran, tuslar = ['keydown-E', 'keydown-SPACE', 'keydown-ENTER'];

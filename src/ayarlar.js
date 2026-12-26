@@ -36,7 +36,10 @@ HK.AYAR = {
     final: 45,                         // 3. anahtardan sonra kalan süre
     uyari: 3                           // evre değişmeden kaç sn önce horoz öter
   },
-  banuHiz: 3.4,                    // kare/sn, final koşusunda önden gider
+  banuHiz: 3.6, banuAra: 0.85,       // final koşusunda Umay'ın hızı (kare/sn) ve Bond'a uzaklığı (kare)
+  // Finalde Belek Gazi ve iki asker: çıktıkları kare, sahnede kaç kare koştukları, hız (kare/sn),
+  // Bond'la aralarındaki yol (kare) ve bu aranın kaç saniyede sıfıra indiği
+  kovalama: { cikis: [5, 3], sahne: 5, hiz: 3.3, ara: 4, kapatma: 30 },
   golgedeGorulme: 1.5,             // gölgedeyken ancak bu kadar yakından görülürsün
   // bit: kalan süre bunun altına inince sonraki evre başlar
   evreler: [

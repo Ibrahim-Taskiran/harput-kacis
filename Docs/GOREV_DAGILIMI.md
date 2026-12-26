@@ -45,7 +45,7 @@ Her parçada 14:00'e kadar 5, 16:20'den sonra 5 iş var.
 
 - [x] Arkadan yakalama: nöbetçi bayılır, 20 saniye sonra uyanır
 - [x] Işık ve renk: gece lacivert, meşale turuncu, süt taşı krem
-- [x] Konuşma portreleri: Bond, Banu, nöbetçi
+- [x] Konuşma portreleri: Bond, Umay, nöbetçi
 - [ ] Oyunu üç yabancıya oynat, takıldıkları yeri not al
 - [ ] Sayıları dengele (süre, koni, fark edilme)
 

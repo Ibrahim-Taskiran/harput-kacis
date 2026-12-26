@@ -44,7 +44,7 @@ Bond, üçüncü anahtarı taşıyan komutan kızının sevdiği kadın olduğun
 | Karakter | Kim | Oyundaki yeri |
 | --- | --- | --- |
 | Urfa Bond | Urfa Kontu; kendine fazla güvenen, sakar casus | Oyuncu |
-| Banu (çalışma adı) | Kale komutanının yetişkin kızı. Bond onu Urfa çarşısından tanır, kimin kızı olduğunu bilmez | 3. bölümde, 3. anahtar onda |
+| Umay | Kale komutanının yetişkin kızı. Bond onu Urfa çarşısından tanır, kimin kızı olduğunu bilmez | 3. bölümde, 3. anahtar onda |
 | Nöbetçiler | Harput ağzıyla atışan, uykusuz adamlar | Üç bölümde de |
 | Belek Gazi | Harput’un hâkimi, saygıyla gösterilir | Finalde nöbetçilerle arkadan gelir; saldırmaz, onunla dövüşülmez |
 
@@ -53,15 +53,15 @@ Bond, üçüncü anahtarı taşıyan komutan kızının sevdiği kadın olduğun
 1. **Zindan:** Espri serbest. Bond kendini tanıtır, kimse etkilenmez.
 2. **Kale içi:** Espri sürer. Gizli anlaşmaların arasında bir mektup vardır, Bond el yazısını tanır gibi olur ve geçiştirir.
 3. **Surlar:** Kuledeki kız arkasını döner. Bu andan sonra espri yok, müzik tek bağlamaya iner.
-4. **Kapı:** Banu kaçmaktan vazgeçer. Bond açık kapıdan geri döner ve kapıyı kameranın yüzüne kapatır. Kapıda “Ve Son” yazar.
+4. **Kapı:** Umay kaçmaktan vazgeçer. Bond açık kapıdan geri döner ve kapıyı kameranın yüzüne kapatır. Kapıda “Ve Son” yazar.
 
 ### Örnek replikler
 
 - **Bond:** “Adım Bond. Urfa Bond.” **Nöbetçi:** “İyi. Çorban soğuyor.”
 - **Nöbetçi (taş sesine):** “Gakgoş, o ses neydi?” **Diğeri:** “Kedidir, kedi.”
 - **Bond (mektubu görünce):** “Bu yazıyı bir yerden... Neyse. İş iştir.”
-- **Banu (kulede):** “Beni kaçırmaya seni mi yolladılar?”
-- **Banu (kapıda):** “Ben ailemi, evimi bırakamam. Sen zamanın varken kaç, kurtar kendini.” **Bond:** “Sensiz kont olacağıma, sana mahkûm olurum.”
+- **Umay (kulede):** “Beni beklemiyordun herhâlde.”
+- **Umay (kapıda):** “Ben ailemi, evimi bırakamam. Sen zamanın varken kaç, kurtar kendini.” **Bond:** “Sensiz kont olacağıma, sana mahkûm olurum.”
 
 Replikler en fazla iki satır olsun ve konuşurken saat dursun. Ağız cümlelerini Harputlu biri okuyup düzeltsin.
 
@@ -158,9 +158,9 @@ Harita yaklaşık 18 × 14 kare, 3 nöbetçi: açık avlu ve kale komutanının 
 Harita uzun ve dar, yaklaşık 26 × 8 kare, 3 nöbetçi. Arkada Eğri Minare görünür.
 
 1. Bond kısalan burç gölgelerinden kuleye ilerler.
-2. Kulede Banu’yu bulur. Saat durur, dört satırlık konuşma geçer. Banu onunla gelmeye karar verir ve surun anahtarını, yani **3. anahtarı** verir.
+2. Kulede Umay’ı bulur. Saat durur, dört satırlık konuşma geçer. Umay onunla gelmeye karar verir ve surun anahtarını, yani **3. anahtarı** verir.
 3. O sırada Belek Gazi ve nöbetçiler arkadan gelir. Saat 45 saniyeye sabitlenir, şafak başlar. Bütün gölgeler silinir, yalnız minarenin gölgesi kapıya uzanır.
-4. Banu önden koşar, Bond gölge boyunca onu izler. Arkadaki meşale hattı saatle birlikte yaklaşır; süre bitince yetişir ve Bond yakalanır.
+4. Bond gölge boyunca kapıya koşar, Umay hemen arkasından gelir. Belek Gazi ve iki asker meşalelerle yoldan kovalar, arayı giderek kapatır; yetişirlerse Bond yakalanır.
 5. Bond üç anahtarla kapıya varınca oyun kazanılır ve saat durur. Kapıyı açıp dışarı çıkması kapanış sahnesinde oynar.
 
 45 saniyeye sabitleme finali herkes için aynı gerilimde tutar, test etmeyi de kolaylaştırır.
@@ -169,11 +169,11 @@ Harita uzun ve dar, yaklaşık 26 × 8 kare, 3 nöbetçi. Arkada Eğri Minare g�
 
 Kontrol oyuncudan çıkar, sahne oyunun kendi içinde oynar.
 
-1. Kapı açılır, kamera kapının dışına geçer. Bond dışarıda, Banu eşiktedir.
-2. Banu’nun arkasında Belek Gazi ve nöbetçiler belirir, dururlar. Kimse kılıç çekmez.
-3. Banu: “Ben ailemi, evimi bırakamam.” “Sen zamanın varken kaç, kurtar kendini.”
-4. Bond önündeki açık yola, sonra Banu’ya bakar: “Sensiz kont olacağıma, sana mahkûm olurum.”
-5. Kamera kapının tam karşısına geçer. Bond içeri girer, döner ve kapıyı kameranın yüzüne kapatır. Bond ve Banu üzgün, Belek Gazi ve nöbetçiler sinirlidir.
+1. Kapı açılır, kamera kapının dışına geçer. Bond dışarıda, Umay eşiktedir.
+2. Umay’ın arkasında Belek Gazi ve nöbetçiler belirir, dururlar. Kimse kılıç çekmez.
+3. Umay: “Ben ailemi, evimi bırakamam.” “Sen zamanın varken kaç, kurtar kendini.”
+4. Bond önündeki açık yola, sonra Umay’a bakar: “Sensiz kont olacağıma, sana mahkûm olurum.”
+5. Kamera kapının tam karşısına geçer. Bond içeri girer, döner ve kapıyı kameranın yüzüne kapatır. Bond ve Umay üzgün, Belek Gazi ve nöbetçiler sinirlidir.
 6. Kapının üstünde **Ve Son** belirir. Ardından süre, yakalanma sayısı, ekip adları ve Yeniden oyna düğmesi gelir.
 
 **Haritayı çizerken:** Kapıyı surun kameraya bakan kenarına koyun (x veya y değeri en büyük kenar). Böylece dışarısı kamerayı döndürmeden görünür; kapının önüne 6 × 4 karelik zemin yeter.
@@ -363,5 +363,5 @@ Trajik sonu sunumda anlatmayın, jüri oynarken görsün. Sunum süresi kılavuz
 ### Açık kalanlar
 
 - [ ] Üç ekip üyesinin adları ve hangi işi aldığı
-- [ ] Kızın adı: Banu mu, Nare mi, Gülnar mı, başka bir ad mı?
+- [x] Kızın adı: Umay
 - [ ] Yayın yeri: GitHub Pages mi, itch.io mu?

@@ -28,7 +28,7 @@ HK.Kapanis = {
     const seritKoy = () => serit.forEach((r, alt) => r.setScale(1 / kam.zoom, inis.boy / 52 / kam.zoom).setY(BOY / 2 + (alt ? 1 : -1) * BOY / 2 / kam.zoom));
     oyun.events.on('postupdate', seritKoy); oyun.events.once('shutdown', () => oyun.events.off('postupdate', seritKoy));
 
-    h.degistir(kapi.x, kapi.y, '.'); H.kapiGuncelle(); h.isikVer(); HK.ses('kapi');
+    // Kapıyı oyun.js açtı
     const dis = HK.ekrana(kapi.x + 1.2, y);
     kam.stopFollow(); kam.setFollowOffset(0, 0); kam.pan(dis.x - 40, dis.y - 62, 1700, 'Sine.easeInOut'); kam.zoomTo(1.7, 1700, 'Sine.easeInOut');
     await yuru(b, kapi.x - 0.4, y, 450);
@@ -42,7 +42,7 @@ HK.Kapanis = {
     await bekle(2650);
     oyun.balon(H.banu, 'Sen zamanın varken kaç, kurtar kendini.', 2900);
     await bekle(3000);
-    // Bond açık yola bakar, sonra Banu'ya döner
+    // Bond açık yola bakar, sonra Umay'a döner
     dur(b, 0); await bekle(1100);
     dur(b, Math.PI); await bekle(450);
     oyun.balon(b, 'Sensiz kont olacağıma, sana mahkûm olurum.', 3000);

@@ -174,17 +174,67 @@ HK.Harput = class {
     } else if (!acik && this.acikKapi) { this.acikKapi.destroy(); this.acikKapi = null; }
   }
 
-  // 3. anahtardan sonra: Banu önden koşar, Belek Gazi'nin meşale hattı saatle birlikte kapıya yaklaşır
+  // 3. anahtardan sonra: Umay Bond'u izler, Belek Gazi'nin meşale hattı saatle birlikte kapıya yaklaşır
   finaliBaslat() {
     const { harita } = this.oyun;
     this.banu = this.kisi('banu', this.banuYeri.x, this.banuYeri.y);
-    let son = this.banuYeri; this.banuYolu = [];
-    for (const [x, y] of this.tanim.banuYolu) {
-      const hedef = { x: x + 0.5, y: y + 0.5 };
-      this.banuYolu.push(...harita.yol(son, hedef)); son = hedef;
+    this.iz = [];                    // Bond'un geçtiği yerler
+    // Kovalayanlar: Belek Gazi önde, iki asker arkasında. Batı burcunun kapısından çıkar, yoldan gelirler
+    const A = HK.AYAR.kovalama, [bx, by] = A.cikis, bas = { x: bx + 0.5, y: by + 0.5 };
+    this.hat = ['belek', 'nobetci', 'nobetci'].map(ad => this.kisi(ad, bas.x, bas.y, true));
+    this.hatIz = [bas];             // Belek Gazi'nin bastığı yerler; askerler bunun üstünden gelir
+    this.hatCiksin();
+  }
+  // Belek Gazi Bond'a giden en kısa yolda adim kadar ilerler, ama yolda en az ara kare kalır
+  gaziKos(adim, ara) {
+    const { harita, bond } = this.oyun, g = this.hat[0];
+    const yol = harita.yol(g, bond);
+    // İkisi aynı ya da komşu karedeyse doğrudan yürür
+    if (yol.length < 2 && harita.gorusAcik(g, bond)) yol.splice(0, yol.length, { x: bond.x, y: bond.y });
+    let boy = 0, a = g;
+    for (const n of yol) { boy += HK.uzaklik(a, n); a = n; }
+    adim = Math.min(adim, boy - ara);
+    let { x, y } = g;
+    while (adim > 0.0001 && yol.length) {
+      const n = yol[0], u = Math.hypot(n.x - x, n.y - y);
+      if (u <= adim) { x = n.x; y = n.y; adim -= u; yol.shift(); }
+      else { x += (n.x - x) / u * adim; y += (n.y - y) / u * adim; adim = 0; }
     }
-    this.hat = [];
-    for (let y = 1; y < harita.boy - 1; y++) this.hat.push(this.kisi(y === 4 ? 'belek' : 'nobetci', 0, y + 0.5, true));
+    if (x !== g.x || y !== g.y) this.hatIz.push({ x, y });
+    if (this.hatIz.length > 400) this.hatIz.splice(0, 200);
+    this.hatDiz();
+  }
+  hatDiz() {
+    const iz = this.hatIz;
+    this.hat.forEach((k, sira) => {
+      let kalan = sira * 0.9, i = iz.length - 1, n = iz[i];
+      while (i > 0 && kalan > 0) {
+        const d = HK.uzaklik(iz[i], iz[i - 1]);
+        if (d >= kalan) { const t = kalan / d; n = { x: iz[i].x + (iz[i - 1].x - iz[i].x) * t, y: iz[i].y + (iz[i - 1].y - iz[i].y) * t }; kalan = 0; }
+        else { kalan -= d; n = iz[--i]; }
+      }
+      this.yurut(k, n.x, n.y);
+      k.resim.setVisible(kalan <= 0); k.isik.setVisible(kalan <= 0);     // sırası gelmeyen henüz kapıdan çıkmadı
+    });
+  }
+  // Anahtar alınınca Belek Gazi ve askerleri meşalelerle görünür. Kamera onlara bakıp Bond'a döner; oyun ve saat durur
+  hatCiksin() {
+    const o = this.oyun, A = HK.AYAR.kovalama, kam = o.cameras.main;
+    o.durdu = true;
+    o.isaret.setVisible(false);
+    o.saat.guncelle(0);             // şafak hemen söksün, gölgeler silinsin
+    this.hatDiz();
+    const e = HK.ekrana(A.cikis[0] + 0.5 + A.sahne * 0.8, A.cikis[1] + 1);
+    let onceki = 0;
+    kam.stopFollow(); kam.pan(e.x, e.y, 550, 'Sine.easeInOut');
+    o.tweens.add({
+      targets: { u: 0 }, u: A.sahne, delay: 350, duration: 1400,
+      onUpdate: (_, h) => { this.gaziKos(h.u - onceki, 1); onceki = h.u; o.harita.isikVer(); },
+      onComplete: () => {
+        kam.pan(o.bond.resim.x, o.bond.resim.y - 80, 450, 'Sine.easeInOut');
+        o.time.delayedCall(470, () => { kam.startFollow(o.bond.resim, true, 0.12, 0.12, 0, 80); o.durdu = false; });
+      }
+    });
   }
   guncelle(dt) {
     const o = this.oyun;
@@ -193,24 +243,38 @@ HK.Harput = class {
     // Kamera biraz yukarı bakar ki surun arkasındaki minare kadraja girsin
     if (this.minare) o.cameras.main.setFollowOffset(0, 80);
     if (!this.banuYeri || !o.anahtarlar[2]) return;
-    if (!this.hat) this.finaliBaslat();
+    if (!this.hat) return this.finaliBaslat();
     this.banuKos(dt);
-    // Süre bitince hat tam kapının önünde olur
-    const p = 1 - Math.min(1, o.saat.kalan / HK.AYAR.saat.final), x = 0.5 + p * (o.harita.kapiYeri.x - 0.5);
-    for (const k of this.hat) {
-      this.yurut(k, x - Math.abs(k.y - 4.5) * 0.15, k.y);
-      const gorunur = !o.harita.engel(k.x, k.y);
-      k.resim.setVisible(gorunur); k.isik.setVisible(gorunur);
-    }
-    if (o.bond.x <= x) o.kaybet('Yakalandın');
+    this.kovala(dt);
   }
+  // En kısa yoldan arkasından koşarlar, duvardan geçmezler. Arayı önce korur, süre geçtikçe kapatırlar
+  kovala(dt) {
+    const o = this.oyun, A = HK.AYAR.kovalama, b = o.bond;
+    const gecen = HK.AYAR.saat.final - o.saat.kalan;
+    this.gaziKos(A.hiz * dt, A.ara * Math.max(0, 1 - gecen / A.kapatma));
+    if (this.hat.some(k => k.resim.visible && HK.uzaklik(k, b) < 0.75 && o.harita.gorusAcik(k, b))) o.kaybet('Yakalandın');
+  }
+  // Umay Bond'un bastığı yerlerden, bir kare arkasından gelir; köşelerde duvara girmez
   banuKos(dt) {
-    const h = this.banuYolu[0], b = this.banu;
-    if (!h) return;
-    const u = HK.uzaklik(h, b), adim = HK.AYAR.banuHiz * dt;
-    if (u <= adim) {
-      this.yurut(b, h.x, h.y); this.banuYolu.shift();
-      if (!this.banuYolu.length) { this.yurut(b, b.x, b.y); this.oyun.balon(b, 'Bond, çabuk!'); }
-    } else this.yurut(b, b.x + (h.x - b.x) / u * adim, b.y + (h.y - b.y) / u * adim);
+    const o = this.oyun, b = this.banu, bond = o.bond, son = this.iz[this.iz.length - 1] || b;
+    if (HK.uzaklik(son, bond) > 0.15) this.iz.push({ x: bond.x, y: bond.y });
+    let onde = 0, onceki = b;
+    for (const n of this.iz) { onde += HK.uzaklik(n, onceki); onceki = n; }
+    // Bond atılırsa ya da uzaklaşırsa yetişmek için hızlanır
+    let adim = Math.min(Math.max(0, onde - HK.AYAR.banuAra), (onde > 2.5 ? 1.6 : 1) * HK.AYAR.banuHiz * dt);
+    if (adim < 0.001) {
+      if (this.banuYuruyor) { this.yurut(b, b.x, b.y); this.banuYuruyor = false; }
+      this.bekleyen = (this.bekleyen || 0) + dt;
+      if (this.bekleyen > 1.5 && !this.seslendi) { this.seslendi = true; o.balon(b, 'Bond, çabuk!'); }
+      return;
+    }
+    this.bekleyen = 0; this.banuYuruyor = true;
+    let x = b.x, y = b.y;
+    while (adim > 0 && this.iz.length) {
+      const h = this.iz[0], u = Math.hypot(h.x - x, h.y - y);
+      if (u <= adim) { x = h.x; y = h.y; adim -= u; this.iz.shift(); }
+      else { x += (h.x - x) / u * adim; y += (h.y - y) / u * adim; adim = 0; }
+    }
+    this.yurut(b, x, y);
   }
 };

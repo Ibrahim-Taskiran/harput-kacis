@@ -47,7 +47,7 @@ HK.Nobetci = class {
     this.sohbet -= dt;
     if (this.sohbet > 0 || !bos(this)) return;
     this.sohbet = 14 + Math.random() * 10;
-    if (o.bolum === 3 && o.anahtarlar[2]) return;   // Banu'dan sonra espri yok
+    if (o.bolum === 3 && o.anahtarlar[2]) return;   // Umay'dan sonra espri yok
     const es = o.nobetciler.find(n => n !== this && bos(n) && HK.uzaklik(n, this) < 9);
     if (!es || HK.uzaklik(this, o.bond) > 9) return;
     es.sohbet = Math.max(es.sohbet, 12);

@@ -3,7 +3,7 @@
 // karakter.js'ten hemen sonra yüklenmeli.
 (function () {
   const BAS = 76, KUYRUK = 12;               // başın ayaktan yüksekliği, kuyruğun boyu
-  const DOKU = { 'Nöbetçi': /^(s-)?nobetci/, Banu: /^(s-)?banu/, 'Belek Gazi': /^(s-)?belek/, LD: /^tutsak-LD$/, K1: /^tutsak-K1$/ };
+  const DOKU = { 'Nöbetçi': /^(s-)?nobetci/, Umay: /^(s-)?banu/, 'Belek Gazi': /^(s-)?belek/, LD: /^tutsak-LD$/, K1: /^tutsak-K1$/ };
 
   // Konuşan kişinin resmi. Birden çok nöbetçi varsa Belek'e, o yoksa Bond'a en yakın ayakta olan konuşur.
   const bul = (o, kim) => {
