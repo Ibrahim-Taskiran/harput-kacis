@@ -1,29 +1,41 @@
 // Sahibi: IBRAHIM. Bond kapıdan çıkınca başlar: oyun kazanılmıştır, gerisi hikâyedir.
-// YAPILACAK (İbrahim): Belek Gazi ve nöbetçilerin belirmesi, müziğin susması.
 HK.Kapanis = {
-  baslat(oyun) {
+  async baslat(oyun) {
     oyun.durdu = true;
     oyun.yazi('Kapı açıldı!');
-    const h = oyun.harita, kapi = h.kapiYeri, b = oyun.bond, kam = oyun.cameras.main;
-    const dis = HK.ekrana(kapi.x + 2.5, kapi.y + 0.5), ic = HK.ekrana(kapi.x - 0.7, kapi.y + 0.5);
-    kam.stopFollow(); kam.pan(dis.x, dis.y - 30, 1200, 'Sine.easeInOut');
-    // Banu eşiğin içinde
-    const banu = oyun.add.image(ic.x, ic.y, 'banu').setOrigin(0.5, 0.92).setDepth(kapi.x + kapi.y);
-    oyun.time.delayedCall(1700, () => HK.konusma(oyun, [{ kim: 'Banu', metin: 'Ailemi, yaşadığım yeri bırakamam.' }], () => {
-      oyun.durdu = true;
-      oyun.time.delayedCall(1200, () => oyun.tweens.add({
-        targets: b, x: kapi.x - 0.2, y: kapi.y + 0.5, duration: 1600,
-        onUpdate: () => b.yerlestir(),
-        onComplete: () => {
-          h.degistir(kapi.x, kapi.y, 'K'); h.isikVer(); HK.ses('kapi');
-          b.resim.setVisible(false); banu.setVisible(false);
-          oyun.time.delayedCall(2000, () => {
-            kam.fadeOut(700, 0, 0, 0);
-            kam.once('camerafadeoutcomplete', () => oyun.scene.start('TheEnd'));
-          });
-        }
-      }));
+    const h = oyun.harita, kapi = h.kapiYeri, b = oyun.bond, H = oyun.harput, kam = oyun.cameras.main;
+    const y = kapi.y + 0.5;
+    const bekle = ms => new Promise(r => oyun.time.delayedCall(ms, r));
+    const yuru = (k, x, y, sure) => new Promise(r => oyun.tweens.add({
+      targets: k, x, y, duration: sure, onUpdate: () => k === b ? b.yerlestir() : H.yerlestir(k), onComplete: r
     }));
+
+    // Kovalama biter: kimse saldırmaz, koniler ve meşale hattı kalkar
+    H.hat.forEach(k => H.sil(k));
+    for (const n of oyun.nobetciler) { n.resim.setVisible(false); n.g.clear(); n.cubuk.clear(); }
+    oyun.isaret.setVisible(false);
+
+    const dis = HK.ekrana(kapi.x + 1.5, y);
+    kam.stopFollow(); kam.pan(dis.x, dis.y - 30, 1200, 'Sine.easeInOut');
+    await Promise.all([yuru(b, kapi.x + 2.2, y, 900), yuru(H.banu, kapi.x + 0.98, y, 1100)]);
+    // Banu eşikte durur; arkasında Belek Gazi ve nöbetçiler belirir
+    const gelen = [H.kisi('belek', kapi.x - 5, y, true), H.kisi('nobetci', kapi.x - 5.6, y - 1.1, true), H.kisi('nobetci', kapi.x - 5.6, y + 1.1, true)];
+    await Promise.all(gelen.map(k => yuru(k, k.x + 3, k.y, 1800)));
+    await bekle(500);
+    await new Promise(r => HK.konusma(oyun, [{ kim: 'Banu', metin: 'Ailemi, yaşadığım yeri bırakamam.' }], r));
+    oyun.durdu = true;   // konuşma kutusu oyunu yeniden başlatır
+
+    // Bond önce açık yola, sonra Banu'ya bakar
+    b.resim.setFlipX(false); await bekle(1400);
+    b.resim.setFlipX(true); await bekle(1400);
+    await Promise.all([yuru(b, kapi.x + 0.75, y, 1700), yuru(H.banu, kapi.x - 0.6, y, 1500)]);
+    await yuru(b, kapi.x - 0.2, y, 700);
+    oyun.sound.stopAll();
+    h.degistir(kapi.x, kapi.y, 'K'); H.kapiGuncelle(); h.isikVer(); HK.ses('kapi');
+    b.resim.setVisible(false); H.banu.resim.setVisible(false);
+    await bekle(2000);
+    kam.fadeOut(700, 0, 0, 0);
+    kam.once('camerafadeoutcomplete', () => oyun.scene.start('TheEnd'));
   }
 };
 HK.TheEnd = class extends Phaser.Scene {

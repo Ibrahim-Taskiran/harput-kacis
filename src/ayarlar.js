@@ -29,6 +29,7 @@ HK.AYAR = {
     final: 45,                         // 3. anahtardan sonra kalan süre
     uyari: 3                           // evre değişmeden kaç sn önce horoz öter
   },
+  banuHiz: 3.4,                    // kare/sn, final koşusunda önden gider
   golgedeGorulme: 1.5,             // gölgedeyken ancak bu kadar yakından görülürsün
   // bit: kalan süre bunun altına inince sonraki evre başlar
   evreler: [
