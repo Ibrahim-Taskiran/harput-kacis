@@ -7,8 +7,11 @@ HK.Kapanis = {
     const y = kapi.y + 0.5;
     const bekle = ms => new Promise(r => oyun.time.delayedCall(ms, r));
     const yuru = (k, x, y, sure) => new Promise(r => oyun.tweens.add({
-      targets: k, x, y, duration: sure, onUpdate: () => k === b ? b.yerlestir() : H.yerlestir(k), onComplete: r
+      targets: { x: k.x, y: k.y }, x, y, duration: sure, onComplete: () => { bk(k, k.x, k.y); r(); },
+      onUpdate: (_, h) => bk(k, h.x, h.y)
     }));
+    // Bond kendi sınıfından, diğerleri HK.Harput kişisi; ikisi de adım atarak yürür
+    const bk = (k, x, y) => { if (k === b) k.ad = 'bond'; H.yurut(k, x, y); };
 
     // Kovalama biter: kimse saldırmaz, koniler ve meşale hattı kalkar
     H.hat.forEach(k => H.sil(k));
@@ -22,7 +25,7 @@ HK.Kapanis = {
     const gelen = [H.kisi('belek', kapi.x - 5, y, true), H.kisi('nobetci', kapi.x - 5.6, y - 1.1, true), H.kisi('nobetci', kapi.x - 5.6, y + 1.1, true)];
     await Promise.all(gelen.map(k => yuru(k, k.x + 3, k.y, 1800)));
     await bekle(500);
-    await new Promise(r => HK.konusma(oyun, [{ kim: 'Banu', metin: 'Ailemi, yaşadığım yeri bırakamam.' }], r));
+    await new Promise(r => HK.konusma(oyun, [{ kim: 'Banu', metin: 'Ailemi, yaşadığım yeri bırakamam.', yuz: 3 }], r));
     oyun.durdu = true;   // konuşma kutusu oyunu yeniden başlatır
 
     // Bond önce açık yola, sonra Banu'ya bakar
