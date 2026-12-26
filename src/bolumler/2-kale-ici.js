@@ -43,7 +43,7 @@ HK.BOLUMLER[2] = {
   mektup: [
     { kim: 'Belge', metin: 'Avlunun anahtarı eskisi gibi dursun: sütün sakladığı yerde. Belek.' },
     { kim: 'Bond', metin: 'Sütün sakladığı yer... Zindanda çınlayan taş da süt gibi aktı.' },
-    { kim: 'Belge', metin: 'Komutanın kızı sur kulesinde tutulsun. Surun anahtarı ondadır.' },
+    { kim: 'Belge', metin: 'Kızım bu gece sur kulesinde kalsın. Surun anahtarı ondadır. Belek.' },
     { kim: 'Bond', metin: 'Bir de mektup var. Bu yazıyı bir yerden... Neyse. İş iştir.' }
   ],
 
@@ -140,10 +140,11 @@ HK.BOLUMLER[2] = {
     // 1. Asker koşarak girer
     yurut([[asker, [{ x: 7, y: 5.2 }], 4.5, 0.6]], () => HK.konusma(oyun, [
       { kim: 'Nöbetçi', metin: 'Beyim! Zindandaki casus kaçmış!', yuz: 2 },
-      { kim: 'Belek Gazi', metin: 'Harput\'un zindanından bugüne dek kimse kaçmadı.' },
-      { kim: 'Nöbetçi', metin: 'Duvarın taşını yerinden oynatmış beyim. Hücresi bomboş.', yuz: 1 },
-      { kim: 'Belek Gazi', metin: 'Demek kont boş adam yollamamış. Uzağa gidemez, hâlâ içeride.' },
-      { kim: 'Belek Gazi', metin: 'Kapılar tutulsun, surlarda meşaleler yansın. Gün doğmadan onu kendim bulacağım.' },
+      { kim: 'Belek Gazi', metin: 'Nasıl kaçar? Zindandaki askerler ne işe yarıyor!' },
+      { kim: 'Nöbetçi', metin: 'Muhafızları bayıltıp anahtarı çalmış beyim.', yuz: 1 },
+      { kim: 'Belek Gazi', metin: 'Küçük casusu hafife aldık. Herkese bunun hesabını soracağım!' },
+      { kim: 'Belek Gazi', metin: 'Uzağa gidemez, hâlâ kalenin içinde.' },
+      { kim: 'Belek Gazi', metin: 'Kapılar tutulsun, surlarda meşaleler yansın! Gün doğmadan onu kendim bulacağım.' },
       { kim: 'Nöbetçi', metin: 'Baş üstüne beyim!' }
     ], () => {
       oyun.durdu = true;     // konuşma kutusu oyunu yeniden başlatır

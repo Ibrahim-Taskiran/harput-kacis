@@ -68,7 +68,10 @@ HK.Oyun = class extends Phaser.Scene {
     } else if (y.is) y.is();   // bölümün kendi etkileşimi (HK.Harita.nokta)
     else if (y.tur === 'A') { al(); this.anahtarVer(); }
     else if (y.tur === 'M') { al(); HK.konusma(this, this.tanim.mektup); }
-    else if (y.tur === 'Z') HK.konusma(this, this.tanim.kuleKonusmasi, () => { al(); this.anahtarVer(); this.saat.sabitle(HK.AYAR.saat.final); });
+    else if (y.tur === 'Z') HK.konusma(this, this.tanim.kuleIlk, () => {
+      this.durdu = true;     // konuşma oyunu yeniden başlatır, sessizlikte de durmalı
+      this.time.delayedCall(1500, () => HK.konusma(this, this.tanim.kuleKonusmasi, () => { al(); this.anahtarVer(); this.saat.sabitle(HK.AYAR.saat.final); }));
+    });
     else if (y.tur === 'K' && !this.anahtarlar[this.bolum - 1]) this.yazi('Kapı kilitli. Bu bölümün anahtarı lazım.');
   }
   anahtarVer() { this.anahtarlar[this.bolum - 1] = true; HK.ses('anahtar'); this.anahtarGoster(); this.yazi(`${this.bolum}. anahtar sende!`); }

@@ -25,7 +25,12 @@ HK.Kapanis = {
     const gelen = [H.kisi('belek', kapi.x - 5, y, true), H.kisi('nobetci', kapi.x - 5.6, y - 1.1, true), H.kisi('nobetci', kapi.x - 5.6, y + 1.1, true)];
     await Promise.all(gelen.map(k => yuru(k, k.x + 3, k.y, 1800)));
     await bekle(500);
-    await new Promise(r => HK.konusma(oyun, [{ kim: 'Banu', metin: 'Ailemi, yaşadığım yeri bırakamam.', yuz: 3 }], r));
+    await new Promise(r => HK.konusma(oyun, [
+      { kim: 'Banu', metin: 'Dur, bekle.', yuz: 3 },
+      { kim: 'Bond', metin: 'Vakit yok! Ya şimdi ya hiç.', yuz: 1 },
+      { kim: 'Banu', metin: 'Ben yapamam. Burası benim evim, bırakamam.', yuz: 3 },
+      { kim: 'Banu', metin: 'Sen kendini kurtar.', yuz: 3 }
+    ], r));
     oyun.durdu = true;   // konuşma kutusu oyunu yeniden başlatır
 
     // Bond önce açık yola, sonra Banu'ya bakar
