@@ -64,7 +64,7 @@ HK.Harput = class {
     if (b === 3) return this.surTasi(x, y, r, n, tur);
     const t = b === 1 ? 'zin' : 'avl';
     if (tur === 'zemin') {
-      const [hx, hy] = b === 2 ? [x - 2, y - 2] : [-1, -1];   // komutanın odasında kilim
+      const [hx, hy] = this.tanim.hali ? [x - this.tanim.hali[0], y - this.tanim.hali[1]] : [-1, -1];   // odada kilim
       this.dokuVer(r, hx >= 0 && hx < 3 && hy >= 0 && hy < 2 ? `avl_hali${hx}${hy}` : t + '_zemin' + n % 4);
     } else if (tur === 'duvar') this.dokuVer(r, t + '_duvar' + n % 3);
     else if (tur === 'duvarAlcak') this.dokuVer(r, t + '_alcak' + n % 2);

@@ -30,7 +30,9 @@ HK.Oyun = class extends Phaser.Scene {
     this.isaret = this.add.text(0, 0, 'E', { fontFamily: 'sans-serif', fontSize: 16, color: '#1a1320', backgroundColor: '#ffd45e', padding: { x: 7, y: 3 } }).setOrigin(0.5).setDepth(9500).setVisible(false);
 
     this.anahtarGoster(); this.harita.isikVer(); this.saat.ciz();
-    HK.konusma(this, kalan === undefined || bolum > 1 ? this.tanim.baslangicKonusmasi : null, () => this.yazi(this.tanim.ipucu, 6000));
+    // Bölümün kendi açılış sahnesi varsa o oynar
+    if (this.tanim.giris) this.tanim.giris(this, () => this.yazi(this.tanim.ipucu, 6000));
+    else HK.konusma(this, kalan === undefined || bolum > 1 ? this.tanim.baslangicKonusmasi : null, () => this.yazi(this.tanim.ipucu, 6000));
   }
   update(_, ms) {
     if (this.durdu || this.bitti) return;

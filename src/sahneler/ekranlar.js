@@ -32,7 +32,7 @@ HK.Baslangic = class extends Phaser.Scene {
     HK.metin(this, 75, "Harput Kalesi'nden Kaçış", 48, '#ffffff');
     HK.metin(this, 128, 'Karanlıkta göremezsin, aydınlıkta saklanamazsın.', 22, '#ffd45e');
     HK.dugme(this, 200, 'Başla', () => {
-      this.registry.set({ yakalanma: 0, toplam: 0 });
+      this.registry.set({ yakalanma: 0, toplam: 0, belekGoruldu: false });
       this.scene.start('Acilis');
     });
     HK.metin(this, 492, 'WASD / ok tuşları: yürü     Shift: sessiz yürü     Space: atıl\nQ: fareyle gösterdiğin yere taş at     E: etkileşim, arkadan yakala     Esc: duraklat', 17, '#b9bdd0');

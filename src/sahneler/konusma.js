@@ -22,7 +22,7 @@ HK.konusma = (oyun, satirlar, sonra) => {
   const goster = () => {
     const s = satirlar[++i], yuz = HK.yuz(s), doku = yuz || HK.PORTRE[s.kim], x = yuz ? 250 : doku ? 170 : 64;
     portre.setVisible(!!doku);
-    if (doku) { portre.setTexture(doku); yuz ? portre.setOrigin(0.5, 1).setPosition(145, H - 17).setScale(205 / portre.height) : portre.setOrigin(0.5).setPosition(102, H - 76).setScale(72 / portre.width); }
+    if (doku) { portre.setTexture(doku); yuz ? portre.setOrigin(0.5, 1).setPosition(145, H - 17).setScale(205 / portre.height) : portre.setOrigin(0.5).setPosition(102, H - 76).setScale((doku === 'mektup' ? 72 : 104) / portre.width); }
     kim.setX(x).setText(s.kim);
     metin.setX(x).setWordWrapWidth(W - 64 - x).setText('');
     tam = s.metin; harf = 0;
