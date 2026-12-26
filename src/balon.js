@@ -75,12 +75,12 @@
 
   // Oyun sürerken söylenen kısa sözler de aynı baloncukla çıkar, 1,8 saniye kalır ve konuşanla yürür
   document.addEventListener('DOMContentLoaded', () => {
-    HK.Oyun.prototype.balon = function (kisi, metin) {
+    HK.Oyun.prototype.balon = function (kisi, metin, sure = 1800) {
       const b = yap(this, metin, { boy: 15, en: 230 }), izle = () => { const e = HK.ekrana(kisi.x, kisi.y); b.koy(e.x, e.y - BAS, false); };
       b.kap.setDepth(9600); izle();
       this.events.on('postupdate', izle);
       const bitir = () => { this.events.off('postupdate', izle); this.events.off('shutdown', bitir); if (b.kap.active) b.kap.destroy(); };
-      this.events.once('shutdown', bitir); this.time.delayedCall(1800, bitir);
+      this.events.once('shutdown', bitir); this.time.delayedCall(sure, bitir);
     };
   });
 })();

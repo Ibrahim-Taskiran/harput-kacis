@@ -78,6 +78,8 @@
     if (ad === 'banu' && ifade === 3) for (const x of [-13, 13]) { cok(c, '#bfe3ff', [[x, 6], [x + 3, 14], [x - 3, 14]]); daire(c, '#bfe3ff', x, 14.5, 3); }
   };
 
+  HK.kisiParca = { KISI, TEN, yuzCiz, cok, daire, cizgi };                   // giriş sinematiği aynı parçalarla çizer (acilis-kisi.js)
+
   // Konuşma portresi, 160 x 160 ölçüsünde. Baş 80,70'te
   const GOGUS = [[[18, 160], [32, 122], [62, 110], [80, 110], [80, 160]], [[142, 160], [128, 122], [98, 110], [80, 110], [80, 160]]];
   const portreCiz = (c, ad, ifade) => {
