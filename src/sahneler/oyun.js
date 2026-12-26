@@ -46,7 +46,7 @@ HK.Oyun = class extends Phaser.Scene {
   // Bond'un ulaşabildiği en yakın şey
   yakindaki() {
     const b = this.bond, adaylar = this.harita.esyalar.map(e => ({ ...e, esya: e }));
-    for (const tur of ['O', 'K']) for (const k of this.harita.bul(tur)) adaylar.push({ tur, x: k.x + 0.5, y: k.y + 0.5, kare: k });
+    for (const tur of ['O', 'S', 'K']) for (const k of this.harita.bul(tur)) adaylar.push({ tur, x: k.x + 0.5, y: k.y + 0.5, kare: k });
     return adaylar.filter(a => HK.uzaklik(a, b) < 1.35).sort((p, q) => HK.uzaklik(p, b) - HK.uzaklik(q, b))[0];
   }
   isaretGoster() {
@@ -60,7 +60,7 @@ HK.Oyun = class extends Phaser.Scene {
     const y = this.yakindaki();
     if (!y) return;
     const al = () => { y.esya.resim.destroy(); this.harita.esyalar = this.harita.esyalar.filter(e => e !== y.esya); };
-    if (y.tur === 'O') {
+    if (y.tur === 'O' || y.tur === 'S') {
       if (!this.harita.bulundu.has(y.kare.x + ',' + y.kare.y)) return this.yazi('Taşlar birbirine benziyor. Yankısını dinle (Q).');
       this.harita.degistir(y.kare.x, y.kare.y, '.'); HK.ses('kapi');
     } else if (y.tur === 'A') { al(); this.anahtarVer(); }

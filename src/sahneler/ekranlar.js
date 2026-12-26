@@ -35,7 +35,7 @@ HK.Baslangic = class extends Phaser.Scene {
       this.registry.set({ yakalanma: 0, toplam: 0 });
       this.scene.start('Acilis');
     });
-    HK.metin(this, 492, 'WASD / ok tuşları: yürü     Shift: sessiz yürü     Q: fareyle gösterdiğin yere taş at\nE: etkileşim, arkadan yakala     Esc: duraklat', 17, '#b9bdd0');
+    HK.metin(this, 492, 'WASD / ok tuşları: yürü     Shift: sessiz yürü     Space: atıl\nQ: fareyle gösterdiğin yere taş at     E: etkileşim, arkadan yakala     Esc: duraklat', 17, '#b9bdd0');
   }
 };
 
