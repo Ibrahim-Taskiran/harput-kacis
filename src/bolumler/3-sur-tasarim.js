@@ -1,4 +1,4 @@
-// Sahibi: BARAN. 3. bölümün (Surlar) yeni haritası. Hikâye, kule konuşması ve final 3-surlar.js ile harput.js'te (İbrahim), oraya dokunmaz.
+// Sahibi: BARAN. 3. bölümün (Surlar) yeni haritası. Hikâye, kule konuşması ve final 3-surlar.js ile harput.js'te (İbrahim), oraya dokunmaz (yalnız final koşusunda Banu'nun yürüyüşü burada).
 // Batı burcundan iki yol çıkar: üstteki kapı sur yoluna, alttaki kapı mühimmat odasına. O odanın duvarındaki taş çınlar ve güney yoluna açılır.
 // Kapının önündeki x 19-24, y 3-5 kareleri boş kalmalı: kapanış sahnesinde Belek Gazi oradan gelir.
 (function () {
@@ -81,6 +81,26 @@
       };
       oyun.events.on('postupdate', parilti);          // animasyon.js'in dinleyicisinden önce eklenir, önce çalışır
       oyun.events.once('shutdown', () => oyun.events.off('postupdate', parilti));
+    }
+    // Final koşusu: Banu önden gitmez, Bond'un bastığı yerden bir adım arkasından gelir. Bond hızlanırsa o da hızlanıp yetişir
+    banuKos(dt) {
+      const o = this.oyun, b = o.bond, k = this.banu, ARA = 0.9;
+      if (!this.iz) { this.iz = o.harita.yol(k, b); o.balon(k, 'Arkandayım, koş!'); }
+      if (HK.uzaklik(this.iz[this.iz.length - 1] || k, b) > 0.12) this.iz.push({ x: b.x, y: b.y });
+      let onceki = k, yol = 0;
+      for (const n of this.iz) { yol += HK.uzaklik(onceki, n); onceki = n; }
+      const fark = yol - ARA;
+      if (fark > 0.04) {
+        let adim = Math.min(fark, Math.min(8, fark * 5) * dt), { x, y } = k;
+        while (adim > 0 && this.iz.length) {
+          const [n] = this.iz, u = HK.uzaklik(n, { x, y });
+          if (u <= adim) { x = n.x; y = n.y; adim -= u; this.iz.shift(); }
+          else { x += (n.x - x) / u * adim; y += (n.y - y) / u * adim; adim = 0; }
+        }
+        this.yurut(k, x, y);
+      }
+      // Belek Gazi yaklaşınca bir kez uyarır
+      if (!this.uyardi && this.hat[0].x > 1 && b.x - this.hat[0].x < 5) { this.uyardi = true; o.balon(k, 'Bond, çabuk!'); }
     }
   };
 })();

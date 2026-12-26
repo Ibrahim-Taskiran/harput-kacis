@@ -84,3 +84,5 @@ Depoya eklenen her görsel ve ses buraya yazılır.
 | `assets/gorsel/paket/` (eşyalar, yedek taşlar) | [Kenney, Isometric Miniature Dungeon](https://kenney.nl/assets/isometric-miniature-dungeon) | CC0 |
 | `lib/phaser.min.js` | https://phaser.io (3.90.0) | MIT |
 | Müzik ve efektler (`src/ses.js`) | Kodla üretilir, ezgiler bu oyun için yazıldı; dosya yok | Ekibin kendi işi |
+| `assets/gorsel/menu/` (minyatür menü çizimleri) | Ekip için kodla çizildi, kişiler `src/karakter.js` çizimleri | Kendi üretimimiz |
+| `assets/yazi/kurale.woff2`, `alegreyasans*.woff2` | Google Fonts (Kurale, Alegreya Sans) | SIL OFL 1.1, `assets/yazi/lisans_minyatur.txt` |
