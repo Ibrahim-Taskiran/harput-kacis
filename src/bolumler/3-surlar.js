@@ -1,7 +1,7 @@
 // Sahibi: IBRAHIM. Kapı (K) kameraya bakan sağ kenarda, dışı (d) görünür kalmalı.
 HK.BOLUMLER[3] = {
   ad: 'Surlar',
-  ipucu: 'Kuleye ulaş. Şafak sökünce yalnız Eğri Minare\'nin gölgesi kalır.',
+  ipucu: 'Burçların gölgesinde saklan. Shift ile nöbetçinin arkasına sokul, E ile bayılt.',
   sur: true,            // kendi taşları: HK.Harput.surKur
   minare: [15, 0],
   banuYolu: [[15, 5], [22, 5], [24, 5]],   // kuleden kapıya, minare gölgesi boyunca

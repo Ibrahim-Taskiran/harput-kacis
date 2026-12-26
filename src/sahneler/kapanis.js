@@ -12,8 +12,8 @@ HK.Kapanis = {
 
     // Kovalama biter: kimse saldırmaz, koniler ve meşale hattı kalkar
     H.hat.forEach(k => H.sil(k));
-    for (const n of oyun.nobetciler) { n.resim.setVisible(false); n.g.clear(); n.cubuk.clear(); }
-    oyun.isaret.setVisible(false);
+    for (const n of oyun.nobetciler) { [n.resim, n.isik, n.isaret].forEach(r => r.setVisible(false)); n.g.clear(); n.cubuk.clear(); }
+    [oyun.isaret, H.kizil, H.bayilt, H.ok, H.hedefYazi].forEach(n => n.setVisible(false));
 
     const dis = HK.ekrana(kapi.x + 1.5, y);
     kam.stopFollow(); kam.pan(dis.x, dis.y - 30, 1200, 'Sine.easeInOut');
