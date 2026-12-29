@@ -6,6 +6,8 @@ Yıl 1122. Urfa Kontu Bond, bilgi almak için girdiği Harput Kalesi'nde yakalan
 
 Tarayıcıda oynanan, üç bölümlük ve yaklaşık 5 dakikalık izometrik bir gizlilik oyunu.
 
+Bu oyun 26 Aralık 2026'da tek günlük bir game jam için yapıldı ve Latverian takımı tarafından geliştirildi.
+
 **Oyna:** https://latverian.vercel.app · **Takım:** Latverian
 
 ## Nasıl oynanır
